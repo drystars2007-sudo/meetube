@@ -1,0 +1,62 @@
+name: Release YmnTube APK Artifact
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build signed release APK
+    runs-on: [self-hosted, Windows, X64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          submodules: recursive
+
+      - name: Prepare runner-local signing config
+        id: signing
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ([string]::IsNullOrWhiteSpace($env:YMNTUBE_SIGNING_PROPERTIES_PATH)) {
+            throw 'Set the runner-local YMNTUBE_SIGNING_PROPERTIES_PATH environment variable.'
+          }
+          $source = [IO.Path]::GetFullPath($env:YMNTUBE_SIGNING_PROPERTIES_PATH)
+          if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+            throw "Signing properties file not found at the runner-local path."
+          }
+          if (Test-Path -LiteralPath '.\keystore.properties') {
+            throw 'Refusing to overwrite an existing workspace keystore.properties file.'
+          }
+          Copy-Item -LiteralPath $source -Destination '.\keystore.properties'
+          "copied=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding ascii -Append
+
+      - name: Build signed release APK
+        shell: powershell
+        run: .\gradlew.bat :mobile:assembleStmobileRelease
+
+      - name: Collect APKs
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $apks = Get-ChildItem -LiteralPath '.\mobile\build\outputs\renamed_apks\stmobileRelease' -Filter '*.apk' -File
+          if (-not $apks) {
+            throw 'No signed release APKs were produced.'
+          }
+          New-Item -ItemType Directory -Path '.\artifact' -Force | Out-Null
+          Copy-Item -Path $apks.FullName -Destination '.\artifact'
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: YmnTube-release-apk
+          path: artifact/*.apk
+          if-no-files-found: error
+
+      - name: Remove workspace signing config
+        if: always() && steps.signing.outputs.copied == 'true'
+        shell: powershell
+        run: Remove-Item -LiteralPath '.\keystore.properties' -Force
