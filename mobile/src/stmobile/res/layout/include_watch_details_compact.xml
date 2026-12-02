@@ -163,7 +163,7 @@
                 android:layout_gravity="center"
                 android:alpha="0"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_launcher_monochrome" />
+                android:src="@drawable/ic_launcher_ymntube" />
 
         </FrameLayout>
 

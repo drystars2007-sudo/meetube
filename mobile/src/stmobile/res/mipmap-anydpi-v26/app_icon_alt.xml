@@ -3,6 +3,6 @@
      @mipmap/app_icon_alt for stmobile. The painted mark, as app_icon_fantasy. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/icon_bg_black" />
-    <foreground android:drawable="@drawable/ic_launcher_art" />
-    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+    <foreground android:drawable="@drawable/ic_launcher_ymntube" />
+    <monochrome android:drawable="@drawable/ic_launcher_ymntube" />
 </adaptive-icon>
