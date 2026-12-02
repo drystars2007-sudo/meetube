@@ -16,23 +16,41 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Prepare runner-local signing config
+      - name: Prepare release signing config
         id: signing
         shell: powershell
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           $ErrorActionPreference = 'Stop'
-          if ([string]::IsNullOrWhiteSpace($env:YMNTUBE_SIGNING_PROPERTIES_PATH)) {
-            throw 'Set the runner-local YMNTUBE_SIGNING_PROPERTIES_PATH environment variable.'
-          }
-          $source = [IO.Path]::GetFullPath($env:YMNTUBE_SIGNING_PROPERTIES_PATH)
-          if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
-            throw "Signing properties file not found at the runner-local path."
+          foreach ($name in @('RELEASE_KEYSTORE_BASE64', 'RELEASE_STORE_PASSWORD', 'RELEASE_KEY_ALIAS', 'RELEASE_KEY_PASSWORD')) {
+            if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) {
+              throw "Required repository secret is missing: $name"
+            }
           }
           if (Test-Path -LiteralPath '.\keystore.properties') {
             throw 'Refusing to overwrite an existing workspace keystore.properties file.'
           }
-          Copy-Item -LiteralPath $source -Destination '.\keystore.properties'
-          "copied=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding ascii -Append
+          $keystorePath = Join-Path $env:RUNNER_TEMP 'release.jks'
+          "configured=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding ascii -Append
+          [IO.File]::WriteAllBytes($keystorePath, [Convert]::FromBase64String($env:RELEASE_KEYSTORE_BASE64))
+          function Escape-PropertiesValue([string] $value) {
+            $escaped = $value.Replace('\', '\\').Replace("`t", '\t').Replace("`n", '\n').Replace("`r", '\r').Replace("`f", '\f')
+            $escaped = $escaped.Replace(' ', '\ ').Replace('=', '\=').Replace(':', '\:').Replace('#', '\#').Replace('!', '\!')
+            return $escaped
+          }
+          $properties = @(
+            "storeFile=$($keystorePath.Replace('\', '/'))"
+            "storePassword=$(Escape-PropertiesValue $env:RELEASE_STORE_PASSWORD)"
+            "keyAlias=$(Escape-PropertiesValue $env:RELEASE_KEY_ALIAS)"
+            "keyPassword=$(Escape-PropertiesValue $env:RELEASE_KEY_PASSWORD)"
+          )
+          $propertiesPath = Join-Path (Get-Location).Path 'keystore.properties'
+          $utf8WithoutBom = New-Object System.Text.UTF8Encoding -ArgumentList $false
+          [IO.File]::WriteAllLines($propertiesPath, $properties, $utf8WithoutBom)
 
       - name: Build signed release APK
         shell: powershell
@@ -56,7 +74,9 @@ jobs:
           path: artifact/*.apk
           if-no-files-found: error
 
-      - name: Remove workspace signing config
-        if: always() && steps.signing.outputs.copied == 'true'
+      - name: Remove signing material
+        if: always() && steps.signing.outputs.configured == 'true'
         shell: powershell
-        run: Remove-Item -LiteralPath '.\keystore.properties' -Force
+        run: |
+          Remove-Item -LiteralPath '.\keystore.properties' -Force -ErrorAction SilentlyContinue
+          Remove-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'release.jks') -Force -ErrorAction SilentlyContinue
