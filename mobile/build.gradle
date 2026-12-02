@@ -318,16 +318,12 @@ android {
             applicationId "ymn.ymntube.studio"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
-            // NewTube versions independently of upstream SmartTube (defaultConfig carries the
-            // fork-point 31.97/2387). versionCode starts at 10000 - above upstream's code so
-            // existing test installs upgrade in place - and encodes the version:
-            // 1.0.0 -> 10000, 1.0.1 -> 10001, 1.1.0 -> 10100, 2.0.0 -> 20000.
-            // MEETUBE: every release has a code name after its number (Settings > About, App info);
-            // APK files and the update manifest use the number alone.
-            versionCode 30610
-            // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion=3.6.5.N: same versionCode,
-            // so a beta installs over the release and the next release updates it.
-            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "3.6.10 Siuu"
+            // This artifact is requested with versionCode 24; it cannot upgrade installs with
+            // a higher code from previous YmnTube releases.
+            // APK filenames and the update manifest use the numeric version only.
+            versionCode 24
+            // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion for a Beta versionName.
+            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "1.2.3"
         }
     }
 }
