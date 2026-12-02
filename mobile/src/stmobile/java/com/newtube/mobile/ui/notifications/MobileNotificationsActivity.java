@@ -53,7 +53,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * MEETUBE(notifications): the bell's inbox, as YouTube's app shows it - All / Comments / Mentions,
+ * YmnTube(notifications): the bell's inbox, as YouTube's app shows it - All / Comments / Mentions,
  * grouped Today / This week / Older. The TV sign-in is refused the inbox (HANDOFF "Notifications"),
  * so it is read as the WEB client with the web sign-in (WebSession).
  */
@@ -88,7 +88,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
             new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(), result -> load(true));
 
     private static final String EXTRA_HISTORY = "history";
-    /** The history page: MeeTube's own new-upload notifications of the last day (NotifyHistory). */
+    /** The history page: YmnTube's own new-upload notifications of the last day (NotifyHistory). */
     private boolean mHistory;
 
     public static void open(Context context) {

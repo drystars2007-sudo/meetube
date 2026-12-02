@@ -134,7 +134,7 @@ public class MeeTuneSpatialTest {
     }
 
     @Test
-    public void aMeeTubeVideoKeepsItsSound() throws Exception {
+    public void aYmnTubeVideoKeepsItsSound() throws Exception {
         MeeTuneEq.setPlaying(false);
         MeeTuneSpatial.setAmount(1f);
         float[] in = loudStereo();

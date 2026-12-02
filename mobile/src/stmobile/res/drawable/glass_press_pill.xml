@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(glass press): a glass pill's own press (bg_glass_pill), lit edge to edge with its 23dp corners;
+<!-- YmnTube(glass press): a glass pill's own press (bg_glass_pill), lit edge to edge with its 23dp corners;
      the row press (glass_press) is inset with 14dp corners and drew a box inside the pill. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android" android:enterFadeDuration="90" android:exitFadeDuration="380">
     <item android:state_pressed="true">

@@ -24,7 +24,7 @@ import java.util.List;
 import okhttp3.Request;
 
 /**
- * MEETUBE(dual captions): a second caption line under the one showing, the captions in the
+ * YmnTube(dual captions): a second caption line under the one showing, the captions in the
  * language picked in Settings > Captions, for learning a language. The selected track's original
  * captions are fetched as json3 and put through {@link CommentTranslator} a batch at a time, from
  * where the video is; the line said at the player's position goes under the original.
@@ -203,7 +203,7 @@ public final class DualCaptions implements Player.Listener {
      */
     @Nullable
     static String[] translateBatch(List<String> lines, String language) throws Exception {
-        // MEETUBE(transcript words): the captions and the Transcript ask for the same batches, and
+        // YmnTube(transcript words): the captions and the Transcript ask for the same batches, and
         // every reopen asked again; Google answers a burst with HTTP 429 for a while (word taps too).
         String key = language + "\n" + android.text.TextUtils.join("\n", lines);
         synchronized (BATCHES) {

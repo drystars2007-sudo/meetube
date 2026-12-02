@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(issue #177): the phone sheet theme supplies the surface. Only the controls scroll. -->
+<!-- YmnTube(issue #177): the phone sheet theme supplies the surface. Only the controls scroll. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -68,7 +68,7 @@
                     android:contentDescription="@string/mobile_settings_equalizer_enable" />
             </LinearLayout>
 
-            <!-- MEETUBE(autoeq): headphone correction, independent of the switch above -->
+            <!-- YmnTube(autoeq): headphone correction, independent of the switch above -->
             <LinearLayout
                 android:id="@+id/equalizer_autoeq_row"
                 android:layout_width="match_parent"
@@ -104,7 +104,7 @@
                 app:chipSpacingHorizontal="8dp"
                 app:chipSpacingVertical="8dp" />
 
-            <!-- MEETUBE(eq bands): the rotate button turns the bands upright, side by side. -->
+            <!-- YmnTube(eq bands): the rotate button turns the bands upright, side by side. -->
             <LinearLayout
                 android:id="@+id/equalizer_bands_header"
                 android:layout_width="match_parent"

@@ -242,7 +242,7 @@ public class CastPickerSheet {
     }
 
     /**
-     * MEETUBE(issue #253): a connected car (Android Auto, or the car's own screen) is offered for a
+     * YmnTube(issue #253): a connected car (Android Auto, or the car's own screen) is offered for a
      * MeeTune song, and only a tap sends it there: the song from where it is, then its Up next.
      */
     private boolean addCarRow() {

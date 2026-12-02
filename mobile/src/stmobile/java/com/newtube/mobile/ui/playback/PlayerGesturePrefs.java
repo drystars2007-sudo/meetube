@@ -29,7 +29,7 @@ public final class PlayerGesturePrefs {
     }
 
     /**
-     * MEETUBE(issue #333): swipe up and down on the left of the fullscreen video for brightness, on
+     * YmnTube(issue #333): swipe up and down on the left of the fullscreen video for brightness, on
      * the right for volume, each its own switch. Both start from the old shared one (KEY_LEVEL_SWIPES).
      */
     public static boolean isBrightnessSwipeOn(Context context) {

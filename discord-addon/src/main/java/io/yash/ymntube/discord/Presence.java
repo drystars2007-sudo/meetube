@@ -1,4 +1,4 @@
-package io.yash.meetube.discord;
+package io.yash.ymntube.discord;
 
 import android.os.Build;
 import android.os.SystemClock;
@@ -26,7 +26,7 @@ import okhttp3.WebSocket;
 import okhttp3.WebSocketListener;
 
 /**
- * MeeTube's Discord status add-on: one user-gateway session that carries the "Watching" or
+ * YmnTube's Discord status add-on: one user-gateway session that carries the "Watching" or
  * "Listening to" activity. Loaded by the app from a downloaded dex and driven by reflection
  * (contract in docs/discord-presence/README.md); OkHttp and org.json are the app's own.
  *

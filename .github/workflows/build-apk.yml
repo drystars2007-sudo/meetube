@@ -51,14 +51,14 @@ jobs:
         run: |
           mkdir dist
           shopt -s nullglob
-          apks=(mobile/build/outputs/renamed_apks/stmobileRelease/MeeTube_*_universal.apk)
+          apks=(mobile/build/outputs/renamed_apks/stmobileRelease/YmnTube_*_universal.apk)
           if [ ${#apks[@]} -eq 0 ]; then
             echo "::error::No universal release APK was produced"
             exit 1
           fi
           for f in "${apks[@]}"; do
             filename=${f##*/}
-            if [[ "$filename" =~ ^MeeTube_([^_]+)_universal\.apk$ ]]; then
+            if [[ "$filename" =~ ^YmnTube_([^_]+)_universal\.apk$ ]]; then
               version=${BASH_REMATCH[1]}
               cp "$f" "dist/YmnTube_universal_${version}_release.apk"
             else

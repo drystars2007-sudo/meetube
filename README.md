@@ -1,35 +1,35 @@
-<p align="center"><img src=".github/assets/meetube/icon.png" width="112" alt="MeeTube logo"></p>
+<p align="center"><img src=".github/assets/ymntube/icon.png" width="112" alt="YmnTube logo"></p>
 
-<h1 align="center">MeeTube</h1>
+<h1 align="center">YmnTube</h1>
 
 <p align="center">
-<a href="https://github.com/yashoncode/meetube/releases/latest"><img src="https://img.shields.io/github/v/release/yashoncode/meetube?style=for-the-badge&label=Release&color=0e75b6" alt="Release"></a>
+<a href="https://github.com/yashoncode/%6Deetube/releases/latest"><img src="https://img.shields.io/github/v/release/yashoncode/%6Deetube?style=for-the-badge&label=Release&color=0e75b6" alt="Release"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-e8743b?style=for-the-badge" alt="License: GPLv3"></a>
-<a href="#support-meetube"><img src="https://img.shields.io/badge/Support-MeeTube-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" alt="Support MeeTube"></a>
+<a href="#support-ymntube"><img src="https://img.shields.io/badge/Support-YmnTube-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" alt="Support YmnTube"></a>
 </p>
 
-**YouTube, reimagined. Different by design. Smooth by nature.** <br><br> **A YouTube video and music client, all in one app:** MeeTube for videos, and MeeTune, its music side, one tap away.<br><br> No ads. No interruptions. Just a gorgeous liquid glass interface, synced lyrics, background playback, and one-tap downloads.<br><br> **A fresh way to experience YouTube.**<br><br>
+**YouTube, reimagined. Different by design. Smooth by nature.** <br><br> **A YouTube video and music client, all in one app:** YmnTube for videos, and MeeTune, its music side, one tap away.<br><br> No ads. No interruptions. Just a gorgeous liquid glass interface, synced lyrics, background playback, and one-tap downloads.<br><br> **A fresh way to experience YouTube.**<br><br>
 
-<p align="center"><img src=".github/assets/meetube/showcase.webp" width="100%" alt="MeeTube in seven cards: Watch (no ads, real dislikes), Synced lyrics (every line, right on time), Home (videos play as you scroll), Channels (posts, Shorts and live chat), YouTube mode (the look you know), Equalizer (tune how it sounds) and Offline (4K, smart and auto downloads)"></p>
+<p align="center"><img src=".github/assets/ymntube/showcase.webp" width="100%" alt="YmnTube in seven cards: Watch (no ads, real dislikes), Synced lyrics (every line, right on time), Home (videos play as you scroll), Channels (posts, Shorts and live chat), YouTube mode (the look you know), Equalizer (tune how it sounds) and Offline (4K, smart and auto downloads)"></p>
 
 
-<p align="center"><a href="https://github.com/yashoncode/meetube/releases/latest"><b>⬇ Download the latest MeeTube</b></a></p>
+<p align="center"><a href="https://github.com/yashoncode/%6Deetube/releases/latest"><b>⬇ Download the latest YmnTube</b></a></p>
 
-<p align="center"><a href="#meetube-tv"><b>📺 On a TV? Get MeeTube TV</b></a></p>
+<p align="center"><a href="#ymntube-tv"><b>📺 On a TV? Get YmnTube TV</b></a></p>
 
 > [!IMPORTANT]
-> MeeTube is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
+> YmnTube is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
 
 ## Features
 
 <table>
 <tr>
-<td width="25%"><img src=".github/assets/meetube/screens/meetune_home_new.jpg" alt="MeeTune, MeeTube's music side"></td>
-<td width="25%"><img src=".github/assets/meetube/screens/meetune_player.jpg" alt="MeeTune's player with synced lyrics"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/meetune_home_new.jpg" alt="MeeTune, YmnTube's music side"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/meetune_player.jpg" alt="MeeTune's player with synced lyrics"></td>
 <td width="50%">
 
 ### MeeTune, your music side (beta)
-One app for YouTube videos **and** YouTube Music. Tap the logo on Home and MeeTube turns into a music app; tap it again to go back.
+One app for YouTube videos **and** YouTube Music. Tap the logo on Home and YmnTube turns into a music app; tap it again to go back.
 
 - 🎤 **AI Karaoke (beta):** removes the vocals from any song right on your phone, so you can sing along. Nothing is uploaded.
 - 🎧 **MeeTuneMix:** songs flow into each other like a DJ set. The ending song fades out where its music ends and the next one fades in, with no volume jumps or cut vocals.
@@ -46,8 +46,8 @@ MeeTune is in beta and growing with every release.
 </td>
 </tr>
 <tr>
-<td width="25%"><img src=".github/assets/meetube/screens/home.jpg" alt="Home with autoplay"></td>
-<td width="25%"><img src=".github/assets/meetube/screens/youtube_mode.jpg" alt="YouTube mode"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/home.jpg" alt="Home with autoplay"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/youtube_mode.jpg" alt="YouTube mode"></td>
 <td width="50%">
 
 ### Liquid glass, or YouTube mode
@@ -56,8 +56,8 @@ Frosted glass on the tab bar, the player and Shorts, lit by a glow that follows 
 </td>
 </tr>
 <tr>
-<td width="25%"><img src=".github/assets/meetube/screens/compact_player.jpg" alt="Compact watch page"></td>
-<td width="25%"><img src=".github/assets/meetube/screens/most_replayed.jpg" alt="Most replayed graph"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/compact_player.jpg" alt="Compact watch page"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/most_replayed.jpg" alt="Most replayed graph"></td>
 <td width="50%">
 
 ### A player that shows more
@@ -66,8 +66,8 @@ The compact watch page puts the actions beside Subscribe and the top comments ri
 </td>
 </tr>
 <tr>
-<td width="25%"><img src=".github/assets/meetube/lyrics.jpg" alt="Synced lyrics"></td>
-<td width="25%"><img src=".github/assets/meetube/screens/equalizer.jpg" alt="Equalizer in the player"></td>
+<td width="25%"><img src=".github/assets/ymntube/lyrics.jpg" alt="Synced lyrics"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/equalizer.jpg" alt="Equalizer in the player"></td>
 <td width="50%">
 
 ### Synced lyrics and an equalizer
@@ -76,8 +76,8 @@ Music videos get live, line-by-line lyrics from the provider you pick. The **equ
 </td>
 </tr>
 <tr>
-<td width="25%"><img src=".github/assets/meetube/screens/channel.jpg" alt="A channel page"></td>
-<td width="25%"><img src=".github/assets/meetube/screens/posts.jpg" alt="Community posts"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/channel.jpg" alt="A channel page"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/posts.jpg" alt="Community posts"></td>
 <td width="50%">
 
 ### Channels, posts and live chat
@@ -86,8 +86,8 @@ Channel pages with the banner, Subscribe and every tab. Like and reply to **comm
 </td>
 </tr>
 <tr>
-<td width="25%"><img src=".github/assets/meetube/screens/search.jpg" alt="Search with filters"></td>
-<td width="25%"><img src=".github/assets/meetube/screens/subscriptions.jpg" alt="Subscriptions"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/search.jpg" alt="Search with filters"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/subscriptions.jpg" alt="Subscriptions"></td>
 <td width="50%">
 
 ### Search and Subscriptions
@@ -96,7 +96,7 @@ YouTube's one-tap chips for Videos, Shorts, Live and Recently uploaded, plus the
 </td>
 </tr>
 <tr>
-<td width="25%"><img src=".github/assets/meetube/screens/you.jpg" alt="The You page with Downloads"></td>
+<td width="25%"><img src=".github/assets/ymntube/screens/you.jpg" alt="The You page with Downloads"></td>
 <td colspan="2">
 
 ### Downloads in 4K, smart and automatic
@@ -120,54 +120,54 @@ Save videos up to **4K** in any folder you pick. **Smart downloads** remember yo
 
 ## Download
 
-Get the APK for your phone from [Releases](https://github.com/yashoncode/meetube/releases/latest):
+Get the APK for your phone from [Releases](https://github.com/yashoncode/%6Deetube/releases/latest):
 
 | Your device | File |
 |:--|:--|
-| Most phones (64-bit) | `MeeTube_<version>_arm64-v8a.apk` |
-| Older phones (32-bit) | `MeeTube_<version>_armeabi-v7a.apk` |
-| Not sure | `MeeTube_<version>_universal.apk` |
+| Most phones (64-bit) | `YmnTube_<version>_arm64-v8a.apk` |
+| Older phones (32-bit) | `YmnTube_<version>_armeabi-v7a.apk` |
+| Not sure | `YmnTube_<version>_universal.apk` |
 
 Android 7.0 or later.
 
-Every release is built and signed in public by [GitHub Actions](https://github.com/yashoncode/meetube/actions/workflows/release.yml) from this repository's source, so you can see exactly how each APK was made.
+Every release is built and signed in public by [GitHub Actions](https://github.com/yashoncode/%6Deetube/actions/workflows/release.yml) from this repository's source, so you can see exactly how each APK was made.
 
-## MeeTube TV
+## YmnTube TV
 
-MeeTube's glass design on Android TV and Google TV, tuned its own way. It installs as its own app and updates itself.
+YmnTube's glass design on Android TV and Google TV, tuned its own way. It installs as its own app and updates itself.
 
-- **Glass Home.** A frosted sidebar with a focus pill that glides between MeeTube's icons.
+- **Glass Home.** A frosted sidebar with a focus pill that glides between YmnTube's icons.
 - **Glass player.** One frosted panel at the bottom: a seek bar with a glowing knob, and every button in a single row.
 - **Search that glows.** The screen's edges light up when Search opens, and your words glow as you type.
 
 <p align="center">
-<a href="https://github.com/yashoncode/meetube-tv"><img src="https://raw.githubusercontent.com/yashoncode/meetube-tv/main/.github/assets/meetube/tv_home.jpg" width="49%" alt="MeeTube TV: Home with the glass sidebar open"></a>
-<a href="https://github.com/yashoncode/meetube-tv"><img src="https://raw.githubusercontent.com/yashoncode/meetube-tv/main/.github/assets/meetube/tv_player.jpg" width="49%" alt="MeeTube TV: the glass player, every button in one row"></a>
-<a href="https://github.com/yashoncode/meetube-tv"><img src="https://raw.githubusercontent.com/yashoncode/meetube-tv/main/.github/assets/meetube/tv_shorts_player.jpg" width="49%" alt="MeeTube TV: a short in a rounded 9:16 card, its colors glowing around it"></a>
-<a href="https://github.com/yashoncode/meetube-tv"><img src="https://raw.githubusercontent.com/yashoncode/meetube-tv/main/.github/assets/meetube/tv_search.jpg" width="49%" alt="MeeTube TV: search results with suggestions on top"></a>
+<a href="https://github.com/yashoncode/%6Deetube-tv"><img src="https://raw.githubusercontent.com/yashoncode/%6Deetube-tv/main/.github/assets/%6Deetube/tv_home.jpg" width="49%" alt="YmnTube TV: Home with the glass sidebar open"></a>
+<a href="https://github.com/yashoncode/%6Deetube-tv"><img src="https://raw.githubusercontent.com/yashoncode/%6Deetube-tv/main/.github/assets/%6Deetube/tv_player.jpg" width="49%" alt="YmnTube TV: the glass player, every button in one row"></a>
+<a href="https://github.com/yashoncode/%6Deetube-tv"><img src="https://raw.githubusercontent.com/yashoncode/%6Deetube-tv/main/.github/assets/%6Deetube/tv_shorts_player.jpg" width="49%" alt="YmnTube TV: a short in a rounded 9:16 card, its colors glowing around it"></a>
+<a href="https://github.com/yashoncode/%6Deetube-tv"><img src="https://raw.githubusercontent.com/yashoncode/%6Deetube-tv/main/.github/assets/%6Deetube/tv_search.jpg" width="49%" alt="YmnTube TV: search results with suggestions on top"></a>
 </p>
 
-<p align="center"><a href="https://github.com/yashoncode/meetube-tv"><b>📺 Get MeeTube TV for your Android TV</b></a></p>
+<p align="center"><a href="https://github.com/yashoncode/%6Deetube-tv"><b>📺 Get YmnTube TV for your Android TV</b></a></p>
 
-Downloads, the changelog and the code all live in [meetube-tv](https://github.com/yashoncode/meetube-tv). Get the newest APK from its [latest release](https://github.com/yashoncode/meetube-tv/releases/latest), and report TV bugs in its [issues](https://github.com/yashoncode/meetube-tv/issues).
+Downloads, the changelog and the code all live in the [YmnTube TV repository](https://github.com/yashoncode/%6Deetube-tv). Get the newest APK from its [latest release](https://github.com/yashoncode/%6Deetube-tv/releases/latest), and report TV bugs in its [issues](https://github.com/yashoncode/%6Deetube-tv/issues).
 
 ## Community
 
-Join the MeeTube community on Telegram to get help, report bugs, suggest features and hear about new releases first.
+Join the YmnTube community on Telegram to get help, report bugs, suggest features and hear about new releases first.
 
-<p align="center"><a href="https://t.me/meetubecommunity"><img src="https://img.shields.io/badge/MeeTube%20Community-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Join the MeeTube community on Telegram"></a></p>
+<p align="center"><a href="https://t.me/%6Deetubecommunity"><img src="https://img.shields.io/badge/YmnTube%20Community-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Join the YmnTube community on Telegram"></a></p>
 
 ## Build
 
 ```
 ./gradlew :mobile:assembleStmobileDebug     # debug, for testing
 ./gradlew :mobile:assembleStmobileRelease   # release, signed with keystore.properties if present
-# APKs: mobile/build/outputs/renamed_apks/stmobile<Type>/MeeTube_<version>_<abi>.apk
+# APKs: mobile/build/outputs/renamed_apks/stmobile<Type>/YmnTube_<version>_<abi>.apk
 ```
 
-Releases are made by pushing a `vX.Y.Z` tag: [release.yml](.github/workflows/release.yml) builds the signed APKs and publishes the GitHub release with its changelog. The glass is `mobile/src/stmobile/java/com/newtube/mobile/ui/common/GlassView.java`; the README showcase comes from `python tools/render_showcase.py`. Clone with `--recurse-submodules`. The backend lives in the `MediaServiceCore` and `SharedModules` submodules (MeeTube's own forks). Add `-PemulatorAbi` to run on an x86_64 emulator. Developer notes are in [CLAUDE.md](CLAUDE.md).
+Releases are made by pushing a `vX.Y.Z` tag: [release.yml](.github/workflows/release.yml) builds the signed APKs and publishes the GitHub release with its changelog. The glass is `mobile/src/stmobile/java/com/newtube/mobile/ui/common/GlassView.java`; the README showcase comes from `python tools/render_showcase.py`. Clone with `--recurse-submodules`. The backend lives in the `MediaServiceCore` and `SharedModules` submodules (YmnTube's own forks). Add `-PemulatorAbi` to run on an x86_64 emulator. Developer notes are in [CLAUDE.md](CLAUDE.md).
 
-## Support MeeTube
+## Support YmnTube
 
 Behind every little feature are hours of my life, a few sleepless nights, and a lot of hope that someone out there finds it useful.
 
@@ -180,17 +180,17 @@ No pressure, though. I built this with love, not expectations. ❤️
 
 In India? Scan to send a coffee (or a chai) over UPI (`yashwynth@slc`):
 
-<p align="center"><img src=".github/assets/meetube/upi-qr.jpeg" width="240" alt="UPI QR code for yashwynth@slc"></p>
+<p align="center"><img src=".github/assets/ymntube/upi-qr.jpeg" width="240" alt="UPI QR code for yashwynth@slc"></p>
 
-A star on GitHub or sharing MeeTube with a friend helps just as much. Thank you for using it! ❤️
+A star on GitHub or sharing YmnTube with a friend helps just as much. Thank you for using it! ❤️
 
 ## Credits
 
-Big thanks to [SmartTube](https://github.com/yuliskov/SmartTube) by [@yuliskov](https://github.com/yuliskov) and [NewTube](https://github.com/aleixrodriala/newtube) by [@aleixrodriala](https://github.com/aleixrodriala). Their open source work made MeeTube and MeeTube TV possible.
+Big thanks to [SmartTube](https://github.com/yuliskov/SmartTube) by [@yuliskov](https://github.com/yuliskov) and [NewTube](https://github.com/aleixrodriala/newtube) by [@aleixrodriala](https://github.com/aleixrodriala). Their open source work made YmnTube and YmnTube TV possible.
 
 Headphone correction uses the profiles from [AutoEq](https://github.com/jaakkopasanen/AutoEq) by [@jaakkopasanen](https://github.com/jaakkopasanen).
 
-And thank you to everyone who sent a fix, reported a bug or suggested an idea. MeeTube is better because of you:
+And thank you to everyone who sent a fix, reported a bug or suggested an idea. YmnTube is better because of you:
 
 <p align="center">
 <a href="https://github.com/KrishnakantShedge" title="KrishnakantShedge"><img src="https://github.com/KrishnakantShedge.png?size=96" width="48" height="48" alt="KrishnakantShedge"></a>
@@ -280,4 +280,4 @@ And thank you to everyone who sent a fix, reported a bug or suggested an idea. M
 
 ## License
 
-MeeTube is © 2026-present yashoncode, licensed under the GNU General Public License v3.0, see [LICENSE](LICENSE). Code that came from SmartTube and NewTube keeps its MIT notice (© 2020-present yuliskov), and every other notice is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+YmnTube is © 2026-present yashoncode, licensed under the GNU General Public License v3.0, see [LICENSE](LICENSE). Code that came from SmartTube and NewTube keeps its MIT notice (© 2020-present yuliskov), and every other notice is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

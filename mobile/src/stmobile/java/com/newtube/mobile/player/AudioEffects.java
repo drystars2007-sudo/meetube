@@ -13,7 +13,7 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 
 import java.util.function.Consumer;
 
-/** MEETUBE(issue #177): optional effects on the main player's session; failures never stop audio. */
+/** YmnTube(issue #177): optional effects on the main player's session; failures never stop audio. */
 public final class AudioEffects {
     private static final String TAG = AudioEffects.class.getSimpleName();
     @Nullable private static AudioEffects sCurrent;
@@ -60,7 +60,7 @@ public final class AudioEffects {
         mVolume = volume;
         if (mEnhancer != null) {
             try {
-                // MEETUBE(issue #272): +10 dB per doubling (200% = +10 dB), what the ear hears as twice as loud;
+                // YmnTube(issue #272): +10 dB per doubling (200% = +10 dB), what the ear hears as twice as loud;
                 // the amplitude's +6 dB was hardly heard once the effect's limiter met loud music.
                 mEnhancer.setTargetGain(boostMb(volume));
                 mEnhancer.setEnabled(volume > 1f);
@@ -142,7 +142,7 @@ public final class AudioEffects {
             return;
         }
         try {
-            // MEETUBE(eq switch): the effect stays on and Off is a flat curve. setEnabled() rebuilds
+            // YmnTube(eq switch): the effect stays on and Off is a flat curve. setEnabled() rebuilds
             // the phone's effect chain, which dropped the sound for about a second on every switch.
             int preset = AudioPreferences.getPreset(context);
             if (!enabled) {
@@ -263,9 +263,9 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUBE(dolby-session): tells the phone's own effect engines (Dolby Atmos / Dolby Audio on the
+     * YmnTube(dolby-session): tells the phone's own effect engines (Dolby Atmos / Dolby Audio on the
      * phones that ship it, Wavelet, OEM sound modes) about the main player's session, so the system's
-     * Dolby switch shapes MeeTube too, like it does Spotify and YT Music. Without it they never attach.
+     * Dolby switch shapes YmnTube too, like it does Spotify and YT Music. Without it they never attach.
      */
     private void announce(String action, int sessionId) {
         if (sessionId <= 0) {

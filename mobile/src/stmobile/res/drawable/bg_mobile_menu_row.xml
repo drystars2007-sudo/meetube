@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(glass press): a sheet row's press: a rounded glass highlight inset from the sheet's edges. -->
+<!-- YmnTube(glass press): a sheet row's press: a rounded glass highlight inset from the sheet's edges. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android" android:enterFadeDuration="90" android:exitFadeDuration="380">
     <item android:state_pressed="true">
         <shape android:shape="rectangle">

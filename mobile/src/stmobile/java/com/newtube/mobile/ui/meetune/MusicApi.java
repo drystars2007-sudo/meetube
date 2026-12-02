@@ -30,7 +30,7 @@ import okhttp3.Response;
 
 /**
  * MEETUNE: YouTube Music's own InnerTube (client WEB_REMIX at music.youtube.com). Signed out it
- * answers as a visitor; with MeeTube's web sign-in it sends the same .youtube.com cookies with the
+ * answers as a visitor; with YmnTube's web sign-in it sends the same .youtube.com cookies with the
  * music origin's SAPISIDHASH, so Home, Library and the mixes are the account's. Blocking: call from
  * a worker ({@link MeeTune#run}).
  */

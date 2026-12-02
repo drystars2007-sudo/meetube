@@ -44,7 +44,7 @@ public class MeeTuneWidget extends AppWidgetProvider {
     private static final String ACTION_PLAY_PAUSE = "ymn.ymntube.studio.meetune.widget.PLAY_PAUSE";
     private static final String ACTION_NEXT = "ymn.ymntube.studio.meetune.widget.NEXT";
     private static final String ACTION_SHUFFLE = "ymn.ymntube.studio.meetune.widget.SHUFFLE";
-    /** The look the widgets came with, as MeeTube's own. */
+    /** The look the widgets came with, as YmnTube's own. */
     static final int DEFAULT_GLASS = 63;
 
     private static boolean sPlaying;

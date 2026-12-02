@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * MEETUBE(android auto, issue #253): a YouTube Music page as rows for the car's lists. A song is a
+ * YmnTube(android auto, issue #253): a YouTube Music page as rows for the car's lists. A song is a
  * row to play; an album, playlist, artist or mood is a row that opens its own page. Read only:
  * MeeTune's screens never call it.
  */
@@ -229,7 +229,7 @@ public final class CarMusic {
         Set<String> seen = new LinkedHashSet<>();
         for (com.liskovsoft.smartyoutubetv2.common.app.models.data.Video video : order) {
             if (video == null || video.videoId == null || !MeeTune.isMusic(video) || !seen.add(video.videoId)) {
-                continue; // a MeeTube video queued after the song stays on the phone
+                continue; // a YmnTube video queued after the song stays on the phone
             }
             MusicApi.Item item = MeeTune.item(video);
             String art = item.art != null ? item.art : MeeTune.art(video);

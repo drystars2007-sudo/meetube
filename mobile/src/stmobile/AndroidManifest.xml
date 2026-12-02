@@ -6,7 +6,7 @@
   ordinary touchscreen phones/tablets:
     * android.software.leanback  -> NOT required (TV manifest + leanbackassistant
       both declare it required=true; tools:replace forces the merged value false).
-    * android.hardware.touchscreen -> NOT required either (MEETUBE(tv), issue #21): Android TV and
+    * android.hardware.touchscreen -> NOT required either (YmnTube(tv), issue #21): Android TV and
       TV boxes have none, and the app is used there with the remote.
 
   SplashActivity already carries the normal LAUNCHER category in the main manifest,
@@ -49,7 +49,7 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- MeeTune's Phone music (issue #383): the songs already on the phone. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <!-- MEETUBE(tv install): finding and reaching the TV on the Wi-Fi (asked for on Android 17+). -->
+    <!-- YmnTube(tv install): finding and reaching the TV on the Wi-Fi (asked for on Android 17+). -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <!-- The in-app updater hands its APK straight to Android's installer (AppUpdates.systemInstaller):
@@ -81,7 +81,7 @@
 
     <!-- TV leftovers the phone never uses, dropped from the merged manifest: Play Protect scored
          "draw over other apps + record audio + uninstall apps + autostart on boot/screen on/charger"
-         as a banking trojan (3.2.5), and banking apps then refused to open while MeeTube was
+         as a banking trojan (3.2.5), and banking apps then refused to open while YmnTube was
          installed. Overlay was only for TV remote control (device link is forced off on the phone),
          voice search is RecognizerIntent (the recognizer app records, not us), uninstall was the TV
          bridge. RECEIVE_BOOT_COMPLETED stays: WorkManager's reschedule receiver needs it. -->
@@ -107,9 +107,9 @@
          player re-colours its watch page in place so the video never stops. -->
     <application
         android:name="com.newtube.mobile.MobileMainApplication"
-        android:banner="@drawable/meetube_tv_banner"
+        android:banner="@drawable/ymntube_tv_banner"
         android:theme="@style/Theme.NewTube"
-        android:icon="@drawable/ic_meetube_mark_default"
+        android:icon="@drawable/ic_ymntube_mark_default"
         tools:replace="android:name,android:theme,android:icon">
 
         <!-- TV autostart (boot, screen on, charger, shutdown...) for the remote control service,
@@ -128,13 +128,13 @@
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|uiMode"
-            android:theme="@style/Theme.MeeTube.Splash"
+            android:theme="@style/Theme.YmnTube.Splash"
             tools:replace="android:launchMode,android:configChanges">
-            <!-- MEETUBE(app icon): the launcher entries are the aliases below, one per icon. -->
+            <!-- YmnTube(app icon): the launcher entries are the aliases below, one per icon. -->
             <intent-filter tools:node="removeAll" />
         </activity>
 
-        <!-- MEETUBE(app icon): Settings > Customization > App icon enables exactly one (AppIcon). -->
+        <!-- YmnTube(app icon): Settings > Customization > App icon enables exactly one (AppIcon). -->
         <activity-alias
             android:name="com.newtube.mobile.icon.Default"
             android:enabled="true"
@@ -145,7 +145,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- YmnTube(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -159,7 +159,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- YmnTube(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -173,7 +173,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- YmnTube(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -187,7 +187,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- YmnTube(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -201,7 +201,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- YmnTube(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -215,7 +215,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- YmnTube(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -229,7 +229,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- YmnTube(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -243,11 +243,11 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- YmnTube(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
-        <!-- MEETUBE(app icon): the icons above on the White, Red and Glass icon backgrounds (AppIcon). -->
+        <!-- YmnTube(app icon): the icons above on the White, Red and Glass icon backgrounds (AppIcon). -->
         <activity-alias
             android:name="com.newtube.mobile.icon.DefaultWhite"
             android:enabled="false"
@@ -668,7 +668,7 @@
             android:name="com.newtube.mobile.ui.playback.MobilePlaybackService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
-        <!-- MEETUBE(lock screen): the playback session's media button receiver (vivo's lock screen card needs one). -->
+        <!-- YmnTube(lock screen): the playback session's media button receiver (vivo's lock screen card needs one). -->
         <receiver
             android:name="com.newtube.mobile.ui.playback.MobilePlaybackService$MediaButtons"
             android:exported="true">
@@ -676,7 +676,7 @@
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </receiver>
-        <!-- MEETUBE(widget): Quick actions (QuickActionsWidget), like the app icon's menu. -->
+        <!-- YmnTube(widget): Quick actions (QuickActionsWidget), like the app icon's menu. -->
         <receiver
             android:name="com.newtube.mobile.ui.common.QuickActionsWidget"
             android:label="@string/mobile_widget_quick_actions"
@@ -688,7 +688,7 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_quick_actions_info" />
         </receiver>
-        <!-- MEETUBE(widget): the home screen's Now playing (NowPlayingWidget). -->
+        <!-- YmnTube(widget): the home screen's Now playing (NowPlayingWidget). -->
         <receiver
             android:name="com.newtube.mobile.ui.playback.NowPlayingWidget"
             android:label="@string/mobile_widget_now_playing"
@@ -754,25 +754,25 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- MEETUBE(settings-transfer): invisible host for the settings file's save / open pickers. -->
+        <!-- YmnTube(settings-transfer): invisible host for the settings file's save / open pickers. -->
         <activity
             android:name="com.newtube.mobile.ui.settings.SettingsTransferActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- MEETUBE(download-folder): invisible host for the system folder picker. -->
+        <!-- YmnTube(download-folder): invisible host for the system folder picker. -->
         <activity
             android:name="com.newtube.mobile.downloads.DownloadFolderActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- MEETUBE(font): invisible host for the file picker of Settings > Font > Your font file. -->
+        <!-- YmnTube(font): invisible host for the file picker of Settings > Font > Your font file. -->
         <activity
             android:name="com.newtube.mobile.ui.common.AppFont$Picker"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- MEETUBE(seek thumb): invisible host for the image picker of the seek bar's picture. -->
+        <!-- YmnTube(seek thumb): invisible host for the image picker of the seek bar's picture. -->
         <activity
             android:name="com.newtube.mobile.ui.playback.SeekThumb"
             android:exported="false"
@@ -943,7 +943,7 @@
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
 
-        <!-- MEETUBE(android auto, issue #253): MeeTune in the car, sound only, on its own player
+        <!-- YmnTube(android auto, issue #253): MeeTune in the car, sound only, on its own player
              (CarMediaService). The phone's player and screens never use it. The car shows it as MeeTune,
              with MeeTune's icon: it plays only music. -->
         <service
@@ -970,7 +970,7 @@
             android:resource="@xml/automotive_app_desc" />
         <meta-data
             android:name="com.google.android.gms.car.application.theme"
-            android:resource="@style/Theme.MeeTube.Car" />
+            android:resource="@style/Theme.YmnTube.Car" />
         <!-- The same opt-in for cars that run Android themselves (Android Automotive OS). -->
         <meta-data
             android:name="com.android.automotive"

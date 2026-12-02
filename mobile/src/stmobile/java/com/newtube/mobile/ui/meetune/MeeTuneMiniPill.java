@@ -29,7 +29,7 @@ import java.util.Objects;
 
 /**
  * MeeTune's mini player: a song minimized from the music player docks as a glass pill (cover,
- * title, artist, play/pause) instead of MeeTube's video card. It floats above the bar; scrolling
+ * title, artist, play/pause) instead of YmnTube's video card. It floats above the bar; scrolling
  * down folds the bar into the open tab's circle and Search's with the pill between them, and
  * scrolling up (or tapping the tab's circle) unfolds it. OG Mode's docked bar never folds.
  */

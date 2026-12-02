@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- MEETUBE(playlist page): Russian labels for the phone playlist header. -->
+    <!-- YmnTube(playlist page): Russian labels for the phone playlist header. -->
     <string name="mobile_playlist_by_owner">от %1$s</string>
     <string name="mobile_playlist_type">Плейлист</string>
     <string name="mobile_playlist_download_all">Скачать всё</string>

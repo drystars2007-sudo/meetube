@@ -350,7 +350,7 @@ public class Media3TrackAdapterAudioTest {
         assertEquals("251", playing[1]);
     }
 
-    // MEETUBE(issue #256): a preferred language's dub before the original.
+    // YmnTube(issue #256): a preferred language's dub before the original.
 
     @Test
     public void aPreferredLanguagesHumanDubPlaysOverTheOriginal() {

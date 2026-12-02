@@ -44,7 +44,7 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 /**
- * MEETUBE(lyrics): a song's lyrics. YouTube Music names the recording - its own title, artists and length for this
+ * YmnTube(lyrics): a song's lyrics. YouTube Music names the recording - its own title, artists and length for this
  * video - and lrc.red's search settles which recording that is (its ISRC and true length). Then every
  * source is asked at once and the answers are taken in a fixed priority order, so a miss never
  * costs a round trip of its own and a faster, lower source never pre-empts a better one: the first
@@ -59,7 +59,7 @@ import okhttp3.ResponseBody;
  */
 final class Lyrics {
     private static final String LRCLIB = "https://lrclib.net/api/search?track_name=";
-    static final String AGENT = "MeeTube (https://github.com/yashoncode/meetube)";
+    static final String AGENT = "YmnTube (https://github.com/yashoncode/%6Deetube)";
     /** How far a recording's length may be from the video's for its timing to be this video's. */
     static final int SAME_LENGTH_S = 3;
     /** Fewer lines than this is a vandalised or stub entry ("probe"), not lyrics. */
@@ -147,7 +147,7 @@ final class Lyrics {
     }
 
     /**
-     * MEETUBE(lyrics): one provider's lyrics for {@code song}, the listener's pick in the provider
+     * YmnTube(lyrics): one provider's lyrics for {@code song}, the listener's pick in the provider
      * chooser. {@code result} gets them on the main thread (timed as {@link Song#lyrics} times them),
      * or null when that provider has none; the answer is kept with the song either way.
      */
@@ -259,7 +259,7 @@ final class Lyrics {
     }
 
     /**
-     * MEETUBE(lyrics): one video's song as the sources were asked about it - what they are asked,
+     * YmnTube(lyrics): one video's song as the sources were asked about it - what they are asked,
      * whether timing can be this video's, and each one's answer so far, so the provider chooser
      * shows what each has and switches without asking again. Filled on the lookup's thread before it
      * is handed on; touched only on the main thread after that.

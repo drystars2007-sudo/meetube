@@ -8,7 +8,7 @@ import android.os.Bundle;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.common.LocalizedPickerActivity;
 
-/** MEETUBE(download-folder): an invisible host for the system folder picker, so any screen can open it. */
+/** YmnTube(download-folder): an invisible host for the system folder picker, so any screen can open it. */
 public final class DownloadFolderActivity extends LocalizedPickerActivity {
     private static final int REQUEST_TREE = 1;
 

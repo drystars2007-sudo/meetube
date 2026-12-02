@@ -25,7 +25,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * MEETUBE(ambient): YouTube's ambient mode. Every couple of seconds a tiny frame is read off the
+ * YmnTube(ambient): YouTube's ambient mode. Every couple of seconds a tiny frame is read off the
  * playing video, box-blurred, saturated, and painted as the watch page's background behind the
  * title - a soft glow that spreads down from the player and fades into the page colour. New frames
  * cross-fade in so the glow drifts with the scene instead of jumping.
@@ -45,7 +45,7 @@ public final class AmbientGlow implements Runnable {
     private static final long FADE_MS = 1200;
     private static final int GLOW_ALPHA = 210; // ~0.8: YouTube's glow reads strong right under the video
 
-    private static final String PREFS = "meetube_player";
+    private static final String PREFS = "ymntube_player";
     private static final String KEY_ON = "ambient_mode";
 
     private final View mHost;
@@ -85,7 +85,7 @@ public final class AmbientGlow implements Runnable {
     }
 
     /**
-     * MEETUBE(issue #6, meetube-tv): {@code column} (the tablet's Up next column beside the video)
+     * YmnTube(issue #6, YmnTube TV): {@code column} (the tablet's Up next column beside the video)
      * glows from its top too, so the light reaches across the whole page; null gives it back
      * {@code pageColor}.
      */
@@ -201,7 +201,7 @@ public final class AmbientGlow implements Runnable {
         }
     }
 
-    /** MEETUBE(playlist page): shared tiny-bitmap box blur for ambient video frames and playlist covers. */
+    /** YmnTube(playlist page): shared tiny-bitmap box blur for ambient video frames and playlist covers. */
     public static void blur(Bitmap bitmap) {
         int w = bitmap.getWidth();
         int h = bitmap.getHeight();

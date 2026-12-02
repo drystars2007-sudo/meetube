@@ -38,7 +38,7 @@ import java.util.function.BooleanSupplier;
 import okhttp3.Request;
 
 /**
- * MEETUBE(transcript): the video's transcript under it, like YouTube's panel. YouTube's own
+ * YmnTube(transcript): the video's transcript under it, like YouTube's panel. YouTube's own
  * get_transcript refuses this app (LyricsSources), but its panel is the caption track, and the
  * player already holds those links: one is fetched as json3 (an event per caption) here. The
  * uploader's captions win over the automatic ones. The line being said lights up and stays in view
@@ -77,7 +77,7 @@ final class TranscriptSheet {
         long endMs;
         final String text;
         final String time;
-        /** MEETUBE(transcript words): where each timed word starts in {@link #text}, and when it is said. */
+        /** YmnTube(transcript words): where each timed word starts in {@link #text}, and when it is said. */
         final int[] wordAt;
         final long[] wordMs;
         /** In the second captions language, once its batch is back; null until then or when off. */
@@ -131,7 +131,7 @@ final class TranscriptSheet {
         return mine != null ? mine : english != null ? english : first != null ? first : auto;
     }
 
-    /** MEETUBE(ask): the whole transcript as "[m:ss] words" lines, for AskSheet. Off the main thread. */
+    /** YmnTube(ask): the whole transcript as "[m:ss] words" lines, for AskSheet. Off the main thread. */
     static String timedText(@NonNull MediaSubtitle track) throws Exception {
         String url = track.getBaseUrl().replaceAll("([?&])fmt=[^&]*", "$1fmt=json3");
         StringBuilder out = new StringBuilder();
@@ -163,7 +163,7 @@ final class TranscriptSheet {
         return dialog;
     }
 
-    // MEETUBE(transcript-panel): a fresh body resets the search, list and their listeners.
+    // YmnTube(transcript-panel): a fresh body resets the search, list and their listeners.
     static Runnable bindPanel(@NonNull CommentsPanelLayout panel, @NonNull MediaSubtitle track,
                               @NonNull Playback playback, boolean noLyrics) {
         ViewGroup sheet = (ViewGroup) panel.getSheet();
@@ -234,7 +234,7 @@ final class TranscriptSheet {
             }
             List<Line> answer = lines;
             main.post(() -> {
-                if (bound[0]) { // MEETUBE(transcript-panel): ignore the previous binding's answer
+                if (bound[0]) { // YmnTube(transcript-panel): ignore the previous binding's answer
                     stopFollowing[0] = show(content, answer, playback, active);
                 }
             });
@@ -255,7 +255,7 @@ final class TranscriptSheet {
         LinearLayoutManager layout = new LinearLayoutManager(list.getContext());
         list.setLayoutManager(layout);
         String language = DualCaptions.language(content.getContext());
-        // MEETUBE(transcript words): Play this line, once. The end is acted on only after the player
+        // YmnTube(transcript words): Play this line, once. The end is acted on only after the player
         // was seen inside the line: right after the seek it can still report the old position.
         long[] replay = {-1, -1}; // start, end; -1 when off
         boolean[] armed = {false};
@@ -345,7 +345,7 @@ final class TranscriptSheet {
             @Override
             public void run() {
                 if (!showing.getAsBoolean() || !list.isAttachedToWindow()) {
-                    return; // MEETUBE(transcript-panel): the panel stays attached while closed
+                    return; // YmnTube(transcript-panel): the panel stays attached while closed
                 }
                 long at = playback.positionMs();
                 int said = adapter.said(at);
@@ -369,7 +369,7 @@ final class TranscriptSheet {
                             return boxStart + (boxEnd - boxStart) / 4 - viewStart; // a quarter down
                         }
                     };
-                    // MEETUBE(issue #311): opened mid-video, the smooth scroll ran from line 0 through
+                    // YmnTube(issue #311): opened mid-video, the smooth scroll ran from line 0 through
                     // every row to the one said, restarted on each tick until it got there: a stutter.
                     // Off screen it jumps; a scroll already running is left to finish.
                     View row = layout.findViewByPosition(said);
@@ -402,7 +402,7 @@ final class TranscriptSheet {
     }
 
     /**
-     * MEETUBE(dual captions): every line in the second captions language too, as the player's second
+     * YmnTube(dual captions): every line in the second captions language too, as the player's second
      * caption line (DualCaptions): batches from the line being said to the end, then the start.
      */
     private static void translate(List<Line> lines, Adapter adapter, long positionMs, String language,
@@ -529,7 +529,7 @@ final class TranscriptSheet {
     }
 
     /**
-     * MEETUBE(transcript words): the word's card over the row: the word, its Google translation and
+     * YmnTube(transcript words): the word's card over the row: the word, its Google translation and
      * dictionary meanings, and the line's. The video waits while it is open and goes on after it if
      * it was playing.
      */

@@ -9,7 +9,7 @@ import androidx.media3.common.Player;
 import java.util.Objects;
 
 /**
- * MEETUBE(android auto, issue #253): what the car sees of its player. The real player, except that
+ * YmnTube(android auto, issue #253): what the car sees of its player. The real player, except that
  * while car lyrics are on the line being sung takes the song title's place, and the title moves
  * next to the artist. Only the car's session uses it.
  */

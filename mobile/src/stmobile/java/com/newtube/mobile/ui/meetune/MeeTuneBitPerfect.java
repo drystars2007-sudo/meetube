@@ -22,7 +22,7 @@ import androidx.media3.exoplayer.audio.ForwardingAudioSink;
  * MEETUNE: Bit-perfect USB DAC output. On Android 14+, with a USB DAC plugged in, a song's PCM goes
  * to the DAC untouched and at its own sample rate: just before the song's AudioTrack opens, Android
  * is asked for the DAC's BIT_PERFECT mixer in exactly that format (AudioManager
- * setPreferredMixerAttributes), so the system mixer neither resamples nor mixes it. MeeTube videos,
+ * setPreferredMixerAttributes), so the system mixer neither resamples nor mixes it. YmnTube videos,
  * a DAC that doesn't offer that format, and the switch off all clear the request (the shared mixer
  * as usual). The equalizer, Spatial sound and a volume other than 100% still shape the samples.
  */

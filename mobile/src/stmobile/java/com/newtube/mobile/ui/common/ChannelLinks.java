@@ -14,7 +14,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * MEETUBE(issue #310): "@handle" mentions and youtube.com channel links in a description open
+ * YmnTube(issue #310): "@handle" mentions and youtube.com channel links in a description open
  * that channel in the app, as on YouTube, instead of being plain text or leaving for the browser.
  */
 public final class ChannelLinks {

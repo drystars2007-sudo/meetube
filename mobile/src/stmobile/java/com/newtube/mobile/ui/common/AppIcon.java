@@ -17,7 +17,7 @@ import androidx.annotation.DrawableRes;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * MEETUBE(app icon): the launcher icon picked in Settings > Customization. Each icon is an
+ * YmnTube(app icon): the launcher icon picked in Settings > Customization. Each icon is an
  * {@code activity-alias} of SplashActivity (stmobile AndroidManifest, com.newtube.mobile.icon.*) and
  * exactly one is enabled. The in-app marks (Home's brand pill, the update sheet) follow the pick too;
  * the launch animation is the same for every icon (LaunchSplash). Only icons built into the APK can
@@ -55,11 +55,11 @@ public final class AppIcon {
             R.mipmap.app_icon_play_dark, R.mipmap.app_icon_blaze, R.mipmap.app_icon_red_crt,
             R.mipmap.app_icon_chrome, R.mipmap.app_icon_pixel_play, R.mipmap.app_icon_starry_night,
             R.mipmap.app_icon_gta_vi};
-    private static final int[] MARKS = {R.drawable.ic_meetube_mark_default, R.drawable.ic_meetube_mark_classic,
-            R.drawable.ic_meetube_mark_art, R.drawable.ic_meetube_mark_glass_heart, R.drawable.ic_meetube_mark_ruby,
-            R.drawable.ic_meetube_mark_play, R.drawable.ic_meetube_mark_play_dark, R.drawable.ic_meetube_mark_blaze,
-            R.drawable.ic_meetube_mark_red_crt, R.drawable.ic_meetube_mark_chrome, R.drawable.ic_meetube_mark_pixel_play,
-            R.drawable.ic_meetube_mark_starry_night, R.drawable.ic_meetube_mark_gta_vi};
+    private static final int[] MARKS = {R.drawable.ic_ymntube_mark_default, R.drawable.ic_ymntube_mark_classic,
+            R.drawable.ic_ymntube_mark_art, R.drawable.ic_ymntube_mark_glass_heart, R.drawable.ic_ymntube_mark_ruby,
+            R.drawable.ic_ymntube_mark_play, R.drawable.ic_ymntube_mark_play_dark, R.drawable.ic_ymntube_mark_blaze,
+            R.drawable.ic_ymntube_mark_red_crt, R.drawable.ic_ymntube_mark_chrome, R.drawable.ic_ymntube_mark_pixel_play,
+            R.drawable.ic_ymntube_mark_starry_night, R.drawable.ic_ymntube_mark_gta_vi};
     /**
      * Icon backgrounds, as alias suffixes; "" is Black, the default. Only the first {@link #PLAIN} icons
      * float on a background (each has an alias per background, e.g. RubyWhite); the rest are full pictures.
@@ -79,7 +79,7 @@ public final class AppIcon {
         }
     }
     private static final String PREFIX = "com.newtube.mobile.icon.";
-    private static final String PREFS = "meetube_app_icon";
+    private static final String PREFS = "ymntube_app_icon";
     private static final String KEY_PENDING = "pending";
     private static final String KEY_BACKGROUND = "background";
     /** Long enough for the relaunch to replace the old task's root before its alias goes. */
@@ -145,7 +145,7 @@ public final class AppIcon {
      */
     public static androidx.core.graphics.drawable.IconCompat notificationIcon(Context context) {
         return androidx.core.graphics.drawable.IconCompat.createWithBitmap(android.graphics.BitmapFactory
-                .decodeResource(context.getApplicationContext().getResources(), R.drawable.ic_meetube_notification));
+                .decodeResource(context.getApplicationContext().getResources(), R.drawable.ic_ymntube_notification));
     }
 
     /** Puts the picked icon in {@code view}: its mark ({@code mark}, the brand pill) or the launcher icon. */

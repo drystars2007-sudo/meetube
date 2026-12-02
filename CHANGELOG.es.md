@@ -1,4 +1,4 @@
-# Registro de cambios de MeeTube
+# Registro de cambios de YmnTube
 
 ## 3.6.5 Vega
 
@@ -24,7 +24,7 @@
 - La última canción queda en pausa donde la dejaste, incluso después de reiniciar.
 - Una canción tocada en Descargas sigue con las canciones siguientes en lugar de pararse.
 - Las estanterías se desvanecen en el borde de la pantalla, las píldoras superiores van sobre el cristal y el desplazamiento es más fluido.
-- Deslizar el reproductor hacia abajo muestra MeeTube detrás en lugar de fundirse a negro.
+- Deslizar el reproductor hacia abajo muestra YmnTube detrás en lugar de fundirse a negro.
 
 ### Novedades
 
@@ -56,7 +56,7 @@
 
 ### Gracias
 
-Un enorme gracias a la Comunidad de MeeTube. Vuestros reportes, ideas y palabras bonitas dan forma a cada actualización, y esta es para vosotros. En esta versión, gracias a @damhqervwe, @SachinDezinr, @karthick4568, @ra-rear, @memesflawless-sudo, @ILTT219, @MohitEvil y @kayronnBR por reportar, y a @socsieuquaypro-sketch por la traducción al vietnamita. Pasaos a saludar en [t.me/meetubecommunity](https://t.me/meetubecommunity).
+Un enorme gracias a la Comunidad de YmnTube. Vuestros reportes, ideas y palabras bonitas dan forma a cada actualización, y esta es para vosotros. En esta versión, gracias a @damhqervwe, @SachinDezinr, @karthick4568, @ra-rear, @memesflawless-sudo, @ILTT219, @MohitEvil y @kayronnBR por reportar, y a @socsieuquaypro-sketch por la traducción al vietnamita. Pasaos a saludar en [t.me/ymntubecommunity](https://t.me/%6Deetubecommunity).
 
 ## 3.6.4 Swag
 
@@ -68,7 +68,7 @@ Un enorme gracias a la Comunidad de MeeTube. Vuestros reportes, ideas y palabras
 - **Descargas mucho más rápidas:** los vídeos y las canciones se descargan por varias conexiones a la vez, hasta 3 descargas van juntas, y unir el vídeo y el audio después del 100% tarda un segundo en lugar de casi un minuto, también en 2K y 4K.
 - **Elige qué descargar de una lista:** Descargar marca cada vídeo o canción, desmarca los que no quieras. Las Descargas de MeeTune pueden pausar, reanudar o cancelar las canciones que elijas, o cancelarlas todas.
 - **Juegos en el reproductor de canciones:** ocho minijuegos para jugar mientras suena una canción, desde el menú de la canción, con los colores de la portada y la línea sincronizada de la letra debajo del tablero.
-- **Muestra en Discord lo que reproduces:** tu estado de Discord puede mostrar lo que ves en MeeTube y lo que escuchas en MeeTune, con el título, el tiempo y un botón para abrirlo. Es un complemento opcional en Ajustes > Estado de Discord, que solo se descarga cuando lo activas.
+- **Muestra en Discord lo que reproduces:** tu estado de Discord puede mostrar lo que ves en YmnTube y lo que escuchas en MeeTune, con el título, el tiempo y un botón para abrirlo. Es un complemento opcional en Ajustes > Estado de Discord, que solo se descarga cuando lo activas.
 - **Busca dentro de un canal:** toca la lupa junto a Publicaciones y escribe el nombre de un vídeo, los resultados aparecen en la pestaña Vídeos.
 - **Nuevas animaciones de inicio:** al abrir la app aparece un mosaico de cristal. Elige Sombra de cristal, Trazo, Píldora, Onda o Desactivada en Ajustes > Personalizar tema > Animación de inicio, cada mosaico muestra su animación.
 
@@ -111,7 +111,7 @@ Un enorme gracias a la Comunidad de MeeTube. Vuestros reportes, ideas y palabras
 
 ### Gracias
 
-Un enorme gracias a la Comunidad de MeeTube. Vuestros reportes, ideas y palabras bonitas dan forma a cada actualización, y esta es para vosotros. En esta versión, gracias a @AbhishekGanvir, @memesflawless-sudo y @aaalthaff por reportar. Pasaos a saludar en [t.me/meetubecommunity](https://t.me/meetubecommunity).
+Un enorme gracias a la Comunidad de YmnTube. Vuestros reportes, ideas y palabras bonitas dan forma a cada actualización, y esta es para vosotros. En esta versión, gracias a @AbhishekGanvir, @memesflawless-sudo y @aaalthaff por reportar. Pasaos a saludar en [t.me/ymntubecommunity](https://t.me/%6Deetubecommunity).
 
 ## 2.9.6 — 2026-10-15 — Corrección
 
@@ -126,7 +126,7 @@ Un enorme gracias a la Comunidad de MeeTube. Vuestros reportes, ideas y palabras
 - **Auriculares en el minirreproductor.** El minirreproductor de la app tiene un botón de auriculares para pasar a solo audio, y también su ventana flotante (imagen en imagen).
 - **Interruptores al estilo iOS.** Los interruptores de Ajustes son cápsulas compactas con un botón blanco que se vuelve cristal transparente al deslizarse.
 - **Búsqueda esmerilada en Ajustes.** La barra "Buscar en ajustes" es de cristal líquido y la lista se desliza por debajo. Sigue el ajuste Cristal líquido.
-- **Invítame a un café.** Si te gusta MeeTube y quieres apoyarlo, hay un enlace en Ajustes y un pequeño agradecimiento al final de Acerca de.
+- **Invítame a un café.** Si te gusta YmnTube y quieres apoyarlo, hay un enlace en Ajustes y un pequeño agradecimiento al final de Acerca de.
 
 ### Cambios
 
@@ -219,7 +219,7 @@ Las siete últimas correcciones vienen de NewTube 1.15.1.
 
 ### Correcciones
 
-- **Imagen en imagen más fluida:** MeeTube ya no reenvía los botones de la ventana cada vez que el vídeo carga.
+- **Imagen en imagen más fluida:** YmnTube ya no reenvía los botones de la ventana cada vez que el vídeo carga.
 
 ## 2.5.1 — 2026-10-09 — Solo audio, nuevo icono y correcciones
 
@@ -232,7 +232,7 @@ Las siete últimas correcciones vienen de NewTube 1.15.1.
 
 - **Sin cierres al volver de la imagen en imagen en alta calidad:** la memoria de vídeo ahora tiene un límite.
 - **Ajustes en pantalla completa:** los menús ya no muestran las barras del sistema ni un segundo panel.
-- **Los registros de diagnóstico se llaman meetube-diagnostics.**
+- **Los registros de diagnóstico se llaman ymntube-diagnostics.**
 
 ## 2.5.0 — 2026-10-09 — Cristal y Shorts más rápidos
 
@@ -241,7 +241,7 @@ Las siete últimas correcciones vienen de NewTube 1.15.1.
 - **Cuenta atrás para el siguiente vídeo:** al terminar un vídeo, una tarjeta cuenta diez segundos. Reproducir ya, Volver a reproducir o Cancelar.
 - **Un destello al dar me gusta o suscribirte.**
 - **Barra superior de cristal flotante:** el logo y los botones de enviar y buscar flotan como dos píldoras de cristal líquido.
-- **Una cita al tocar el logo de MeeTube,** distinta en cada toque.
+- **Una cita al tocar el logo de YmnTube,** distinta en cada toque.
 - **Menús esmerilados:** los menús del reproductor y de las tarjetas muestran un cristal esmerilado sin desenfocar la página.
 - **Ajuste Cristal líquido:** desactívalo en Ajustes → General para un desenfoque simple que gasta menos batería.
 - **Cifras en K y M,** también con el teléfono en inglés (India). Ajuste Cifras en lakh y crore para volver al formato indio.
@@ -250,7 +250,7 @@ Las siete últimas correcciones vienen de NewTube 1.15.1.
 
 - **Los Shorts pasan más rápido:** se adelanta el short siguiente al siguiente y una precarga a medias ya no se descarta.
 - **Suscrito es una píldora de cristal;** el título y las visualizaciones son un solo botón; la barra de navegación rebota al cambiar de pestaña.
-- **Las descargas van a Movies/MeeTube y Music/MeeTube.**
+- **Las descargas van a Movies/YmnTube y Music/YmnTube.**
 
 ## 2.0.2 — 2026-10-08 — Pantalla completa vertical
 
@@ -296,7 +296,7 @@ Las siete últimas correcciones vienen de NewTube 1.15.1.
 
 - **Shorts.** Una pestaña Shorts con tarjetas verticales. Toca una y se reproduce a pantalla completa; desliza hacia arriba para el siguiente y hacia abajo para el anterior. Cada short se repite hasta que deslizas, y el siguiente se carga mientras lo ves.
 - **Brillo ambiental.** En la página del vídeo, los colores del vídeo se extienden bajo el reproductor y se funden con la página.
-- **Un icono nuevo de MeeTube.** Una M redondeada sobre un fondo coral y magenta, con una burbuja de cristal.
+- **Un icono nuevo de YmnTube.** Una M redondeada sobre un fondo coral y magenta, con una burbuja de cristal.
 
 ### Cambios
 
@@ -309,4 +309,4 @@ Las siete últimas correcciones vienen de NewTube 1.15.1.
 
 - **Cristal flotante.** La barra de navegación inferior es ahora una cápsula de cristal esmerilado que flota sobre la página y difumina en vivo lo que pasa por debajo. En Android 13 y posteriores su borde curva el contenido como una lente.
 - **Un aspecto nuevo.** Una página más oscura, un acento rojo, títulos grandes, miniaturas redondeadas y botones y tarjetas de cristal en la página del vídeo.
-- **MeeTube.** Un nombre y un id de app nuevos, así que se instala junto a NewTube. Las actualizaciones llegan desde github.com/yashoncode/meetube.
+- **YmnTube.** Un nombre y un id de app nuevos, así que se instala junto a NewTube. Las actualizaciones llegan desde github.com/yashoncode/ymntube.

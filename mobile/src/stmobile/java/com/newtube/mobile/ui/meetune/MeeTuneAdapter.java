@@ -46,7 +46,7 @@ final class MeeTuneAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
         /** The head's find box changed. */
         void find(String query);
 
-        /** Search's top result's Playlist: MeeTube's Add to playlist. */
+        /** Search's top result's Playlist: YmnTube's Add to playlist. */
         void addToPlaylist(MusicApi.Item item);
 
         /** A phone card's long press (a playlist made here, a page saved here): pin, rename, delete. */

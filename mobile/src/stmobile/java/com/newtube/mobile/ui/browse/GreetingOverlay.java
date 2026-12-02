@@ -24,8 +24,8 @@ import com.newtube.mobile.ui.settings.SettingsPages;
 import java.util.Calendar;
 
 /**
- * MEETUBE(greeting): a held brand pill frosts the whole screen (a full-screen glass over the page)
- * with a greeting for the time of day. MeeTube and MeeTune each show their own stats, timer and
+ * YmnTube(greeting): a held brand pill frosts the whole screen (a full-screen glass over the page)
+ * with a greeting for the time of day. YmnTube and MeeTune each show their own stats, timer and
  * shortcuts. A tap anywhere else, or Back, closes it.
  */
 public final class GreetingOverlay {
@@ -118,7 +118,7 @@ public final class GreetingOverlay {
         parent.addView(option);
     }
 
-    /** MEETUBE(stats): its own heavier frost of the page, so a card or button reads as frosted glass on the greeting's. */
+    /** YmnTube(stats): its own heavier frost of the page, so a card or button reads as frosted glass on the greeting's. */
     private void frost(View glass) {
         ((com.newtube.mobile.ui.common.GlassView) glass).setBlur(28f);
         Glass.blur(glass, mBlurTarget);
@@ -163,7 +163,7 @@ public final class GreetingOverlay {
                 .withEndAction(() -> mOverlay.setVisibility(View.GONE)).start();
     }
 
-    /** MEETUBE(focus): a held Timer pill asks for any length in minutes. */
+    /** YmnTube(focus): a held Timer pill asks for any length in minutes. */
     private void askMinutes() {
         float dp = mActivity.getResources().getDisplayMetrics().density;
         android.widget.EditText input = new android.widget.EditText(mActivity);
@@ -250,7 +250,7 @@ public final class GreetingOverlay {
         MobileSnackbar.show(mActivity, message);
     }
 
-    /** MEETUBE(focus): the picked minutes, or the countdown (ticking each second while shown). */
+    /** YmnTube(focus): the picked minutes, or the countdown (ticking each second while shown). */
     private void bindTimer() {
         mTimer.removeCallbacks(mTimerTick);
         long left = mMeeTune ? SleepTimer.remainingMs() : FocusTimer.remainingMs();
@@ -285,7 +285,7 @@ public final class GreetingOverlay {
     }
 
     /**
-     * MEETUBE(stats): today's on-screen time, playback, item count and daily average for this side.
+     * YmnTube(stats): today's on-screen time, playback, item count and daily average for this side.
      * The last seven days appear below. Tapping a bar shows that day's totals.
      */
     private void bindStats() {

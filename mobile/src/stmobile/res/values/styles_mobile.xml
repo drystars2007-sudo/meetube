@@ -24,48 +24,48 @@
       stays dark in both, like YouTube's: its chrome uses the fixed mobile_player_* colours.
     -->
     <style name="Theme.NewTube" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- MEETUBE(scrollbars): no scroll bar at the side of anything, sheets and dialogs included
+        <!-- YmnTube(scrollbars): no scroll bar at the side of anything, sheets and dialogs included
              (screens also turn them off at runtime: BounceOverscroll). -->
-        <item name="android:scrollViewStyle">@style/Widget.MeeTube.NoScrollbars.ScrollView</item>
-        <item name="android:listViewStyle">@style/Widget.MeeTube.NoScrollbars.ListView</item>
-        <!-- MEETUBE(launch): the system splash shows the launch animation's first frame, still, from
+        <item name="android:scrollViewStyle">@style/Widget.YmnTube.NoScrollbars.ScrollView</item>
+        <item name="android:listViewStyle">@style/Widget.YmnTube.NoScrollbars.ListView</item>
+        <!-- YmnTube(launch): the system splash shows the launch animation's first frame, still, from
              the tap; the animation itself plays in-app over Home (LaunchSplash), since vivo's splash
              never animates. The same on every phone and for every app icon. -->
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash_play_still</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/mobile_color_background</item>
         <item name="android:windowSplashScreenAnimationDuration" tools:targetApi="31">0</item>
-        <!-- MEETUBE(loader): every circular spinner is the loader picked in Settings > Customization
-             (meetubeLoader; Loader applies the pick's overlay to each screen's theme). -->
-        <item name="meetubeLoader">@drawable/avd_neon_ring</item>
-        <!-- MEETUBE(glass press): a press lights like glass everywhere, no system ripple. -->
+        <!-- YmnTube(loader): every circular spinner is the loader picked in Settings > Customization
+             (ymntubeLoader; Loader applies the pick's overlay to each screen's theme). -->
+        <item name="ymntubeLoader">@drawable/avd_neon_ring</item>
+        <!-- YmnTube(glass press): a press lights like glass everywhere, no system ripple. -->
         <item name="android:selectableItemBackground">@drawable/glass_press</item>
         <item name="selectableItemBackground">@drawable/glass_press</item>
         <item name="android:selectableItemBackgroundBorderless">@drawable/glass_press_round</item>
         <item name="selectableItemBackgroundBorderless">@drawable/glass_press_round</item>
         <item name="colorControlHighlight">@color/glass_press_core</item>
         <item name="android:colorControlHighlight">@color/glass_press_core</item>
-        <!-- MEETUBE(font): Settings > Customization > Font swaps these (AppFont). -->
+        <!-- YmnTube(font): Settings > Customization > Font swaps these (AppFont). -->
         <item name="appFontRegular">sans-serif</item>
         <item name="appFontMedium">sans-serif-medium</item>
         <item name="appFontBlack">sans-serif-black</item>
-        <item name="android:progressBarStyle">@style/Widget.MeeTube.Loader</item>
-        <item name="android:progressBarStyleLarge">@style/Widget.MeeTube.Loader.Large</item>
-        <item name="android:progressBarStyleSmall">@style/Widget.MeeTube.Loader.Small</item>
-        <!-- MEETUBE(accent): Ember, the red; Accent applies another palette's overlay. -->
-        <item name="meetubeAccent">#FFFF453A</item>
-        <item name="meetubeAccentDeep">#FFD7372D</item>
+        <item name="android:progressBarStyle">@style/Widget.YmnTube.Loader</item>
+        <item name="android:progressBarStyleLarge">@style/Widget.YmnTube.Loader.Large</item>
+        <item name="android:progressBarStyleSmall">@style/Widget.YmnTube.Loader.Small</item>
+        <!-- YmnTube(accent): Ember, the red; Accent applies another palette's overlay. -->
+        <item name="ymntubeAccent">#FFFF453A</item>
+        <item name="ymntubeAccentDeep">#FFD7372D</item>
         <!-- Video thumbnails are square across every mobile page and layout. -->
-        <item name="meetubeCardCorner">0dp</item>
-        <item name="meetubeRowCorner">0dp</item>
-        <item name="meetubeRelatedCorner">0dp</item>
-        <item name="meetubeNavCorner">0dp</item>
-        <item name="meetubeNavSideMargin">0dp</item>
-        <item name="meetubeNavBottomMargin">0dp</item>
-        <item name="meetubeNavMaxWidth">4000dp</item>
-        <item name="meetubeNavTint">@color/meetube_youtube_nav_tint</item>
-        <item name="meetubeNavItemBackground">@android:color/transparent</item>
-        <item name="meetubeNavLiquid">false</item>
-        <item name="colorPrimary">?attr/meetubeAccent</item>
+        <item name="ymntubeCardCorner">0dp</item>
+        <item name="ymntubeRowCorner">0dp</item>
+        <item name="ymntubeRelatedCorner">0dp</item>
+        <item name="ymntubeNavCorner">0dp</item>
+        <item name="ymntubeNavSideMargin">0dp</item>
+        <item name="ymntubeNavBottomMargin">0dp</item>
+        <item name="ymntubeNavMaxWidth">4000dp</item>
+        <item name="ymntubeNavTint">@color/ymntube_youtube_nav_tint</item>
+        <item name="ymntubeNavItemBackground">@android:color/transparent</item>
+        <item name="ymntubeNavLiquid">false</item>
+        <item name="colorPrimary">?attr/ymntubeAccent</item>
         <item name="colorPrimaryDark">@color/mobile_color_primary_dark</item>
         <!-- Selection controls (checkbox, radio, switch, text caret) and any untinted
              indeterminate ProgressBar read the accent. Left at the framework default this
@@ -121,31 +121,31 @@
              light one) in the app's ink, not red - "Sign in" / "Undo" / "View" are choices,
              not alarms. -->
         <item name="snackbarButtonStyle">@style/Widget.NewTube.Snackbar.Action</item>
-        <!-- MEETUBE: no sharp corners - snackbars are rounded like the rest of the glass UI. -->
-        <item name="snackbarStyle">@style/Widget.MeeTube.Snackbar</item>
-        <!-- MEETUBE: modern capsule switches everywhere (Settings rows, dialog rows). -->
-        <item name="switchStyle">@style/Widget.MeeTube.Switch</item>
+        <!-- YmnTube: no sharp corners - snackbars are rounded like the rest of the glass UI. -->
+        <item name="snackbarStyle">@style/Widget.YmnTube.Snackbar</item>
+        <!-- YmnTube: modern capsule switches everywhere (Settings rows, dialog rows). -->
+        <item name="switchStyle">@style/Widget.YmnTube.Switch</item>
     </style>
 
-    <style name="Widget.MeeTube.Snackbar" parent="Widget.MaterialComponents.Snackbar">
-        <item name="shapeAppearance">@style/ShapeAppearance.MeeTube.Round</item>
+    <style name="Widget.YmnTube.Snackbar" parent="Widget.MaterialComponents.Snackbar">
+        <item name="shapeAppearance">@style/ShapeAppearance.YmnTube.Round</item>
     </style>
 
-    <style name="ShapeAppearance.MeeTube.Round" parent="">
+    <style name="ShapeAppearance.YmnTube.Round" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
     </style>
 
-    <!-- MEETUBE(issue #107): the one loader - the one picked in Settings (meetubeLoader, the neon
+    <!-- YmnTube(issue #107): the one loader - the one picked in Settings (ymntubeLoader, the neon
          ring by default), on every page, sheet and button. Layouts set no size or tint of their own. -->
-    <style name="Widget.MeeTube.GlassSpinner" parent="android:Widget.Material.ProgressBar.Large">
+    <style name="Widget.YmnTube.GlassSpinner" parent="android:Widget.Material.ProgressBar.Large">
         <item name="android:layout_width">60dp</item>
         <item name="android:layout_height">60dp</item>
         <item name="android:padding">8dp</item>
-        <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>
+        <item name="android:indeterminateDrawable">?attr/ymntubeLoader</item>
     </style>
 
-    <style name="Widget.MeeTube.GlassSpinner.Small" parent="Widget.MeeTube.GlassSpinner">
+    <style name="Widget.YmnTube.GlassSpinner.Small" parent="Widget.YmnTube.GlassSpinner">
         <item name="android:layout_width">24dp</item>
         <item name="android:layout_height">24dp</item>
         <item name="android:padding">1dp</item>
@@ -193,10 +193,10 @@
         <item name="cornerRadius">22dp</item>
     </style>
 
-    <style name="Widget.MeeTube.NoScrollbars.ScrollView" parent="android:Widget.ScrollView">
+    <style name="Widget.YmnTube.NoScrollbars.ScrollView" parent="android:Widget.ScrollView">
         <item name="android:scrollbars">none</item>
     </style>
-    <style name="Widget.MeeTube.NoScrollbars.ListView" parent="android:Widget.ListView">
+    <style name="Widget.YmnTube.NoScrollbars.ListView" parent="android:Widget.ListView">
         <item name="android:scrollbars">none</item>
     </style>
 
@@ -215,11 +215,11 @@
       the colour runs under the gesture bar to the display edge.
     -->
     <style name="Widget.NewTube.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
-        <item name="backgroundTint">@color/meetube_sheet_glass</item>
+        <item name="backgroundTint">@color/ymntube_sheet_glass</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.NewTube.BottomSheet</item>
-        <!-- MEETUBE: Material squares the top corners off once a sheet is expanded; keep them round. -->
+        <!-- YmnTube: Material squares the top corners off once a sheet is expanded; keep them round. -->
         <item name="shouldRemoveExpandedCorners">false</item>
-        <item name="android:maxWidth">@dimen/meetube_sheet_max_width</item>
+        <item name="android:maxWidth">@dimen/ymntube_sheet_max_width</item>
     </style>
 
     <style name="ShapeAppearance.NewTube.BottomSheet" parent="">
@@ -349,7 +349,7 @@
         <item name="shapeAppearanceMediumComponent">@style/MobileAlertDialogShape</item>
     </style>
 
-    <!-- MEETUBE(glass): a dialog whose multi-choice rows tick frosted glass boxes. -->
+    <!-- YmnTube(glass): a dialog whose multi-choice rows tick frosted glass boxes. -->
     <style name="MobileAlertDialog.GlassCheck">
         <item name="alertDialogStyle">@style/MobileAlertDialog.GlassCheckList</item>
     </style>
@@ -459,7 +459,7 @@
         <item name="android:textSize">14sp</item>
     </style>
 
-    <!-- MEETUBE(fullscreen-actions): an action on the fullscreen pill - a size under the player's
+    <!-- YmnTube(fullscreen-actions): an action on the fullscreen pill - a size under the player's
          48dp buttons. -->
     <style name="MobilePlayerAction">
         <item name="android:layout_width">38dp</item>
@@ -470,7 +470,7 @@
         <item name="android:tint">@color/mobile_player_on_video</item>
     </style>
 
-    <!-- MEETUBE(lock, issue #98): the fullscreen lock button, on the controls' glass (GlassDrawable). -->
+    <!-- YmnTube(lock, issue #98): the fullscreen lock button, on the controls' glass (GlassDrawable). -->
     <style name="MobilePlayerLock">
         <item name="android:layout_width">44dp</item>
         <item name="android:layout_height">44dp</item>
@@ -480,7 +480,7 @@
         <item name="android:tint">@color/mobile_player_on_video</item>
     </style>
 
-    <!-- MEETUBE(watch-look): an icon-only glass pill on the compact watch page's action row. -->
+    <!-- YmnTube(watch-look): an icon-only glass pill on the compact watch page's action row. -->
     <style name="MobileWatchIconPill">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -494,7 +494,7 @@
         <item name="android:paddingVertical">14dp</item>
     </style>
 
-    <!-- MEETUBE(description): a section heading in the Description panel (Transcript, Video details). -->
+    <!-- YmnTube(description): a section heading in the Description panel (Transcript, Video details). -->
     <style name="MobileDescriptionHeading">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -510,7 +510,7 @@
         <item name="android:paddingTop">6dp</item>
         <item name="android:paddingBottom">6dp</item>
     </style>
-    <!-- MEETUBE(issue #91): a List layout feed row's ghost (item_video_row: margin card_spacing). -->
+    <!-- YmnTube(issue #91): a List layout feed row's ghost (item_video_row: margin card_spacing). -->
     <style name="MobileSkeletonFeedRow" parent="MobileSkeletonRelatedRow">
         <item name="android:paddingTop">@dimen/mobile_card_spacing</item>
         <item name="android:paddingBottom">@dimen/mobile_card_spacing</item>
@@ -553,7 +553,7 @@
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowSoftInputMode">adjustResize|stateAlwaysVisible</item>
-        <!-- MEETUBE: no slide in: the composer opens exactly where the "Add a comment…" bar is
+        <!-- YmnTube: no slide in: the composer opens exactly where the "Add a comment…" bar is
              and glides up with the keyboard (CommentComposer); it fades out on close. -->
         <item name="android:windowAnimationStyle">@style/MobileCommentComposerAnimation</item>
     </style>
@@ -643,20 +643,20 @@
         <item name="android:background">@drawable/bg_skeleton_block</item>
     </style>
 
-    <!-- MEETUBE(shorts): the vertical player's action column (mobile_shorts_overlay). -->
-    <style name="MeeTubeShortsAction">
+    <!-- YmnTube(shorts): the vertical player's action column (mobile_shorts_overlay). -->
+    <style name="YmnTubeShortsAction">
         <item name="android:layout_width">42dp</item>
         <item name="android:layout_height">42dp</item>
         <item name="android:padding">10dp</item>
         <item name="android:scaleType">fitCenter</item>
         <item name="android:tint">@android:color/white</item>
     </style>
-    <style name="MeeTubeShortsActionLabel">
+    <style name="YmnTubeShortsActionLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:fontFamily">?attr/appFontMedium</item>
-        <!-- MEETUBE(issue #342): two lines, centred: a longer word ("Не нравится") wraps whole instead of cut. -->
+        <!-- YmnTube(issue #342): two lines, centred: a longer word ("Не нравится") wraps whole instead of cut. -->
         <item name="android:maxLines">2</item>
         <item name="android:ellipsize">end</item>
         <item name="android:gravity">center_horizontal</item>
@@ -666,82 +666,82 @@
         <item name="android:textSize">12sp</item>
     </style>
 
-    <!-- MEETUBE(loader): the other loaders of the picker (Loader), over the default neon ring. -->
-    <!-- MEETUBE(accent): one per palette (ui.common.Accent). -->
-    <style name="ThemeOverlay.MeeTube.Accent.Ember" parent="">
-        <item name="meetubeAccent">#FFFF453A</item>
-        <item name="meetubeAccentDeep">#FFD7372D</item>
+    <!-- YmnTube(loader): the other loaders of the picker (Loader), over the default neon ring. -->
+    <!-- YmnTube(accent): one per palette (ui.common.Accent). -->
+    <style name="ThemeOverlay.YmnTube.Accent.Ember" parent="">
+        <item name="ymntubeAccent">#FFFF453A</item>
+        <item name="ymntubeAccentDeep">#FFD7372D</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Accent.Sakura" parent="">
-        <item name="meetubeAccent">#FFFF2D87</item>
-        <item name="meetubeAccentDeep">#FFD61F6E</item>
+    <style name="ThemeOverlay.YmnTube.Accent.Sakura" parent="">
+        <item name="ymntubeAccent">#FFFF2D87</item>
+        <item name="ymntubeAccentDeep">#FFD61F6E</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Accent.Sunset" parent="">
-        <item name="meetubeAccent">#FFFF7A00</item>
-        <item name="meetubeAccentDeep">#FFC25E00</item>
+    <style name="ThemeOverlay.YmnTube.Accent.Sunset" parent="">
+        <item name="ymntubeAccent">#FFFF7A00</item>
+        <item name="ymntubeAccentDeep">#FFC25E00</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Accent.Honey" parent="">
-        <item name="meetubeAccent">#FFFFC300</item>
-        <item name="meetubeAccentDeep">#FF9A7400</item>
+    <style name="ThemeOverlay.YmnTube.Accent.Honey" parent="">
+        <item name="ymntubeAccent">#FFFFC300</item>
+        <item name="ymntubeAccentDeep">#FF9A7400</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Accent.Jade" parent="">
-        <item name="meetubeAccent">#FF1FD67A</item>
-        <item name="meetubeAccentDeep">#FF138A4F</item>
+    <style name="ThemeOverlay.YmnTube.Accent.Jade" parent="">
+        <item name="ymntubeAccent">#FF1FD67A</item>
+        <item name="ymntubeAccentDeep">#FF138A4F</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Accent.Ocean" parent="">
-        <item name="meetubeAccent">#FF0A84FF</item>
-        <item name="meetubeAccentDeep">#FF0062CC</item>
+    <style name="ThemeOverlay.YmnTube.Accent.Ocean" parent="">
+        <item name="ymntubeAccent">#FF0A84FF</item>
+        <item name="ymntubeAccentDeep">#FF0062CC</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Accent.Amethyst" parent="">
-        <item name="meetubeAccent">#FF8E5CFF</item>
-        <item name="meetubeAccentDeep">#FF6E3FD9</item>
+    <style name="ThemeOverlay.YmnTube.Accent.Amethyst" parent="">
+        <item name="ymntubeAccent">#FF8E5CFF</item>
+        <item name="ymntubeAccentDeep">#FF6E3FD9</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Accent.Pearl" parent="">
-        <item name="meetubeAccent">#FFF2F2F7</item>
-        <item name="meetubeAccentDeep">#FF48484A</item>
+    <style name="ThemeOverlay.YmnTube.Accent.Pearl" parent="">
+        <item name="ymntubeAccent">#FFF2F2F7</item>
+        <item name="ymntubeAccentDeep">#FF48484A</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Loader.Frosted" parent="">
-        <item name="meetubeLoader">@drawable/avd_frosted_ring</item>
+    <style name="ThemeOverlay.YmnTube.Loader.Frosted" parent="">
+        <item name="ymntubeLoader">@drawable/avd_frosted_ring</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Loader.Cookie" parent="">
-        <item name="meetubeLoader">@drawable/meetube_loader</item>
+    <style name="ThemeOverlay.YmnTube.Loader.Cookie" parent="">
+        <item name="ymntubeLoader">@drawable/ymntube_loader</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Loader.FrostedCookie" parent="">
-        <item name="meetubeLoader">@drawable/avd_frosted_cookie</item>
+    <style name="ThemeOverlay.YmnTube.Loader.FrostedCookie" parent="">
+        <item name="ymntubeLoader">@drawable/avd_frosted_cookie</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Loader.LiquidRing" parent="">
-        <item name="meetubeLoader">@drawable/avd_liquid_ring</item>
+    <style name="ThemeOverlay.YmnTube.Loader.LiquidRing" parent="">
+        <item name="ymntubeLoader">@drawable/avd_liquid_ring</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Loader.GlassOrb" parent="">
-        <item name="meetubeLoader">@drawable/avd_glass_orb</item>
+    <style name="ThemeOverlay.YmnTube.Loader.GlassOrb" parent="">
+        <item name="ymntubeLoader">@drawable/avd_glass_orb</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Loader.MorphingBlob" parent="">
-        <item name="meetubeLoader">@drawable/avd_morphing_blob</item>
+    <style name="ThemeOverlay.YmnTube.Loader.MorphingBlob" parent="">
+        <item name="ymntubeLoader">@drawable/avd_morphing_blob</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Loader.GlassOrbit" parent="">
-        <item name="meetubeLoader">@drawable/avd_glass_orbit</item>
-    </style>
-
-    <style name="Widget.MeeTube.Loader" parent="android:Widget.Material.ProgressBar">
-        <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>
-    </style>
-    <style name="Widget.MeeTube.Loader.Large" parent="android:Widget.Material.ProgressBar.Large">
-        <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>
-    </style>
-    <style name="Widget.MeeTube.Loader.Small" parent="android:Widget.Material.ProgressBar.Small">
-        <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>
+    <style name="ThemeOverlay.YmnTube.Loader.GlassOrbit" parent="">
+        <item name="ymntubeLoader">@drawable/avd_glass_orbit</item>
     </style>
 
-    <style name="Widget.MeeTube.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch">
+    <style name="Widget.YmnTube.Loader" parent="android:Widget.Material.ProgressBar">
+        <item name="android:indeterminateDrawable">?attr/ymntubeLoader</item>
+    </style>
+    <style name="Widget.YmnTube.Loader.Large" parent="android:Widget.Material.ProgressBar.Large">
+        <item name="android:indeterminateDrawable">?attr/ymntubeLoader</item>
+    </style>
+    <style name="Widget.YmnTube.Loader.Small" parent="android:Widget.Material.ProgressBar.Small">
+        <item name="android:indeterminateDrawable">?attr/ymntubeLoader</item>
+    </style>
+
+    <style name="Widget.YmnTube.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch">
         <item name="useMaterialThemeColors">false</item>
-        <item name="android:thumb">@drawable/meetube_switch_thumb</item>
-        <item name="track">@drawable/meetube_switch_track</item>
+        <item name="android:thumb">@drawable/ymntube_switch_thumb</item>
+        <item name="track">@drawable/ymntube_switch_track</item>
         <item name="thumbTint">@null</item>
         <item name="trackTint">@null</item>
         <item name="android:background">@null</item>
     </style>
-    <!-- MEETUBE(up-next): the countdown card's three pills. -->
-    <style name="MeeTubeNextButton">
+    <!-- YmnTube(up-next): the countdown card's three pills. -->
+    <style name="YmnTubeNextButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">32dp</item>
         <item name="android:drawablePadding">4dp</item>
@@ -752,28 +752,28 @@
         <item name="android:textSize">13sp</item>
     </style>
 
-    <!-- MEETUBE(youtube mode): sharp video cards; the mobile bottom bar is docked in every mode. -->
-    <style name="ThemeOverlay.MeeTube.YouTubeMode" parent="">
-        <item name="meetubeCardCorner">0dp</item>
-        <item name="meetubeRowCorner">0dp</item>
-        <item name="meetubeRelatedCorner">0dp</item>
-        <item name="meetubeNavCorner">0dp</item>
-        <item name="meetubeNavSideMargin">0dp</item>
-        <item name="meetubeNavBottomMargin">0dp</item>
-        <item name="meetubeNavMaxWidth">4000dp</item>
-        <item name="meetubeNavTint">@color/meetube_youtube_nav_tint</item>
-        <item name="meetubeNavItemBackground">@android:color/transparent</item>
+    <!-- YmnTube(youtube mode): sharp video cards; the mobile bottom bar is docked in every mode. -->
+    <style name="ThemeOverlay.YmnTube.YouTubeMode" parent="">
+        <item name="ymntubeCardCorner">0dp</item>
+        <item name="ymntubeRowCorner">0dp</item>
+        <item name="ymntubeRelatedCorner">0dp</item>
+        <item name="ymntubeNavCorner">0dp</item>
+        <item name="ymntubeNavSideMargin">0dp</item>
+        <item name="ymntubeNavBottomMargin">0dp</item>
+        <item name="ymntubeNavMaxWidth">4000dp</item>
+        <item name="ymntubeNavTint">@color/ymntube_youtube_nav_tint</item>
+        <item name="ymntubeNavItemBackground">@android:color/transparent</item>
         <!-- A flat frost, as the top bar: no rim down its sides, no grain, no lens edge. -->
-        <item name="meetubeNavLiquid">false</item>
+        <item name="ymntubeNavLiquid">false</item>
     </style>
 
 
-    <!-- MEETUBE(font): the picked font, over every screen's theme (ui.common.AppFont): text with no
+    <!-- YmnTube(font): the picked font, over every screen's theme (ui.common.AppFont): text with no
          family of its own takes android:fontFamily; styles and layouts that want medium or black
          text name ?attr/appFontMedium / ?attr/appFontBlack instead of the system families. No font
          padding: Android pads a line to the font's bounding box, and a font's own can be far taller than its line
          made every text view half again taller with its text sitting low. -->
-    <style name="ThemeOverlay.MeeTube.Font.GoogleSans" parent="">
+    <style name="ThemeOverlay.YmnTube.Font.GoogleSans" parent="">
         <item name="android:includeFontPadding">false</item>
         <item name="android:useLocalePreferredLineHeightForMinimum" tools:targetApi="35">false</item>
         <item name="android:fontFamily">@font/app_google_sans</item>
@@ -782,7 +782,7 @@
         <item name="appFontMedium">@font/app_google_sans_medium</item>
         <item name="appFontBlack">@font/app_google_sans_black</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Font.Minecraft" parent="">
+    <style name="ThemeOverlay.YmnTube.Font.Minecraft" parent="">
         <item name="android:includeFontPadding">false</item>
         <item name="android:useLocalePreferredLineHeightForMinimum" tools:targetApi="35">false</item>
         <item name="android:fontFamily">@font/app_minecraft</item>
@@ -791,7 +791,7 @@
         <item name="appFontMedium">@font/app_minecraft</item>
         <item name="appFontBlack">@font/app_minecraft_black</item>
     </style>
-    <style name="ThemeOverlay.MeeTube.Font.Vazirmatn" parent="">
+    <style name="ThemeOverlay.YmnTube.Font.Vazirmatn" parent="">
         <item name="android:includeFontPadding">false</item>
         <item name="android:useLocalePreferredLineHeightForMinimum" tools:targetApi="35">false</item>
         <item name="android:fontFamily">@font/app_vazirmatn</item>
@@ -802,18 +802,18 @@
     </style>
     <!-- The user's own font file: a family name AppFont adds to Typeface's map, not a resource.
          Black is the same file in synthetic bold. -->
-    <style name="ThemeOverlay.MeeTube.Font.Custom" parent="">
+    <style name="ThemeOverlay.YmnTube.Font.Custom" parent="">
         <item name="android:includeFontPadding">false</item>
         <item name="android:useLocalePreferredLineHeightForMinimum" tools:targetApi="35">false</item>
-        <item name="android:fontFamily">meetube-custom</item>
-        <item name="fontFamily">meetube-custom</item>
-        <item name="appFontRegular">meetube-custom</item>
-        <item name="appFontMedium">meetube-custom</item>
-        <item name="appFontBlack">meetube-custom-black</item>
+        <item name="android:fontFamily">ymntube-custom</item>
+        <item name="fontFamily">ymntube-custom</item>
+        <item name="appFontRegular">ymntube-custom</item>
+        <item name="appFontMedium">ymntube-custom</item>
+        <item name="appFontBlack">ymntube-custom-black</item>
     </style>
-    <!-- MEETUBE(android auto, issue #253): the car's own theme, read only by the car host (the phone
+    <!-- YmnTube(android auto, issue #253): the car's own theme, read only by the car host (the phone
          theme's accent is near black there): MeeTune red for the seekbar and highlights. -->
-    <style name="Theme.MeeTube.Car" parent="">
+    <style name="Theme.YmnTube.Car" parent="">
         <item name="android:colorPrimary">@color/meetune_accent</item>
         <item name="android:colorPrimaryDark">#FF121212</item>
         <item name="android:colorAccent">@color/meetune_accent</item>
@@ -832,7 +832,7 @@
         <item name="android:textSize">15sp</item>
     </style>
 
-    <!-- MEETUBE(widget): Quick actions' tiles (widget_quick_actions). -->
+    <!-- YmnTube(widget): Quick actions' tiles (widget_quick_actions). -->
     <style name="WidgetTile">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>

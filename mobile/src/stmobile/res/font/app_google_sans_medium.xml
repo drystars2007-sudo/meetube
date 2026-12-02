@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(font): Google Sans where the app asks for medium text (ui.common.AppFont). -->
+<!-- YmnTube(font): Google Sans where the app asks for medium text (ui.common.AppFont). -->
 <font-family xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <font android:fontStyle="normal" android:fontWeight="400" android:font="@font/google_sans_medium"

@@ -31,7 +31,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * MEETUBE(android auto, issue #253): what the car's own player plays. A media id ending in a video
+ * YmnTube(android auto, issue #253): what the car's own player plays. A media id ending in a video
  * id resolves that video's /player answer only when the player prepares it, then plays the same
  * DASH source the Home preview builds (Media3SourceFactory, its transports and media cache); a
  * {@link MediaItem} with a local URI (a download) plays the file. The phone's player never sees it.

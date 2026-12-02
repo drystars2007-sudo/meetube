@@ -9,7 +9,7 @@
     app:cardBackgroundColor="@color/mobile_color_card"
     app:cardCornerRadius="0dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/meetube_glass_stroke"
+    app:strokeColor="@color/ymntube_glass_stroke"
     app:strokeWidth="1dp">
 
     <ImageView

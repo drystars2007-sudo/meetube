@@ -146,7 +146,7 @@ public final class Media3PlayerCache {
     }
 
     /**
-     * MEETUBE(storage): empty the media cache through the open {@link SimpleCache} (its folder can't
+     * YmnTube(storage): empty the media cache through the open {@link SimpleCache} (its folder can't
      * just be deleted while the cache owns it). Slow: call off the main thread.
      */
     public static void clear(Context context) {
@@ -186,7 +186,7 @@ public final class Media3PlayerCache {
 
     /**
      * MEETUNE: songs in the cache, as {bytes, songs}: streams cached as sound alone, no picture beside
-     * them (MeeTune plays songs sound only; a MeeTube video caches its picture too). A MeeTube video
+     * them (MeeTune plays songs sound only; a YmnTube video caches its picture too). A YmnTube video
      * watched in Audio only counts here as well. Slow: off the main thread.
      */
     public static long[] songs(Context context) {

@@ -17,7 +17,7 @@ import java.nio.ByteBuffer;
  * head model (MIT KEMAR, {@link MeeTuneHrtf}) plays it as two speakers in front of you rather than
  * inside your head, and a few early reflections that differ per ear give it a room. Cinema adds a
  * deeper bass. Loudness is kept level with the dry sound and peaks are softly held, and changes glide
- * in over ~50 ms so switching never clicks. Off, or a MeeTube video: an untouched copy.
+ * in over ~50 ms so switching never clicks. Off, or a YmnTube video: an untouched copy.
  *
  * <p>Wide (the default) is Auris's simpler, brighter trick instead of the head model: the stereo
  * difference times 2.5 and a dulled 15 ms crossfeed from the other ear, at 0.82 to make room.

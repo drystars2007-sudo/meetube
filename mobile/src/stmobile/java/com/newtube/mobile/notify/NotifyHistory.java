@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * MEETUBE(notifications): every new-upload notification MeeTube posted, newest first, so a missed
+ * YmnTube(notifications): every new-upload notification YmnTube posted, newest first, so a missed
  * one can still be found (the bell page's history). Kept a day: older entries drop on every read
  * and write, and the page can delete one or all.
  */

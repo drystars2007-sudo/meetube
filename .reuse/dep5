@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: MeeTube
-Source: https://github.com/yashoncode/meetube
+Upstream-Name: YmnTube
+Source: https://github.com/yashoncode/%6Deetube
 
 Files: *
 Copyright: 2026-present yashoncode

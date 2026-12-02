@@ -40,9 +40,9 @@ import java.util.Deque;
 import java.util.List;
 
 /**
- * MEETUNE: the music screen. Four tabs on MeeTube's glass bar (Home, Explore, Library, Search);
+ * MEETUNE: the music screen. Four tabs on YmnTube's glass bar (Home, Explore, Library, Search);
  * a card opens its album, playlist, artist or mood page over the tab, Back steps out again.
- * A song plays in MeeTube's player in its music look ({@link MeeTune#play}); minimized, it docks
+ * A song plays in YmnTube's player in its music look ({@link MeeTune#play}); minimized, it docks
  * here as the usual mini card.
  */
 public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.MiniHost, MeeTuneAdapter.Host {
@@ -113,8 +113,8 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
     protected void onCreate(@Nullable Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_meetune);
-        com.newtube.mobile.ui.common.Motion.frostIn(findViewById(android.R.id.content)); // comes in out of MeeTube's blur
-        // The mini card reorders its last host through ViewManager; Back from here is MeeTube.
+        com.newtube.mobile.ui.common.Motion.frostIn(findViewById(android.R.id.content)); // comes in out of YmnTube's blur
+        // The mini card reorders its last host through ViewManager; Back from here is YmnTube.
         ViewManager.instance(this).register(MeeTuneActivity.class, MeeTuneActivity.class,
                 com.newtube.mobile.ui.browse.MobileBrowseActivity.class);
         registerBackHandler(this::back);
@@ -173,7 +173,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
                 mChipBar.onScrolled(dy, !view.canScrollVertically(-1));
             }
         });
-        // As MeeTube Home's: chips slide away on scroll down, and the frost's bottom follows them up.
+        // As YmnTube Home's: chips slide away on scroll down, and the frost's bottom follows them up.
         View topRow = findViewById(R.id.meetune_top);
         topFrost.getViewTreeObserver().addOnPreDrawListener(() -> {
             float bottom = topRow.getBottom();
@@ -198,12 +198,12 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
             back();
         });
         View brand = findViewById(R.id.meetune_brand);
-        brand.setOnClickListener(v -> { // Home's brand pill: back to MeeTube
+        brand.setOnClickListener(v -> { // Home's brand pill: back to YmnTube
             Haptics.click(v);
             com.newtube.mobile.ui.common.Motion.nudge(v);
             MeeTune.leave(this);
         });
-        // MEETUNE(greeting): holding the brand opens the music greeting, as on MeeTube.
+        // MEETUNE(greeting): holding the brand opens the music greeting, as on YmnTube.
         GreetingOverlay greeting = new GreetingOverlay(this, findViewById(R.id.mobile_greet_overlay),
                 source, true, this::showAccountMenu);
         brand.setOnLongClickListener(v -> {
@@ -221,7 +221,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
             showAccountMenu();
         });
         View clear = findViewById(R.id.meetune_search_clear);
-        clear.setOnClickListener(v -> { // clear the query, keep typing, as MeeTube's Search
+        clear.setOnClickListener(v -> { // clear the query, keep typing, as YmnTube's Search
             mSearchField.setText(null);
             typeSearch();
         });
@@ -229,13 +229,13 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         mTagAdapter = new com.newtube.mobile.ui.search.SearchTagAdapter(tag -> {
             mSearchField.setText(tag.tag);
             search(tag.tag);
-        }, tag -> false, tag -> { // the NW arrow: into the field to refine, as MeeTube's Search
+        }, tag -> false, tag -> { // the NW arrow: into the field to refine, as YmnTube's Search
             mSearchField.setText(tag.tag);
             mSearchField.setSelection(tag.tag.length());
         });
         mSuggestSongs = new MeeTuneAdapter(this); // the songs, albums and artists YouTube Music suggests, under the words
         mSuggestions.setAdapter(new androidx.recyclerview.widget.ConcatAdapter(mTagAdapter, mSuggestSongs));
-        // Tapping back into the field brings the suggestions back for its text (MeeTube's Search).
+        // Tapping back into the field brings the suggestions back for its text (YmnTube's Search).
         mSearchField.setOnFocusChangeListener((v, focused) -> {
             if (focused) loadSuggestions();
         });
@@ -272,7 +272,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         menu.add(Menu.NONE, EXPLORE, 1, R.string.meetune_explore).setIcon(R.drawable.ic_meetune_explore);
         menu.add(Menu.NONE, LIBRARY, 2, R.string.meetune_library).setIcon(R.drawable.ic_meetune_library);
         menu.add(Menu.NONE, SEARCH, 3, R.string.meetune_search).setIcon(R.drawable.ic_mobile_search);
-        // MeeTube's own bar: its lens, glow, drag and tab-name setting (Settings > Tabs, MeeTube's).
+        // YmnTube's own bar: its lens, glow, drag and tab-name setting (Settings > Tabs, YmnTube's).
         mNavBar = new GlassNavBar(this, findViewById(R.id.meetune_nav_glass), mNav,
                 findViewById(R.id.meetune_nav_lens), new GlassNavBar.Listener() {
                     @Override
@@ -306,15 +306,15 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         sOpen = new java.lang.ref.WeakReference<>(this);
     }
 
-    /** MeeTune's screen while it is open, so Convert to video can close it (Back then lands in MeeTube). */
+    /** MeeTune's screen while it is open, so Convert to video can close it (Back then lands in YmnTube). */
     @Nullable
     private static java.lang.ref.WeakReference<MeeTuneActivity> sOpen;
 
-    /** Closes MeeTune's screen under the player: the video converted to is MeeTube's now, and so is Back. */
+    /** Closes MeeTune's screen under the player: the video converted to is YmnTube's now, and so is Back. */
     static void closeUnderPlayer() {
         MeeTuneActivity open = sOpen != null ? sOpen.get() : null;
         if (open == null || open.isFinishing() || open.isDestroyed()) return;
-        // After the player is up, so MeeTube never flashes between them.
+        // After the player is up, so YmnTube never flashes between them.
         open.getWindow().getDecorView().postDelayed(() -> {
             if (!open.isFinishing()) open.finish();
         }, 700);
@@ -378,7 +378,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         mStack.clear();
         boolean opening = tab == SEARCH && mTab != SEARCH;
         if (opening) {
-            com.newtube.mobile.ui.search.SiriGlow.play(this); // MeeTube's Search glow, as its Search opens
+            com.newtube.mobile.ui.search.SiriGlow.play(this); // YmnTube's Search glow, as its Search opens
         }
         mTab = tab;
         show(current(), false);
@@ -452,7 +452,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
             mNavBar.select(HOME);
             switchTab(HOME);
         } else {
-            // Back out of Home leaves the app with the song playing; only the brand pill goes to MeeTube.
+            // Back out of Home leaves the app with the song playing; only the brand pill goes to YmnTube.
             moveTaskToBack(true);
         }
     }
@@ -477,7 +477,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         boolean brand = !pushed && page.tab == HOME;
         findViewById(R.id.meetune_brand).setVisibility(brand ? View.VISIBLE : View.GONE);
         if (brand) showBrand();
-        syncMeeTubeHint(brand);
+        syncYmnTubeHint(brand);
         mTitle.setVisibility(search || brand ? View.GONE : View.VISIBLE);
         boolean library = !pushed && page.tab == LIBRARY;
         View librarySearch = librarySearch();
@@ -639,7 +639,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         List<MusicApi.Shelf> saved = MeeTune.downloads(this);
         int count = saved.isEmpty() ? 0 : saved.get(0).items.size();
         downloads.subtitle = getResources().getQuantityString(R.plurals.meetune_download_count, count, count);
-        MusicApi.Item history = new MusicApi.Item(); // the songs played in MeeTune, never MeeTube's History
+        MusicApi.Item history = new MusicApi.Item(); // the songs played in MeeTune, never YmnTube's History
         history.kind = MusicApi.CARD;
         history.title = getString(R.string.meetune_history);
         history.browseId = MeeTune.HISTORY;
@@ -832,7 +832,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         if (current() == page) mAdapter.append(rows);
     };
 
-    /** All, Songs, Videos, Albums, Artists, Playlists: MeeTube's glass segment over the results. */
+    /** All, Songs, Videos, Albums, Artists, Playlists: YmnTube's glass segment over the results. */
     private View filterRow() {
         if (mFilterRow == null) {
             android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
@@ -919,7 +919,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
     }
 
     private void render(Page page) {
-        com.newtube.mobile.ui.common.Motion.frostIn(mList); // pages come in out of blur, as MeeTube's
+        com.newtube.mobile.ui.common.Motion.frostIn(mList); // pages come in out of blur, as YmnTube's
         for (MeeTuneAdapter.Row row : page.rows) { // the head's cover is the big one
             if (row.type == MeeTuneAdapter.HEADER && row.item.art != null && !row.item.art.equals(page.art)) {
                 page.art = row.item.art;
@@ -1325,7 +1325,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         mImport.launch(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"));
     }
 
-    /** A frosted popup like MeeTube's: the page copied as it opens, blurred inside 18dp corners. */
+    /** A frosted popup like YmnTube's: the page copied as it opens, blurred inside 18dp corners. */
     private android.widget.PopupWindow glassPopup(android.widget.LinearLayout content, int widthDp) {
         return glassPopup(content, widthDp, 18);
     }
@@ -1444,18 +1444,18 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
 
     private final MeeTuneSettings.Host mSettingsHost = which -> push(settingsPage(which));
 
-    /** "Tap the icon to switch to MeeTube" under Home's brand pill, until its X or the first switch back. */
-    private void syncMeeTubeHint(boolean home) {
-        View hint = findViewById(R.id.meetune_meetube_hint);
-        if (!home || !MeeTune.meeTubeHint(this)) {
+    /** "Tap the icon to switch to YmnTube" under Home's brand pill, until its X or the first switch back. */
+    private void syncYmnTubeHint(boolean home) {
+        View hint = findViewById(R.id.meetune_ymntube_hint);
+        if (!home || !MeeTune.YmnTubeHint(this)) {
             hint.setVisibility(View.GONE);
             return;
         }
         MeeTune.showSwitchHint(this, hint, findViewById(R.id.meetune_brand), findViewById(R.id.meetune_blur),
-                R.id.meetune_meetube_hint_close, () -> MeeTune.leave(this), () -> MeeTune.closeMeeTubeHint(this));
+                R.id.meetune_ymntube_hint_close, () -> MeeTune.leave(this), () -> MeeTune.closeYmnTubeHint(this));
     }
 
-    /** Home's YmnTube logo is a transparent, full-aspect-ratio link back to MeeTube. */
+    /** Home's YmnTube logo is a transparent, full-aspect-ratio link back to YmnTube. */
     private void showBrand() {
         ((com.newtube.mobile.ui.common.GlassView) findViewById(R.id.meetune_brand)).setPlain();
     }
@@ -1656,7 +1656,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         return (mNavBar != null && mNavBar.onTouch(event)) || super.dispatchTouchEvent(event);
     }
 
-    /** MEETUNE(status bar): the page runs up under the status bar, frosted there as MeeTube's Settings. */
+    /** MEETUNE(status bar): the page runs up under the status bar, frosted there as YmnTube's Settings. */
     @Override
     protected androidx.core.graphics.Insets contentInsets(androidx.core.view.WindowInsetsCompat windowInsets) {
         androidx.core.graphics.Insets bars = super.contentInsets(windowInsets);
@@ -1691,7 +1691,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
     private com.newtube.mobile.ui.browse.ChipBar mChipBar;
     /** The frost runs 40dp past the row (or the chips) so its fade ends below them. */
     private static final int FADE_DP = 40;
-    /** MEETUBE(youtube mode): MeeTube Home's top bar, one flat frost with the brand and avatar on it. */
+    /** YmnTube(youtube mode): YmnTube Home's top bar, one flat frost with the brand and avatar on it. */
     private boolean mYouTubeBar;
     private int mStatusTop;
     private int mNavigationInsetPx;
@@ -1717,7 +1717,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
 
     /**
      * The top bar frosts in over the first 48dp of scroll; at the top of a page it's clear. In YouTube
-     * mode a tab's bar is always frosted, as MeeTube Home's; a pushed page keeps its cover clear.
+     * mode a tab's bar is always frosted, as YmnTube Home's; a pushed page keeps its cover clear.
      */
     private void syncTopFrost() {
         float alpha = mYouTubeBar && mStack.isEmpty() ? 1f
@@ -1725,11 +1725,11 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         if (mTopFrost.getAlpha() != alpha) mTopFrost.setAlpha(alpha);
     }
 
-    /** MEETUBE(youtube mode): as MeeTube's setUpYouTubeTopBar, the brand and avatar lose their pills. */
+    /** YmnTube(youtube mode): as YmnTube's setUpYouTubeTopBar, the brand and avatar lose their pills. */
     private void setUpYouTubeTopBar() {
         mTopFrost.setFadeBottom(0);
         TypedValue tint = new TypedValue();
-        getTheme().resolveAttribute(R.attr.meetubeNavTint, tint, true);
+        getTheme().resolveAttribute(R.attr.ymntubeNavTint, tint, true);
         mTopFrost.setTint(tint.data);
         ((com.newtube.mobile.ui.common.GlassView) findViewById(R.id.meetune_brand)).setPlain();
         ((com.newtube.mobile.ui.common.GlassView) findViewById(R.id.meetune_settings)).setPlain();
@@ -1740,7 +1740,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         return false; // OG Mode: the bar docks to the edge; the floating pill rides above the gesture area
     }
 
-    /** MEETUBE(gesture bar): the pill (the mini pill and its circles follow it) and the lists' ends. */
+    /** YmnTube(gesture bar): the pill (the mini pill and its circles follow it) and the lists' ends. */
     @Override
     protected void onDrawUnderNavigationBar(int px) {
         mNavigationInsetPx = px;
@@ -1756,10 +1756,10 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         MiniPlayerBridge.registerMiniHost(this);
         placeMiniCard();
         syncMini();
-        mNavBar.syncLabels(); // MeeTube's Settings > Tabs may have changed while away
-        showAvatar(); // signed in or switched on MeeTube's You page meanwhile
+        mNavBar.syncLabels(); // YmnTube's Settings > Tabs may have changed while away
+        showAvatar(); // signed in or switched on YmnTube's You page meanwhile
         String account = accountKey();
-        if (!account.equals(mAccount)) { // switched in MeeTune's settings (or MeeTube's) meanwhile
+        if (!account.equals(mAccount)) { // switched in MeeTune's settings (or YmnTube's) meanwhile
             boolean first = mAccount == null;
             mAccount = account;
             if (!first) {
@@ -1811,15 +1811,15 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
 
     @Override
     public boolean prepareMiniPlayerForHandoff(Runnable onDrawn) {
-        mMiniPlayer.hide(); // MeeTube's video card never shows here
+        mMiniPlayer.hide(); // YmnTube's video card never shows here
         if (!mPill.sync()) return false;
         mPill.whenDrawn(onDrawn);
         return true;
     }
 
     /**
-     * MeeTune's own song docks as the pill. A MeeTube video is MeeTube's: it pauses and the song it
-     * replaced comes back paused (MiniPlayerBridge.claim); the video waits for MeeTube the same way.
+     * MeeTune's own song docks as the pill. A YmnTube video is YmnTube's: it pauses and the song it
+     * replaced comes back paused (MiniPlayerBridge.claim); the video waits for YmnTube the same way.
      */
     private void syncMini() {
         mPill.land(); // MeeTune is on top again: a song that just landed shows its own cover

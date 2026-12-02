@@ -24,11 +24,11 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * MEETUBE(stats): daily on-screen time, playback time and opens for MeeTube and MeeTune.
- * Kept on this phone only (prefs "meetube_usage", the last 60 days); each greeting shows its side.
+ * YmnTube(stats): daily on-screen time, playback time and opens for YmnTube and MeeTune.
+ * Kept on this phone only (prefs "ymntube_usage", the last 60 days); each greeting shows its side.
  */
 public final class UsageStats {
-    private static final String PREFS = "meetube_usage";
+    private static final String PREFS = "ymntube_usage";
     private static final String APP = "a";
     private static final String WATCH = "w";
     private static final String VIDEOS = "v";

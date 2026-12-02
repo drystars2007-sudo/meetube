@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(glass press): the Up next light button, a dark glass sheen on a press. -->
+<!-- YmnTube(glass press): the Up next light button, a dark glass sheen on a press. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">

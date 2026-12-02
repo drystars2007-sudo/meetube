@@ -27,8 +27,8 @@ import java.lang.reflect.Field;
 import java.util.Map;
 
 /**
- * MEETUBE(font): Settings > Customization > Font, for all of MeeTube and MeeTune. The pick is a
- * theme overlay (ThemeOverlay.MeeTube.Font.*) on every screen: text with no family of its own takes
+ * YmnTube(font): Settings > Customization > Font, for all of YmnTube and MeeTune. The pick is a
+ * theme overlay (ThemeOverlay.YmnTube.Font.*) on every screen: text with no family of its own takes
  * its android:fontFamily, and styles and layouts that want medium or black text name
  * ?attr/appFontMedium / ?attr/appFontBlack. Text set or drawn in code asks {@link #regular},
  * {@link #medium} or {@link #bold}. Android 7 keeps the system font: its TextView can't read a font
@@ -46,8 +46,8 @@ public final class AppFont {
     public static final String CUSTOM = "custom";
 
     private static final String TAG = "AppFont";
-    private static final String PREFS = "meetube_font";
-    private static final String FAMILY = "meetube-custom";
+    private static final String PREFS = "ymntube_font";
+    private static final String FAMILY = "ymntube-custom";
     private static final long MAX_BYTES = 30L * 1024 * 1024; // CJK fonts run 15-20 MB
     @Nullable private static Typeface sCustom;
     private static boolean sRegistered;
@@ -118,10 +118,10 @@ public final class AppFont {
             return;
         }
         String font = current(context);
-        int overlay = GOOGLE_SANS.equals(font) ? R.style.ThemeOverlay_MeeTube_Font_GoogleSans
-                : MINECRAFT.equals(font) ? R.style.ThemeOverlay_MeeTube_Font_Minecraft
-                : VAZIRMATN.equals(font) ? R.style.ThemeOverlay_MeeTube_Font_Vazirmatn
-                : CUSTOM.equals(font) && register(context) ? R.style.ThemeOverlay_MeeTube_Font_Custom : 0;
+        int overlay = GOOGLE_SANS.equals(font) ? R.style.ThemeOverlay_YmnTube_Font_GoogleSans
+                : MINECRAFT.equals(font) ? R.style.ThemeOverlay_YmnTube_Font_Minecraft
+                : VAZIRMATN.equals(font) ? R.style.ThemeOverlay_YmnTube_Font_Vazirmatn
+                : CUSTOM.equals(font) && register(context) ? R.style.ThemeOverlay_YmnTube_Font_Custom : 0;
         if (overlay != 0) {
             theme.applyStyle(overlay, true);
         }

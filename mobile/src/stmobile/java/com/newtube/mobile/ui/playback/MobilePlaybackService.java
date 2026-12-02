@@ -95,7 +95,7 @@ public class MobilePlaybackService extends Service {
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_DETACH);
         mIsForeground = false;
     };
-    /** MEETUBE(issue #235): the last pause came from a media key and nothing has played since. */
+    /** YmnTube(issue #235): the last pause came from a media key and nothing has played since. */
     private boolean mKeyPaused;
     private long mPauseKeyAtMs = -10_000;
     /**
@@ -104,7 +104,7 @@ public class MobilePlaybackService extends Service {
      * startForeground from the background (API 31+ crash).
      */
     private boolean mReattaching;
-    /** MEETUBE(issue #121): told of a play from outside the screen (see {@link #notifyPlayClicked}). */
+    /** YmnTube(issue #121): told of a play from outside the screen (see {@link #notifyPlayClicked}). */
     @Nullable private Runnable mOnExternalPlay;
 
     private final NotificationArtwork<Bitmap> mArtwork = new NotificationArtwork<>();
@@ -235,7 +235,7 @@ public class MobilePlaybackService extends Service {
         }
     }
 
-    /** MEETUBE(issue #121): the activity shows its controls on a headset, lock screen or notification play. */
+    /** YmnTube(issue #121): the activity shows its controls on a headset, lock screen or notification play. */
     public void setOnExternalPlay(@Nullable Runnable onExternalPlay) {
         mOnExternalPlay = onExternalPlay;
     }
@@ -297,7 +297,7 @@ public class MobilePlaybackService extends Service {
         mMediaSession = new MediaSessionCompat(getApplicationContext(), getPackageName());
         mMediaSession.setCallback(new MediaSessionCompat.Callback() {
             /**
-             * MEETUBE(issue #235): some Bluetooth headsets keep their own idea of the play state
+             * YmnTube(issue #235): some Bluetooth headsets keep their own idea of the play state
              * and send PAUSE, not a toggle, when their one button is pressed. Believing the video
              * still plays, they paused it, then sent PAUSE again to resume - a no-op. A PAUSE on a
              * video a media key paused now plays it. Only then: a car sending PAUSE as it
@@ -380,7 +380,7 @@ public class MobilePlaybackService extends Service {
         }
         mMediaSession.setActive(true);
         mContentIntent = contentIntent;
-        NowPlayingWidget.sSession = mMediaSession; // MEETUBE(widget)
+        NowPlayingWidget.sSession = mMediaSession; // YmnTube(widget)
 
         // Media3 batches callbacks into one event set. Sync once for that set, rather than rebuilding
         // and sending identical metadata/album-art parcels for each callback during an open or seek.
@@ -454,7 +454,7 @@ public class MobilePlaybackService extends Service {
                             }
                         } else if (mIsForeground) {
                             // Paused: keep the notification but drop foreground state (dismissible), after a
-                            // grace. MEETUBE(issue #285): a song change stops the player for a moment, and a
+                            // grace. YmnTube(issue #285): a song change stops the player for a moment, and a
                             // service promoted again from the background has no while-in-use grant, so
                             // Android 17 silenced the next song until the app was opened.
                             mDemoteHandler.postDelayed(mDemote, DEMOTE_GRACE_MS);
@@ -471,7 +471,7 @@ public class MobilePlaybackService extends Service {
                         }
                         if (!dismissedByUser && mPlayer != null && mPlayer.getPlayWhenReady()
                                 && mPlayer.getPlaybackState() == Player.STATE_IDLE) {
-                            // MEETUBE(issue #285): a song change empties the player for a moment and media3
+                            // YmnTube(issue #285): a song change empties the player for a moment and media3
                             // cancels the notification. Dropping foreground here lost the while-in-use grant,
                             // the next song's startForeground was refused, and Android 17 silenced it. Keep
                             // the grant; the next song's notification arrives within the grace.
@@ -525,7 +525,7 @@ public class MobilePlaybackService extends Service {
         }
         mSessionSyncListener = null;
         if (mMediaSession != null) {
-            NowPlayingWidget.sSession = null; // MEETUBE(widget)
+            NowPlayingWidget.sSession = null; // YmnTube(widget)
             NowPlayingWidget.idle(getApplicationContext());
             com.newtube.mobile.ui.meetune.MeeTuneWidget.idle(getApplicationContext()); // the last song, paused
             mMediaSession.setActive(false);
@@ -592,7 +592,7 @@ public class MobilePlaybackService extends Service {
                 || sessionState == PlaybackStateCompat.STATE_BUFFERING && mPlayer.getPlayWhenReady());
     }
 
-    /** MEETUBE(widget): the home screen's Now playing follows the lock screen's. */
+    /** YmnTube(widget): the home screen's Now playing follows the lock screen's. */
     private void syncWidget(boolean playing) {
         Video video = mPresenter != null ? mPresenter.getVideo() : null;
         if (video == null) {
@@ -675,7 +675,7 @@ public class MobilePlaybackService extends Service {
         mArtTarget = new CustomTarget<Bitmap>(ART_SIZE_PX, ART_SIZE_PX) {
             @Override
             public void onResourceReady(Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                // MEETUBE(issue #275): our own copy. Glide recycles `resource` once this target is
+                // YmnTube(issue #275): our own copy. Glide recycles `resource` once this target is
                 // cleared (the next video's load), while the notification and session still hold it:
                 // "Can't copy a recycled bitmap" in NotificationCompat.build, on every video.
                 Bitmap own = resource.copy(Bitmap.Config.ARGB_8888, false);

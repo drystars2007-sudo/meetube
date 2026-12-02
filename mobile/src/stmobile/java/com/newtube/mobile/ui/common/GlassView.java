@@ -37,7 +37,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import java.util.Random;
 
 /**
- * MEETUBE(glass): iOS-style liquid glass over a {@link GlassSource}: a floating bar
+ * YmnTube(glass): iOS-style liquid glass over a {@link GlassSource}: a floating bar
  * drawn with plain RenderNodes, with these numbers:
  *
  * <ol>
@@ -253,7 +253,7 @@ public class GlassView extends FrameLayout {
     }
 
     /**
-     * MEETUBE(live chat, issue #32): this glass's specular rim alone, as a foreground for a rounded
+     * YmnTube(live chat, issue #32): this glass's specular rim alone, as a foreground for a rounded
      * card that is not a GlassView (the landscape chat and comments cards).
      */
     public static Drawable rim(float cornerPx, float density) {
@@ -298,7 +298,7 @@ public class GlassView extends FrameLayout {
      * page's top bar and pinned tabs) met in a line; reaching into each other they blur alike.
      */
     /**
-     * MEETUBE(youtube mode): no glass of its own - its content alone, on whatever is under it (the
+     * YmnTube(youtube mode): no glass of its own - its content alone, on whatever is under it (the
      * top bar's brand and buttons sit straight on the bar's frost). Call before {@link #setSource}.
      */
     /** The colour laid over the frost (its alpha is how strong), e.g. a song cover's accent. */
@@ -331,7 +331,7 @@ public class GlassView extends FrameLayout {
         invalidate();
     }
 
-    /** MEETUBE(stats): a heavier frost than the default, for a card that sits on glass already. */
+    /** YmnTube(stats): a heavier frost than the default, for a card that sits on glass already. */
     public void setBlur(float dp) {
         mBlurDp = dp;
         mEffectW = -1; // rebuild the effect on the next draw
@@ -350,7 +350,7 @@ public class GlassView extends FrameLayout {
     public void setSource(@Nullable GlassSource source) {
         mSource = source;
         if (source != null && source.node != null && mNode == null) {
-            mNode = new RenderNode("MeeTube glass");
+            mNode = new RenderNode("YmnTube glass");
         }
         mRecordedX = Integer.MIN_VALUE;
         invalidate();
@@ -398,7 +398,7 @@ public class GlassView extends FrameLayout {
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         boolean live = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && mNode != null && mSource != null
-                && !BatterySaver.lite() // MEETUBE(issue #93): the tint alone
+                && !BatterySaver.lite() // YmnTube(issue #93): the tint alone
                 && mSource.node != null && canvas.isHardwareAccelerated() && getWidth() > 0 && getHeight() > 0;
         // The frost (not the bar's children) in a layer, so its bottom can be faded out below.
         int faded = mFadeBottom > 0 ? canvas.saveLayer(0, 0, getWidth(), getHeight(), null) : -1;
@@ -412,7 +412,7 @@ public class GlassView extends FrameLayout {
         }
         canvas.drawRect(0, 0, getWidth(), getHeight(), mTintPaint);
         if (mLiquid) {
-            // MEETUBE(amoled): only the floating glass is grainy - the flat top bar stays true black.
+            // YmnTube(amoled): only the floating glass is grainy - the flat top bar stays true black.
             canvas.drawRect(0, 0, getWidth(), getHeight(), mNoisePaint);
             float r = radius(getWidth(), getHeight());
             canvas.drawRoundRect(mRimRect, r, r, mRimPaint);

@@ -87,7 +87,7 @@ public final class QueuePlaybackMode {
 
     private static OwnMode sOwnMode;
 
-    /** Songs follow MeeTune's own mode, so MeeTube's Autoplay switch never stops them. */
+    /** Songs follow MeeTune's own mode, so YmnTube's Autoplay switch never stops them. */
     public static void setOwnMode(OwnMode ownMode) {
         sOwnMode = ownMode;
     }

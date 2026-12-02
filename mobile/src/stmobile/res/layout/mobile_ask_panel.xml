@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(ask-panel): Ask slides over the watch page under the video, as the comments and the
+<!-- YmnTube(ask-panel): Ask slides over the watch page under the video, as the comments and the
      transcript do (same drag, minimize and Back); AskSheet.bindPanel fills it. -->
 <com.newtube.mobile.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -124,7 +124,7 @@
             android:layout_marginBottom="12dp"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_pill_tint">
+            app:glassTint="@color/ymntube_glass_pill_tint">
 
             <TextView
                 android:id="@+id/ask_sheet_input"

@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * MEETUBE(bar editor): Settings > Customization > Tabs shows the bars as a stack you drag: a live
+ * YmnTube(bar editor): Settings > Customization > Tabs shows the bars as a stack you drag: a live
  * preview of the top and bottom bars, then a tile per item. Home and You stay put; Search and the
  * two tabs slide between them, and Search can go up into the top bar. A tap on a tab picks what it
  * shows, a tap on Search picks its bar. Each drop saves the whole order ({@link NavTabs#setLayout});
@@ -174,7 +174,7 @@ final class BarEditor extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         grip.setImageResource(fixed ? R.drawable.ic_bar_lock : R.drawable.ic_bar_drag);
         boolean homeOff = item == MediaGroup.TYPE_HOME && !NavTabs.showHome(mContext);
         view.setAlpha(item == NavTabs.NONE || homeOff ? 0.6f : 1f);
-        if (item == MediaGroup.TYPE_HOME) { // MEETUBE(issue #213): Home stays first but a tap removes it
+        if (item == MediaGroup.TYPE_HOME) { // YmnTube(issue #213): Home stays first but a tap removes it
             grip.setOnTouchListener(null);
             view.setOnClickListener(v -> pick(holder.getBindingAdapterPosition()));
             view.setClickable(true);

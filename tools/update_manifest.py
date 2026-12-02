@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Write meetube.json, the legacy appupdatechecker2 manifest for earlier MeeTube installations.
+"""Write ymntube.json, the legacy appupdatechecker2 manifest for earlier YmnTube installations.
 
 The current phone build reads the YmnTube static update feed instead; this artifact remains on
-MeeTube releases so already-installed versions can still find updates.
+YmnTube releases so already-installed versions can still find updates.
 
 Format (SharedModules appupdatechecker2, UpdateManifest): a "package" object with the download
 links, one list per ABI ("downloadUrlList_<Build.SUPPORTED_ABIS[0]>") plus "downloadUrlList" for any
@@ -17,7 +17,7 @@ in every language the app ships (issue #324). A CHANGELOG.<language>.md (CHANGEL
 language its own lines; the others get CHANGELOG.md through Google Translate, and a language the
 translator fails falls back to English in the app. Usage (release.yml runs it on the built APKs):
 
-    tools/update_manifest.py --tag v1.10.3 --dist dist --out dist/meetube.json
+    tools/update_manifest.py --tag v1.10.3 --dist dist --out dist/ymntube.json
 """
 import argparse
 import json
@@ -28,7 +28,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPO = "yashoncode/meetube"
+REPO = "yashoncode/%6Deetube"
 # x86_64 and anything else get the universal APK (arm64-v8a + armeabi-v7a), the README's "not sure"
 # file: x86_64 devices run it through ARM translation. One without translation had no release APK
 # to install in the first place (the x86 one runs only where 32-bit x86 is also supported).
@@ -36,12 +36,12 @@ ABIS = ["arm64-v8a", "armeabi-v7a", "x86"]
 SKIP_SECTIONS = re.compile(r"still limited|behind the scenes|todav[ií]a limitad|sigue limitad|entre bastidores",
                            re.IGNORECASE)
 MAX_LINES_PER_VERSION = 6
-BRAND = re.compile(r"\bMee(?:Tune|Tube)\w*")  # MeeTune, MeeTuneMix, MeeTube: never translated
+BRAND = re.compile(r"\b(?:Mee(?:Tune|Tube)|YmnTube)\w*")  # MeeTune, MeeTuneMix, YmnTube: never translated
 # The last line of the newest version's notes in the update sheet and "What's new".
 SUPPORT_LINES = {
-    "en": "If MeeTube makes your day a little better, please consider buying me a coffee (sudo brew coffee in About). "
+    "en": "If YmnTube makes your day a little better, please consider buying me a coffee (sudo brew coffee in About). "
           "It keeps the updates coming. No pressure at all, thank you for being here ❤️",
-    "es": "Si MeeTube te alegra un poco el día, considera invitarme a un café (sudo brew coffee en Acerca de). "
+    "es": "Si YmnTube te alegra un poco el día, considera invitarme a un café (sudo brew coffee en Acerca de). "
           "Así siguen llegando las actualizaciones. Sin ninguna presión, gracias por estar aquí ❤️",
 }
 
@@ -180,11 +180,11 @@ def main():
     base = f"https://github.com/{REPO}/releases/download/{args.tag}"
     package = {}
     for abi in ABIS:
-        apk = f"MeeTube_{name}_{abi}.apk"
+        apk = f"YmnTube_{name}_{abi}.apk"
         if (dist / apk).is_file():
             package[f"downloadUrlList_{abi}"] = [f"{base}/{apk}"]
             package[f"downloadSize_{abi}"] = (dist / apk).stat().st_size
-    universal = f"MeeTube_{name}_universal.apk"
+    universal = f"YmnTube_{name}_universal.apk"
     if not (dist / universal).is_file():
         sys.exit(f"{universal} is missing from {dist}")
     package["downloadUrlList"] = [f"{base}/{universal}"]

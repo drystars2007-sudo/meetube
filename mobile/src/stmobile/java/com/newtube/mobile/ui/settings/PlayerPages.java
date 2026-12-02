@@ -68,7 +68,7 @@ final class PlayerPages {
         PlayerData playerData = PlayerData.instance(context);
         PlayerTweaksData tweaks = PlayerTweaksData.instance(context);
 
-        // MEETUBE(home autoplay): the centred Home card plays muted, as on YouTube. Off by default.
+        // YmnTube(home autoplay): the centred Home card plays muted, as on YouTube. Off by default.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_home_autoplay))
                 .option(context.getString(R.string.mobile_settings_home_autoplay_off),
                         context.getString(R.string.mobile_settings_home_autoplay_off_desc),
@@ -96,7 +96,7 @@ final class PlayerPages {
                 .option(context.getString(R.string.mobile_settings_video_ends_close), PlayerConstants.PLAYBACK_MODE_CLOSE)
                 .bind(playerData::getPlaybackMode, playerData::setPlaybackMode));
 
-        // MEETUBE(issue #134): Shorts loop or scroll on by themselves, apart from the mode above.
+        // YmnTube(issue #134): Shorts loop or scroll on by themselves, apart from the mode above.
         rows.add(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_short_ends))
                 .option(context.getString(R.string.mobile_settings_short_ends_loop), true)
                 .option(context.getString(R.string.mobile_settings_short_ends_next), false)
@@ -149,7 +149,7 @@ final class PlayerPages {
                 tweaks::isAudioTimeStretchingEnabled, tweaks::setAudioTimeStretchingEnabled));
 
         rows.add(sleepTimer(context, playerData));
-        // MEETUBE(background): OEM battery managers kill an optimized app's screen-off audio.
+        // YmnTube(background): OEM battery managers kill an optimized app's screen-off audio.
         rows.add(SettingsRow.action(0, context.getString(R.string.mobile_settings_screen_off),
                 () -> context.getString(com.newtube.mobile.ui.playback.BackgroundPlay.isExempt(context)
                         ? R.string.mobile_settings_screen_off_on : R.string.mobile_settings_screen_off_off),
@@ -174,7 +174,7 @@ final class PlayerPages {
         // NEWTUBE(gestures): the optional player swipes (#12), on by default (PlayerGesturePrefs);
         // the fullscreen and minimize swipes are always on.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_gestures)));
-        // MEETUBE(issue #333): brightness and volume each on their own.
+        // YmnTube(issue #333): brightness and volume each on their own.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_gesture_brightness),
                 context.getString(R.string.mobile_settings_gesture_brightness_summary),
                 () -> PlayerGesturePrefs.isBrightnessSwipeOn(context),
@@ -187,7 +187,7 @@ final class PlayerPages {
                 context.getString(R.string.mobile_settings_gesture_seek_summary),
                 () -> PlayerGesturePrefs.isSeekSwipeOn(context),
                 on -> PlayerGesturePrefs.setSeekSwipeOn(context, on)));
-        // MEETUBE(double-tap seek, issue #6): how far a double tap jumps; 10 s stays the default.
+        // YmnTube(double-tap seek, issue #6): how far a double tap jumps; 10 s stays the default.
         SettingsRow.Choice<Integer> doubleTap = SettingsRow.choice(
                 context.getString(R.string.mobile_settings_double_tap_seek));
         for (int seconds : new int[] {3, 5, 10, 15, 30}) {
@@ -196,7 +196,7 @@ final class PlayerPages {
         rows.add(doubleTap.bind(playerData::getSeekIncrementMs, playerData::setSeekIncrementMs));
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_watch_page)));
-        // MEETUBE(ambient): on by default in the dark theme, off in the light one.
+        // YmnTube(ambient): on by default in the dark theme, off in the light one.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_ambient),
                 context.getString(R.string.mobile_settings_ambient_summary),
                 () -> com.newtube.mobile.ui.playback.AmbientGlow.isOn(context),
@@ -296,7 +296,7 @@ final class PlayerPages {
                 context.getString(R.string.mobile_settings_force_quality_summary),
                 () -> com.newtube.mobile.player.Media3TrackAdapter.isForceQuality(context),
                 force -> com.newtube.mobile.player.Media3TrackAdapter.setForceQuality(context, force)));
-        // MEETUBE(issue #35): only where the screen can show it.
+        // YmnTube(issue #35): only where the screen can show it.
         if (com.newtube.mobile.player.Media3PlayerController.isHdrDisplay(context)) {
             rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_hdr),
                     context.getString(R.string.mobile_settings_hdr_summary),
@@ -311,7 +311,7 @@ final class PlayerPages {
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_quality), rows);
     }
 
-    // MEETUBE(issue #177): the audio rows have their own page next to Video quality.
+    // YmnTube(issue #177): the audio rows have their own page next to Video quality.
     static SettingsPages.Page audio(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
         PlayerTweaksData tweaks = PlayerTweaksData.instance(context);
@@ -329,7 +329,7 @@ final class PlayerPages {
                 () -> AudioPreferences.decodesDolby() && AudioPreferences.isDolbyEnabled(context),
                 enabled -> AudioPreferences.setDolbyEnabled(context, enabled))
                 .enabledWhen(AudioPreferences::decodesDolby)); // greyed out: this phone has no Dolby decoder
-        // MEETUBE(issue #256): which track a dubbed video starts on; a pick in the player still wins.
+        // YmnTube(issue #256): which track a dubbed video starts on; a pick in the player still wins.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_audio_language))
                 .option(context.getString(R.string.mobile_settings_audio_language_original),
                         context.getString(R.string.mobile_settings_audio_language_original_desc),
@@ -380,8 +380,8 @@ final class PlayerPages {
      */
     private static SettingsRow defaultQuality(Context context, int which) {
         PlayerData playerData = PlayerData.instance(context);
-        // MEETUBE(quality-network): one row for Wi-Fi, one for mobile data ("Same as Wi-Fi" = none),
-        // MEETUBE(shorts-quality): and one for Shorts, Auto (up to 1080p) at first (issue #26).
+        // YmnTube(quality-network): one row for Wi-Fi, one for mobile data ("Same as Wi-Fi" = none),
+        // YmnTube(shorts-quality): and one for Shorts, Auto (up to 1080p) at first (issue #26).
         FormatItem current = which == QUALITY_MOBILE ? playerData.getCellularVideoFormat()
                 : which == QUALITY_SHORTS ? playerData.getShortsVideoFormat() : playerData.getWifiVideoFormat();
         SettingsRow.Pick<FormatItem> store = format -> {
@@ -509,12 +509,12 @@ final class PlayerPages {
 
     /** Fraction of full volume the player plays at, on top of the phone's own volume. */
     private static SettingsRow playerVolume(Context context, PlayerData playerData) {
-        // MEETUBE(issue #177): media3's base volume stops at 100%; the session effect boosts above it.
+        // YmnTube(issue #177): media3's base volume stops at 100%; the session effect boosts above it.
         return SettingsRow.custom(context.getString(R.string.mobile_settings_player_volume), (parent, page) -> {
             android.widget.LinearLayout root = Tiles.column(parent.getContext());
             android.widget.TextView summary = Tiles.heading(root, context.getString(R.string.mobile_settings_player_volume));
             summary.setVisibility(android.view.View.VISIBLE);
-            // MEETUBE(issue #272): a speaker beside the value, its waves following the level.
+            // YmnTube(issue #272): a speaker beside the value, its waves following the level.
             int at = root.indexOfChild(summary);
             root.removeView(summary);
             android.widget.LinearLayout line = new android.widget.LinearLayout(parent.getContext());
@@ -531,7 +531,7 @@ final class PlayerPages {
             slider.setContentDescription(context.getString(R.string.mobile_settings_player_volume));
             root.addView(slider, new android.widget.LinearLayout.LayoutParams(
                     android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
-            // MEETUBE(issue #272): the warning keeps its room under the slider and only fades, so
+            // YmnTube(issue #272): the warning keeps its room under the slider and only fades, so
             // crossing 100% no longer pushes the slider down.
             android.widget.TextView warning = new android.widget.TextView(parent.getContext());
             warning.setText(R.string.volume_boost_warning);
@@ -579,7 +579,7 @@ final class PlayerPages {
     // Captions
     // ---------------------------------------------------------------------------------------------
 
-    /** MEETUBE(dual captions): YouTube's translation of the captions as a second line, to learn by. */
+    /** YmnTube(dual captions): YouTube's translation of the captions as a second line, to learn by. */
     private static SettingsRow dualCaptions(Context context) {
         SettingsRow.Choice<String> choice = SettingsRow.<String>choice(context.getString(R.string.mobile_settings_caption_second))
                 .option(context.getString(R.string.mobile_settings_caption_second_off), "");
@@ -674,7 +674,7 @@ final class PlayerPages {
     }
 
     /**
-     * MEETUBE(sponsorblock modes): one row per kind of part - its name, then Skip / Ask / Show / Off
+     * YmnTube(sponsorblock modes): one row per kind of part - its name, then Skip / Ask / Show / Off
      * side by side. Show = only its mark on the seek bar; Off = no mark, no skip. Skip and Ask mark it
      * too. Picking Skip keeps a "skip without a word" choice made before (the old list had both).
      */
@@ -933,7 +933,7 @@ final class PlayerPages {
                 context.getString(R.string.mobile_settings_legacy_feeds_summary),
                 serviceData::isLegacyUIEnabled, serviceData::setLegacyUIEnabled));
 
-        // MEETUBE(ask): the key Ask about this video sends to Gemini.
+        // YmnTube(ask): the key Ask about this video sends to Gemini.
         rows.add(SettingsRow.action(0, context.getString(R.string.mobile_settings_gemini_key),
                 () -> context.getString(com.newtube.mobile.ui.playback.AskSheet.key(context).isEmpty()
                         ? R.string.mobile_settings_gemini_key_unset : R.string.mobile_settings_gemini_key_set),

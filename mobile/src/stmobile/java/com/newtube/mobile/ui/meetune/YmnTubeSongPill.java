@@ -34,16 +34,16 @@ import com.newtube.mobile.ui.playback.MiniPlayerBridge;
 import java.util.Objects;
 
 /**
- * MEETUNE: a song that is playing when the user switches to MeeTube plays on there, as a small
+ * MEETUNE: a song that is playing when the user switches to YmnTube plays on there, as a small
  * frosted pill (play/pause inside the song's progress ring, the round cover) floating over every
- * MeeTube screen, dragged anywhere. Dragged toward an edge, a close mark lights up there; let go
+ * YmnTube screen, dragged anywhere. Dragged toward an edge, a close mark lights up there; let go
  * past it, or fling the pill off the screen, and the song pauses and waits in MeeTune as before.
- * A paused song never comes over. A MeeTube video opened takes the player (the pill goes and the song
+ * A paused song never comes over. A YmnTube video opened takes the player (the pill goes and the song
  * stays parked, paused, in MeeTune), and a feed preview turned up pauses it ({@link #quiet}).
- * Shown from {@link MiniPlayerBridge#claim}, which every MeeTube screen calls on resume.
+ * Shown from {@link MiniPlayerBridge#claim}, which every YmnTube screen calls on resume.
  */
-public final class MeeTubeSongPill {
-    /** The pill is up: it stays over the next MeeTube screen even after its pause. */
+public final class YmnTubeSongPill {
+    /** The pill is up: it stays over the next YmnTube screen even after its pause. */
     private static boolean sOn;
     /** Where the user left it, kept across screens; NaN until first placed. */
     private static float sX = Float.NaN;
@@ -51,10 +51,10 @@ public final class MeeTubeSongPill {
     @Nullable
     private static Overlay sOverlay;
 
-    private MeeTubeSongPill() {
+    private YmnTubeSongPill() {
     }
 
-    /** A MeeTube screen came to the front with a song docked: true when the pill shows it (hide the card). */
+    /** A YmnTube screen came to the front with a song docked: true when the pill shows it (hide the card). */
     public static boolean show() {
         ExoPlayer player = MiniPlayerBridge.getPlayer();
         Video video = MiniPlayerBridge.getVideo();
@@ -82,7 +82,7 @@ public final class MeeTubeSongPill {
         sOverlay = null;
     }
 
-    /** MeeTube starts a sound of its own (a feed preview turned up): the song pauses, the pill stays to resume it. */
+    /** YmnTube starts a sound of its own (a feed preview turned up): the song pauses, the pill stays to resume it. */
     public static void quiet() {
         Video video = MiniPlayerBridge.getVideo();
         ExoPlayer player = MiniPlayerBridge.getPlayer();
@@ -201,7 +201,7 @@ public final class MeeTubeSongPill {
 
         void refresh() {
             Video video = MiniPlayerBridge.getVideo();
-            if (video == null || !MeeTune.isMusic(video)) { // a MeeTube video took the player
+            if (video == null || !MeeTune.isMusic(video)) { // a YmnTube video took the player
                 if (sOverlay == this) hide();
                 return;
             }
@@ -228,7 +228,7 @@ public final class MeeTubeSongPill {
         protected void onLayout(boolean changed, int l, int t, int r, int b) {
             super.onLayout(changed, l, t, r, b);
             if (mPill.getWidth() == 0 || getWidth() == 0 || mPill.isPressed() || mPill.mDragging) return;
-            if (Float.isNaN(sX)) { // first time: bottom right, above MeeTube's bar and its mini card
+            if (Float.isNaN(sX)) { // first time: bottom right, above YmnTube's bar and its mini card
                 sX = getWidth() - mPill.getWidth() - dp(16);
                 sY = getHeight() - mPill.getHeight() - insets().bottom - dp(140);
             }
@@ -307,7 +307,7 @@ public final class MeeTubeSongPill {
                         .setInterpolator(Motion.EMPHASIZED_ACCELERATE).withEndAction(() -> {
                             mPlayer.pause(); // the song waits in MeeTune, paused where it was
                             if (sOverlay == this) hide();
-                            // the MeeTube video it replaced comes back to its card now, paused (claim)
+                            // the YmnTube video it replaced comes back to its card now, paused (claim)
                             MiniPlayerBridge.MiniHost host = MiniPlayerBridge.getMiniHost();
                             if (host == mActivity) host.syncMiniCard();
                         }).start();

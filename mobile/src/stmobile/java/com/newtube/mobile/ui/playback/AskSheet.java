@@ -58,7 +58,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 
 /**
- * MEETUBE(ask): Ask about this video, like YouTube's sparkle button: suggested prompts, then a chat
+ * YmnTube(ask): Ask about this video, like YouTube's sparkle button: suggested prompts, then a chat
  * about the video. YouTube's own Ask is not open to this app, so Gemini answers with the person's own
  * API key (Settings, Advanced). It reads the transcript, each line with its time, and cites those
  * times; a cited time seeks the video. A video without captions is sent as its YouTube link instead,
@@ -128,7 +128,7 @@ public final class AskSheet {
     @Nullable
     private static Session sSession;
 
-    /** MEETUBE(ask): another video opened; the last one's unsaved chat goes. */
+    /** YmnTube(ask): another video opened; the last one's unsaved chat goes. */
     static void forget() {
         sSession = null;
     }
@@ -199,7 +199,7 @@ public final class AskSheet {
         return dialog;
     }
 
-    /** MEETUBE(ask-panel): Ask in the panel under the video, as the transcript; the runnable lets it go. */
+    /** YmnTube(ask-panel): Ask in the panel under the video, as the transcript; the runnable lets it go. */
     static Runnable bindPanel(@NonNull Activity activity, @NonNull CommentsPanelLayout panel, @NonNull String videoId,
                               CharSequence title, CharSequence description, @Nullable MediaSubtitle track,
                               @NonNull TranscriptSheet.Playback playback) {
@@ -765,7 +765,7 @@ public final class AskSheet {
         throw last;
     }
 
-    // MEETUBE(ask routing): the fastest model first. Each one's answer time is remembered (a moving
+    // YmnTube(ask routing): the fastest model first. Each one's answer time is remembered (a moving
     // average); one never timed goes first once, to be measured; one that just refused (overload, free
     // limit) waits a minute at the back. Kept for the app's life only.
     private static final java.util.Map<String, Long> sAverageMs = new java.util.HashMap<>();

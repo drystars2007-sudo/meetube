@@ -75,12 +75,12 @@ final class AppPages {
                 context.getString(R.string.mobile_settings_24_hour_summary),
                 generalData::is24HourLocaleEnabled, generalData::set24HourLocaleEnabled).needsRestart());
 
-        // MEETUBE(counts): K and M by default; lakh and crore, as YouTube writes them for India, here.
+        // YmnTube(counts): K and M by default; lakh and crore, as YouTube writes them for India, here.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_indian_counts),
                 context.getString(R.string.mobile_settings_indian_counts_summary),
                 () -> CountStyle.isIndian(context), on -> CountStyle.setIndian(context, on)).needsRestart());
 
-        // MEETUBE(performance): every screen at the display's top refresh rate.
+        // YmnTube(performance): every screen at the display's top refresh rate.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_performance)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_high_refresh),
                 context.getString(R.string.mobile_settings_high_refresh_summary,
@@ -100,7 +100,7 @@ final class AppPages {
     // ---------------------------------------------------------------------------------------------
 
     /**
-     * MEETUBE(customize): five pages by topic, so a setting is where its name says (it was one
+     * YmnTube(customize): five pages by topic, so a setting is where its name says (it was one
      * page of 40 rows). The pickers are tiles, a picture per option, and every switch has a
      * picture of what it turns on (Tiles).
      */
@@ -124,7 +124,7 @@ final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         MainUIData mainUIData = MainUIData.instance(context);
 
-        // MEETUBE(youtube mode): square video cards and the bottom bar docked flat, frosted.
+        // YmnTube(youtube mode): square video cards and the bottom bar docked flat, frosted.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_youtube_mode),
                 context.getString(R.string.mobile_settings_youtube_mode_summary),
                 () -> com.newtube.mobile.ui.common.YouTubeMode.isOn(context),
@@ -137,24 +137,24 @@ final class AppPages {
                 .bind(ThemeMode::get, mode -> ThemeMode.set(context, mode)),
                 132, Tiles.THEME_SYSTEM, Tiles.THEME_LIGHT, Tiles.THEME_DARK));
 
-        // MEETUBE(accent): the accent colour palette, and the Player and Shorts progress lines, in one sheet.
+        // YmnTube(accent): the accent colour palette, and the Player and Shorts progress lines, in one sheet.
         rows.add(SettingsRow.action(0, context.getString(R.string.mobile_settings_progress_color),
                 () -> ProgressColorSheet.summary(context), ProgressColorSheet::show));
 
-        // MEETUBE(app icon): the launcher may take a few seconds to redraw it.
+        // YmnTube(app icon): the launcher may take a few seconds to redraw it.
         rows.add(Tiles.ofFirst(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_app_icon))
-                .option(context.getString(R.string.mobile_app_icon_default), R.drawable.ic_meetube_mark_default,
+                .option(context.getString(R.string.mobile_app_icon_default), R.drawable.ic_ymntube_mark_default,
                         com.newtube.mobile.ui.common.AppIcon.DEFAULT)
-                .option(context.getString(R.string.mobile_app_icon_classic), R.drawable.ic_meetube_mark_classic,
+                .option(context.getString(R.string.mobile_app_icon_classic), R.drawable.ic_ymntube_mark_classic,
                         com.newtube.mobile.ui.common.AppIcon.CLASSIC)
-                .option(context.getString(R.string.mobile_app_icon_fantasy), R.drawable.ic_meetube_mark_art,
+                .option(context.getString(R.string.mobile_app_icon_fantasy), R.drawable.ic_ymntube_mark_art,
                         com.newtube.mobile.ui.common.AppIcon.FANTASY)
-                .option(context.getString(R.string.mobile_app_icon_glass_heart), R.drawable.ic_meetube_mark_glass_heart,
+                .option(context.getString(R.string.mobile_app_icon_glass_heart), R.drawable.ic_ymntube_mark_glass_heart,
                         com.newtube.mobile.ui.common.AppIcon.GLASS_HEART)
-                .option(context.getString(R.string.mobile_app_icon_ruby), R.drawable.ic_meetube_mark_ruby, AppIcon.RUBY)
-                .option(context.getString(R.string.mobile_app_icon_play), R.drawable.ic_meetube_mark_play, AppIcon.PLAY)
-                .option(context.getString(R.string.mobile_app_icon_play_dark), R.drawable.ic_meetube_mark_play_dark, AppIcon.PLAY_DARK)
-                .option(context.getString(R.string.mobile_app_icon_blaze), R.drawable.ic_meetube_mark_blaze, AppIcon.BLAZE)
+                .option(context.getString(R.string.mobile_app_icon_ruby), R.drawable.ic_ymntube_mark_ruby, AppIcon.RUBY)
+                .option(context.getString(R.string.mobile_app_icon_play), R.drawable.ic_ymntube_mark_play, AppIcon.PLAY)
+                .option(context.getString(R.string.mobile_app_icon_play_dark), R.drawable.ic_ymntube_mark_play_dark, AppIcon.PLAY_DARK)
+                .option(context.getString(R.string.mobile_app_icon_blaze), R.drawable.ic_ymntube_mark_blaze, AppIcon.BLAZE)
                 .option(context.getString(R.string.mobile_app_icon_red_crt), R.mipmap.app_icon_red_crt, AppIcon.RED_CRT)
                 .option(context.getString(R.string.mobile_app_icon_chrome), R.mipmap.app_icon_chrome, AppIcon.CHROME)
                 .option(context.getString(R.string.mobile_app_icon_pixel_play), R.mipmap.app_icon_pixel_play, AppIcon.PIXEL_PLAY)
@@ -166,7 +166,7 @@ final class AppPages {
                 Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON,
                 Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON));
 
-        // MEETUBE(app icon): the plate behind the floating icons (some launchers fill a missing one with black).
+        // YmnTube(app icon): the plate behind the floating icons (some launchers fill a missing one with black).
         // Hidden for the full-picture icons, which have no plate.
         if (AppIcon.hasBackground(context)) rows.add(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_icon_background))
                 .option(context.getString(R.string.mobile_icon_background_black), R.mipmap.app_icon, AppIcon.BACKGROUNDS[0])
@@ -175,7 +175,7 @@ final class AppPages {
                 .option(context.getString(R.string.mobile_icon_background_glass), R.mipmap.app_icon_glass, AppIcon.BACKGROUNDS[3])
                 .bind(() -> AppIcon.background(context), bg -> AppIcon.setBackground(context, bg)));
 
-        // MEETUBE(loader): every spinner in the app, from this list; each tile spins its own.
+        // YmnTube(loader): every spinner in the app, from this list; each tile spins its own.
         rows.add(Tiles.of(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_loader))
                 .option(context.getString(R.string.mobile_loader_neon), Loader.drawable(Loader.NEON), Loader.NEON)
                 .option(context.getString(R.string.mobile_loader_frosted), Loader.drawable(Loader.FROSTED), Loader.FROSTED)
@@ -193,7 +193,7 @@ final class AppPages {
                 80, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
                 Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER));
 
-        // MEETUBE(font): every screen's text, MeeTube's and MeeTune's (AppFont; Android 8+).
+        // YmnTube(font): every screen's text, YmnTube's and MeeTune's (AppFont; Android 8+).
         if (com.newtube.mobile.ui.common.AppFont.isSupported()) {
             rows.add(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_font))
                     .option(context.getString(R.string.mobile_theme_system), com.newtube.mobile.ui.common.AppFont.SYSTEM)
@@ -209,7 +209,7 @@ final class AppPages {
 
         rows.add(Tiles.slider(interfaceSize(context, mainUIData), mainUIData));
 
-        // MEETUBE(card style): the glass cards Settings' groups and the You page's tiles sit on.
+        // YmnTube(card style): the glass cards Settings' groups and the You page's tiles sit on.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_card_style))
                 .option(context.getString(R.string.mobile_card_style_plain), context.getString(R.string.mobile_card_style_plain_desc), com.newtube.mobile.ui.common.AccentCard.PLAIN)
                 .option(context.getString(R.string.mobile_card_style_minimal),context.getString(R.string.mobile_card_style_minimal_desc), com.newtube.mobile.ui.common.AccentCard.MINIMAL)
@@ -223,7 +223,7 @@ final class AppPages {
 
         rows.add(widgetGlass(context));
 
-        // MEETUBE(launch): the animation played as the app opens.
+        // YmnTube(launch): the animation played as the app opens.
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_launch_animation))
                 .option(context.getString(R.string.mobile_launch_glass_tile), context.getString(R.string.mobile_launch_glass_tile_desc), R.drawable.avd_splash_glass, com.newtube.mobile.ui.common.LaunchSplash.GLASS_TILE)
                 .option(context.getString(R.string.mobile_launch_glass_shadow), context.getString(R.string.mobile_launch_glass_shadow_desc), R.drawable.avd_splash_shadow, com.newtube.mobile.ui.common.LaunchSplash.GLASS_SHADOW)
@@ -235,7 +235,7 @@ final class AppPages {
                         style -> com.newtube.mobile.ui.common.LaunchSplash.setStyle(context, style)),
                 96, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH));
 
-        // MEETUBE(rgb glow): the light in the You page's top left, the accent's by default.
+        // YmnTube(rgb glow): the light in the You page's top left, the accent's by default.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_you_glow))
                 .option(context.getString(R.string.mobile_settings_tab_glow_accent),
                         context.getString(R.string.mobile_settings_you_glow_accent_desc), false)
@@ -248,7 +248,7 @@ final class AppPages {
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_customize_theme), rows);
     }
 
-    /** MEETUBE(widget): how see-through the home screen widgets are, 0% clear to 100% solid. */
+    /** YmnTube(widget): how see-through the home screen widgets are, 0% clear to 100% solid. */
     private static SettingsRow widgetGlass(Context context) {
         String title = context.getString(R.string.mobile_settings_widget_glass);
         return SettingsRow.custom(title, (parent, page) -> {
@@ -316,7 +316,7 @@ final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         MainUIData mainUIData = MainUIData.instance(context);
 
-        // MEETUBE(home-rows, issue #4): Home as one feed, or as SmartTube's rows of shelves.
+        // YmnTube(home-rows, issue #4): Home as one feed, or as SmartTube's rows of shelves.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_home_layout))
                 .option(context.getString(R.string.mobile_settings_home_layout_feed),
                         context.getString(R.string.mobile_settings_home_layout_feed_desc), false)
@@ -326,7 +326,7 @@ final class AppPages {
                         rowsOn -> com.newtube.mobile.ui.browse.HomeLayout.setRows(context, rowsOn)),
                 132, Tiles.FEED, Tiles.SHELVES));
 
-        // MEETUBE(issue #43): Home's Shorts rows as a sideways shelf, or left out as before.
+        // YmnTube(issue #43): Home's Shorts rows as a sideways shelf, or left out as before.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_home_shorts),
                 context.getString(R.string.mobile_settings_home_shorts_summary),
                 () -> com.newtube.mobile.ui.browse.HomeLayout.isShortsShelf(context),
@@ -355,7 +355,7 @@ final class AppPages {
                 }),
                 132, Tiles.GRID, Tiles.LIST));
 
-        // MEETUBE(list layout, issue #82): feeds, channels, playlists and search as cards or as rows;
+        // YmnTube(list layout, issue #82): feeds, channels, playlists and search as cards or as rows;
         // issue #92: then a page at a time, each following this one until set.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_video_layout_all))
                 .option(context.getString(R.string.mobile_settings_video_layout_cards),
@@ -392,7 +392,7 @@ final class AppPages {
     static SettingsPages.Page customizePlayer(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE(watch-look): the watch page compact (default) or as it was, and the player's buttons.
+        // YmnTube(watch-look): the watch page compact (default) or as it was, and the player's buttons.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_watch_style))
                 .option(context.getString(R.string.mobile_settings_watch_style_compact),
                         context.getString(R.string.mobile_settings_watch_style_compact_desc), false)
@@ -404,14 +404,14 @@ final class AppPages {
                 () -> context.getString(R.string.mobile_settings_player_buttons_summary), SettingsPages.PLAYER_BUTTONS));
 
 
-        // MEETUBE(issue #303): the landscape controls at the screen corners, over the black bars.
+        // YmnTube(issue #303): the landscape controls at the screen corners, over the black bars.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_controls_corners),
                 context.getString(R.string.mobile_settings_controls_corners_summary),
                 () -> com.newtube.mobile.ui.playback.MobilePlaybackActivity.cornerControls(context),
                 on -> com.newtube.mobile.ui.playback.MobilePlaybackActivity.setCornerControls(context, on)),
                 Tiles.BUTTONS_SEE_THROUGH));
 
-        // MEETUBE(seek thumb): the player seek bar's dot, or a picture the user picks.
+        // YmnTube(seek thumb): the player seek bar's dot, or a picture the user picks.
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_seek_thumb))
                 .option(context.getString(R.string.mobile_settings_seek_thumb_dot), null,
                         com.newtube.mobile.ui.playback.SeekThumb.DOT)
@@ -422,25 +422,25 @@ final class AppPages {
                         v -> com.newtube.mobile.ui.playback.SeekThumb.setType(context, v)),
                 72, Tiles.SEEK_DOT, Tiles.SEEK_PICTURE));
 
-        // MEETUBE(issue #200): the seek bar's line on the video's bottom edge while the controls hide.
+        // YmnTube(issue #200): the seek bar's line on the video's bottom edge while the controls hide.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_seek_line),
                 context.getString(R.string.mobile_settings_seek_line_summary),
                 () -> com.newtube.mobile.ui.playback.PlayerTimeBar.isLineOn(context),
                 on -> com.newtube.mobile.ui.playback.PlayerTimeBar.setLineOn(context, on)), Tiles.FX_SEEK_LINE));
 
-        // MEETUBE(most replayed): YouTube's graph of the most watched parts, over the dragged seek bar.
+        // YmnTube(most replayed): YouTube's graph of the most watched parts, over the dragged seek bar.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_most_replayed),
                 context.getString(R.string.mobile_settings_most_replayed_summary),
                 () -> com.newtube.mobile.ui.playback.MostReplayed.isOn(context),
                 on -> com.newtube.mobile.ui.playback.MostReplayed.setOn(context, on)), Tiles.FX_HEATMAP));
 
-        // MEETUBE(seek pill): off brings back the original double-tap ripple.
+        // YmnTube(seek pill): off brings back the original double-tap ripple.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_seek_pill),
                 context.getString(R.string.mobile_settings_seek_pill_summary),
                 () -> com.newtube.mobile.ui.common.SeekStyle.isPill(context),
                 on -> com.newtube.mobile.ui.common.SeekStyle.setPill(context, on)), Tiles.FX_SEEK_PILL));
 
-        // MEETUBE(issue #188): the floating mini player's type (a pinch on the Default card sizes it).
+        // YmnTube(issue #188): the floating mini player's type (a pinch on the Default card sizes it).
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_mini_type))
                 .option(context.getString(R.string.mobile_settings_mini_type_default),
                         context.getString(R.string.mobile_settings_mini_type_default_desc),
@@ -463,14 +463,14 @@ final class AppPages {
     static SettingsPages.Page customizeBars(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE(home bar): the topic chips under Home's top bar. Its Cast and Notifications
+        // YmnTube(home bar): the topic chips under Home's top bar. Its Cast and Notifications
         // buttons are in Tabs' top bar section (BarEditor, issue #326).
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_home_chips),
                 context.getString(R.string.mobile_settings_home_chips_summary),
                 () -> com.newtube.mobile.ui.common.HomeBar.chipsShown(context),
                 on -> com.newtube.mobile.ui.common.HomeBar.setChipsShown(context, on)), Tiles.FX_TOP_BAR));
 
-        // MEETUBE(fixed bars): the top bar and the nav bar stay put while a list scrolls.
+        // YmnTube(fixed bars): the top bar and the nav bar stay put while a list scrolls.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_fixed_top),
                 context.getString(R.string.mobile_settings_fixed_top_summary),
                 () -> com.newtube.mobile.ui.common.NavHider.isFixed(context, true),
@@ -480,7 +480,7 @@ final class AppPages {
                 () -> com.newtube.mobile.ui.common.NavHider.isFixed(context, false),
                 on -> com.newtube.mobile.ui.common.NavHider.setFixed(context, false, on)), Tiles.FX_MOTION));
 
-        // MEETUBE(glass segmented): Home's topic chips and the search filters.
+        // YmnTube(glass segmented): Home's topic chips and the search filters.
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_chip_style))
                 .option(context.getString(R.string.mobile_settings_chip_style_segment),
                         context.getString(R.string.mobile_settings_chip_style_segment_desc),
@@ -492,13 +492,13 @@ final class AppPages {
                         style -> com.newtube.mobile.ui.common.Glass.setChipStyle(context, style)),
                 56, Tiles.CHIPS_SEGMENT, Tiles.CHIPS_PILLS));
 
-        // MEETUBE(nav lens): the tab switch's lens and wiggle; off by default on a low-end phone.
+        // YmnTube(nav lens): the tab switch's lens and wiggle; off by default on a low-end phone.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_tab_motion),
                 context.getString(R.string.mobile_settings_tab_motion_summary),
                 () -> com.newtube.mobile.ui.common.NavLens.enabled(context),
                 on -> com.newtube.mobile.ui.common.NavLens.setEnabled(context, on)), Tiles.FX_MOTION));
 
-        // MEETUBE(nav bloom, issue #47): a glow behind the lit tab, with or without Liquid glass.
+        // YmnTube(nav bloom, issue #47): a glow behind the lit tab, with or without Liquid glass.
         // The plain glow is grey on a light page: named for what it shows there.
         boolean light = com.newtube.mobile.ui.common.ThemeMode.isLight(context);
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_tab_glow))
@@ -521,7 +521,7 @@ final class AppPages {
                 context.getString(R.string.mobile_settings_brand_name_summary),
                 () -> NavTabs.showBrandName(context), on -> NavTabs.setShowBrandName(context, on)), Tiles.FX_BRAND_NAME));
 
-        // MEETUBE(app label): the brand pill's name, up to 10 characters.
+        // YmnTube(app label): the brand pill's name, up to 10 characters.
         rows.add(SettingsRow.action(R.drawable.ic_menu_edit, context.getString(R.string.mobile_settings_brand_label),
                 () -> com.newtube.mobile.ui.common.BrandLabel.summary(context, NavTabs.brandLabel(context)),
                 page -> page.showDialog(com.newtube.mobile.ui.common.BrandLabel.ask(page.requireContext(),
@@ -530,23 +530,23 @@ final class AppPages {
                             page.rebuild();
                         }))));
         rows.add(SettingsRow.custom(context.getString(R.string.mobile_settings_brand_font), (parent, page) ->
-                com.newtube.mobile.ui.common.BrandLabel.preview(parent.getContext(), "meetube",
-                        NavTabs.brandLabel(context), R.drawable.ic_meetube_mark_default)));
+                com.newtube.mobile.ui.common.BrandLabel.preview(parent.getContext(), "ymntube",
+                        NavTabs.brandLabel(context), R.drawable.ic_ymntube_mark_default)));
         rows.add(SettingsRow.action(R.drawable.ic_settings_font, context.getString(R.string.mobile_settings_brand_font),
-                () -> com.newtube.mobile.ui.common.BrandLabel.fontName(context, "meetube"),
+                () -> com.newtube.mobile.ui.common.BrandLabel.fontName(context, "ymntube"),
                 page -> page.showDialog(com.newtube.mobile.ui.common.BrandLabel.askFont(page.requireContext(),
-                        "meetube", page::rebuild))));
+                        "ymntube", page::rebuild))));
         rows.add(SettingsRow.action(R.drawable.ic_settings_font, context.getString(R.string.mobile_settings_brand_opacity),
-                () -> com.newtube.mobile.ui.common.BrandLabel.opacityName(context, "meetube"),
+                () -> com.newtube.mobile.ui.common.BrandLabel.opacityName(context, "ymntube"),
                 page -> page.showDialog(com.newtube.mobile.ui.common.BrandLabel.askOpacity(page.requireContext(),
-                        "meetube", page::rebuild))));
+                        "ymntube", page::rebuild))));
 
-        // MEETUBE(issue #181): off by default - the top pills slide away with the bottom bar.
+        // YmnTube(issue #181): off by default - the top pills slide away with the bottom bar.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_top_bar),
                 context.getString(R.string.mobile_settings_top_bar_summary),
                 () -> NavTabs.topBarAlwaysShown(context), on -> NavTabs.setTopBarAlwaysShown(context, on)), Tiles.FX_TOP_BAR));
 
-        // MEETUBE(search fab): the corner Search floats to while a scroll has the bar slid away.
+        // YmnTube(search fab): the corner Search floats to while a scroll has the bar slid away.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_search_fab))
                 .option(context.getString(R.string.mobile_settings_search_fab_right), false)
                 .option(context.getString(R.string.mobile_settings_search_fab_left), true)
@@ -565,19 +565,19 @@ final class AppPages {
     static SettingsPages.Page customizeEffects(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE(glass): the lens shader runs every frame something scrolls under the glass.
+        // YmnTube(glass): the lens shader runs every frame something scrolls under the glass.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_liquid_glass),
                 context.getString(R.string.mobile_settings_liquid_glass_summary),
                 () -> com.newtube.mobile.ui.common.Glass.isLiquid(context),
                 on -> com.newtube.mobile.ui.common.Glass.setLiquid(context, on)).needsRestart(), Tiles.FX_GLASS));
 
-        // MEETUBE(progress glow): the light at the head of the seek bar and the cards' watched line.
+        // YmnTube(progress glow): the light at the head of the seek bar and the cards' watched line.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_progress_glow),
                 context.getString(R.string.mobile_settings_progress_glow_summary),
                 () -> com.newtube.mobile.ui.common.GlowProgressBar.enabled(context),
                 on -> com.newtube.mobile.ui.common.GlowProgressBar.setEnabled(context, on)), Tiles.FX_PROGRESS));
 
-        // MEETUBE(search glow): the screen's edges when Search opens, and the query while typing.
+        // YmnTube(search glow): the screen's edges when Search opens, and the query while typing.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_search_glow),
                 context.getString(R.string.mobile_settings_search_glow_summary),
                 () -> com.newtube.mobile.ui.search.SiriGlow.enabled(context),
@@ -587,24 +587,24 @@ final class AppPages {
                 () -> com.newtube.mobile.ui.search.GlowEditText.enabled(context),
                 on -> com.newtube.mobile.ui.search.GlowEditText.setEnabled(context, on)), Tiles.FX_TYPING));
 
-        // MEETUBE(issue #132): the red watched line on thumbnails, which YouTube keeps sending even
+        // YmnTube(issue #132): the red watched line on thumbnails, which YouTube keeps sending even
         // with watch history paused.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_watched_bar),
                 context.getString(R.string.mobile_settings_watched_bar_summary),
                 () -> WatchedBar.isShown(context), on -> WatchedBar.setShown(context, on)).needsRestart(), Tiles.FX_WATCHED));
 
-        // MEETUBE(badge icons): the waves before "Mix" and the note before a music video's time.
+        // YmnTube(badge icons): the waves before "Mix" and the note before a music video's time.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_badge_icons),
                 context.getString(R.string.mobile_settings_badge_icons_summary),
                 () -> com.newtube.mobile.ui.common.BadgeIcons.isShown(context),
                 on -> com.newtube.mobile.ui.common.BadgeIcons.setShown(context, on)).needsRestart(), Tiles.FX_BADGES));
 
-        // MEETUBE(issue #120): the pop when a pull-to-refresh lets go; off by default.
+        // YmnTube(issue #120): the pop when a pull-to-refresh lets go; off by default.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_refresh_sound),
                 context.getString(R.string.mobile_settings_refresh_sound_summary),
                 () -> RefreshFeedback.isSoundOn(context), on -> RefreshFeedback.setSoundOn(context, on)), Tiles.FX_REFRESH));
 
-        // MEETUBE(haptics): the app's vibration on taps, drags and holds; on by default.
+        // YmnTube(haptics): the app's vibration on taps, drags and holds; on by default.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_haptics),
                 context.getString(R.string.mobile_settings_haptics_summary),
                 () -> com.newtube.mobile.ui.common.Haptics.isOn(context),
@@ -613,11 +613,11 @@ final class AppPages {
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_customize_effects), rows);
     }
 
-    /** MEETUBE(watch-look): which buttons the player shows (PlayerButton hides the rest). */
+    /** YmnTube(watch-look): which buttons the player shows (PlayerButton hides the rest). */
     static SettingsPages.Page playerButtons(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
         rows.add(ButtonsPreview.row(context)); // the player, edited in place
-        // MEETUBE(glass, minimal buttons): the discs under the player's, Shorts' and the mini player's
+        // YmnTube(glass, minimal buttons): the discs under the player's, Shorts' and the mini player's
         // buttons - see-through (default) or a frost of the video; none is each page's Glass circles switch.
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_player_buttons_look))
                 .option(context.getString(R.string.mobile_settings_player_buttons_see_through),
@@ -638,7 +638,7 @@ final class AppPages {
     private static SettingsRow startScreen(Context context) {
         SidebarService sidebar = SidebarService.instance(context);
         SettingsRow.Choice<Integer> choice = SettingsRow.choice(context.getString(R.string.mobile_settings_start_screen));
-        // MEETUBE(issue #213): a removed Home is not offered; a start screen still set to it opens
+        // YmnTube(issue #213): a removed Home is not offered; a start screen still set to it opens
         // the tab that took Home's place (MobileBrowseActivity), so that is what the row shows.
         boolean home = NavTabs.showHome(context);
         int landing = NavTabs.landingSectionId(context);
@@ -669,7 +669,7 @@ final class AppPages {
      * UI scale. The TV list ran from 0.4x; on a phone the useful range is a step or two either way
      * of 1x (a value stored from the old list stays listed so the row still shows it).
      */
-    /** MEETUBE(font): the loaded file's name, or how to load one; picking the option always opens the picker. */
+    /** YmnTube(font): the loaded file's name, or how to load one; picking the option always opens the picker. */
     private static CharSequence customFontHint(Context context) {
         String name = com.newtube.mobile.ui.common.AppFont.customName(context);
         return name != null ? name : context.getString(R.string.mobile_settings_font_file_hint);
@@ -756,15 +756,15 @@ final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         SidebarService sidebar = SidebarService.instance(context);
 
-        rows.add(BarEditor.row(context)); // MEETUBE(bar editor): the bars as a stack to drag
+        rows.add(BarEditor.row(context)); // YmnTube(bar editor): the bars as a stack to drag
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_tabs_bar_note)));
-        // MEETUBE(bar reset): Home, Shorts, Subs, You - Search in the top bar.
+        // YmnTube(bar reset): Home, Shorts, Subs, You - Search in the top bar.
         rows.add(SettingsRow.action(context.getString(R.string.mobile_settings_tabs_reset),
                 context.getString(R.string.mobile_settings_tabs_reset_summary), page -> {
                     NavTabs.setLayout(context, MediaGroup.TYPE_SHORTS, MediaGroup.TYPE_SUBSCRIPTIONS, 1, true);
                     page.rebuild();
                 }));
-        rows.add(startScreen(context)); // MEETUBE(start screen): next to the bar it opens on
+        rows.add(startScreen(context)); // YmnTube(start screen): next to the bar it opens on
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_tabs_you)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_you_hide_email),
                 context.getString(R.string.mobile_settings_you_hide_email_summary),
@@ -774,7 +774,7 @@ final class AppPages {
                 () -> sidebar.isSectionPinned(MediaGroup.TYPE_HISTORY),
                 on -> BrowsePresenter.instance(context).enableSection(MediaGroup.TYPE_HISTORY, on)));
         rows.add(SettingsRow.header(context.getString(R.string.mobile_you_library)));
-        rows.add(YouSectionEditor.row(context, true)); // MEETUBE(you order): save each group's order on drop
+        rows.add(YouSectionEditor.row(context, true)); // YmnTube(you order): save each group's order on drop
         rows.add(SettingsRow.header(context.getString(R.string.mobile_you_explore)));
         rows.add(YouSectionEditor.row(context, false));
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_tabs_note)));
@@ -1037,7 +1037,7 @@ final class AppPages {
 
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_backup_note)));
 
-        // MEETUBE(settings-transfer): settings only, as a file to keep, send a friend, or load.
+        // YmnTube(settings-transfer): settings only, as a file to keep, send a friend, or load.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_transfer)));
         rows.add(SettingsRow.action(context.getString(R.string.mobile_settings_transfer_export),
                 context.getString(R.string.mobile_settings_transfer_export_summary),

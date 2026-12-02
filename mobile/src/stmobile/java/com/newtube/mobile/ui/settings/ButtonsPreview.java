@@ -38,7 +38,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * MEETUBE(player buttons editor): Settings > Player buttons is the player you edit in place. The
+ * YmnTube(player buttons editor): Settings > Player buttons is the player you edit in place. The
  * app's segmented chips pick the normal player, full screen or Shorts; the picture under them is that
  * screen drawn at its real layout (the dp positions of activity_mobile_playback and
  * mobile_shorts_overlay, scaled to fit). Tap a button to hide or show it (a hidden one stays as a
@@ -103,7 +103,7 @@ final class ButtonsPreview extends View {
         mLine.setStrokeCap(Paint.Cap.ROUND);
         mLine.setStrokeJoin(Paint.Join.ROUND);
         TypedValue accent = new TypedValue();
-        if (!context.getTheme().resolveAttribute(R.attr.meetubeAccent, accent, true)) {
+        if (!context.getTheme().resolveAttribute(R.attr.ymntubeAccent, accent, true)) {
             mAccent = 0xFFFFC107;
         } else if (accent.type >= TypedValue.TYPE_FIRST_COLOR_INT && accent.type <= TypedValue.TYPE_LAST_COLOR_INT) {
             mAccent = accent.data;
@@ -185,14 +185,14 @@ final class ButtonsPreview extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        prefs("meetube_ui").registerOnSharedPreferenceChangeListener(mListener);
-        prefs("meetube_app").registerOnSharedPreferenceChangeListener(mListener);
+        prefs("ymntube_ui").registerOnSharedPreferenceChangeListener(mListener);
+        prefs("ymntube_app").registerOnSharedPreferenceChangeListener(mListener);
     }
 
     @Override
     protected void onDetachedFromWindow() {
-        prefs("meetube_ui").unregisterOnSharedPreferenceChangeListener(mListener);
-        prefs("meetube_app").unregisterOnSharedPreferenceChangeListener(mListener);
+        prefs("ymntube_ui").unregisterOnSharedPreferenceChangeListener(mListener);
+        prefs("ymntube_app").unregisterOnSharedPreferenceChangeListener(mListener);
         removeCallbacks(mHold);
         super.onDetachedFromWindow();
     }
@@ -311,9 +311,9 @@ final class ButtonsPreview extends View {
         int ink = color(R.color.mobile_color_on_surface);
         mRect.set(x, cy - 17.5f * mDp, x + w, cy + 17.5f * mDp);
         if (shown) {
-            mFill.setColor(color(R.color.meetube_glass_fill));
+            mFill.setColor(color(R.color.ymntube_glass_fill));
             canvas.drawRoundRect(mRect, 17.5f * mDp, 17.5f * mDp, mFill);
-            mLine.setColor(color(R.color.meetube_glass_stroke));
+            mLine.setColor(color(R.color.ymntube_glass_stroke));
             mLine.setStrokeWidth(0.5f * mDp);
             canvas.drawRoundRect(mRect, 17.5f * mDp, 17.5f * mDp, mLine);
         } else {

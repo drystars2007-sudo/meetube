@@ -82,5 +82,5 @@ dist/
 # Python bytecode from tools/*.py
 __pycache__/
 
-# MeeTube TV: its own git repo (a SmartTube clone), never part of the phone app
-/meetubetv/
+# YmnTube TV: its own git repo (a SmartTube clone), never part of the phone app
+/ymntubetv/

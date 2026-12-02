@@ -29,7 +29,7 @@ import com.newtube.mobile.player.Media3PlayerInitializer;
  *     <li>The tail falls to silence by the song's end; the main player's next song rises over the same
  *     window, which starts when it actually plays (its open takes a moment).</li>
  * </ol>
- * Anything not ready in time (a slow build, a seek, a pause, a MeeTube video) drops the tail and the
+ * Anything not ready in time (a slow build, a seek, a pause, a YmnTube video) drops the tail and the
  * song ends as it always did. Off at 0 s.
  *
  * <p>Automix (Beta) makes it a DJ's blend. {@link MeeTuneBeats} finds the beat grid of this song's ending

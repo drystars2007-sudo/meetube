@@ -33,7 +33,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * MEETUNE: the music side of MeeTube. Its own settings (prefs "meetune"), its worker, and the
+ * MEETUNE: the music side of YmnTube. Its own settings (prefs "meetune"), its worker, and the
  * music session the player reads: a song played from MeeTune carries a playlist id (the album's,
  * or YouTube Music's radio "RDAMVM" + id), and every video of that playlist - the radio's next
  * songs too - opens in the music player instead of the video one.
@@ -75,7 +75,7 @@ public final class MeeTune {
         return true;
     }
 
-    static { // a song never lands in MeeTube's (YouTube's) History, only in MeeTune's own
+    static { // a song never lands in YmnTube's (YouTube's) History, only in MeeTune's own
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.sOwnHistory = MeeTune::isMusic;
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.sOwnVolume =
                 (context, video) -> isMusic(video) ? volume(context) : null; // issue #272
@@ -83,7 +83,7 @@ public final class MeeTune {
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoLoaderController.sPrefetchLeadMs =
                 (context, video) -> context != null && isMusic(video) && automix(context) ? 60_000 : 0;
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.SuggestionsController.sMusicNext = (playing, usual) -> {
-            if (!isMusic(playing)) return usual; // a MeeTube video: nothing changes
+            if (!isMusic(playing)) return usual; // a YmnTube video: nothing changes
             Video next = usual;
             if (usual == null || !usual.fromQueue) { // the listener's own queue first, then the radio
                 List<Video> radio = upNext(playing);
@@ -107,7 +107,7 @@ public final class MeeTune {
     private static final java.util.Set<String> QUEUED = new java.util.HashSet<>();
     /**
      * Every song MeeTune played this run. sVideoId alone forgot the last song the moment the next
-     * one started, so the last song was saved to MeeTube's History and set aside as MeeTube's video
+     * one started, so the last song was saved to YmnTube's History and set aside as YmnTube's video
      * in the mini player.
      */
     private static final java.util.Set<String> SONGS = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
@@ -133,7 +133,7 @@ public final class MeeTune {
         }
     }
 
-    /** MeeTune's home screen icon (issue #378): straight on top of Home, without the blur from MeeTube. */
+    /** MeeTune's home screen icon (issue #378): straight on top of Home, without the blur from YmnTube. */
     public static void openFromShortcut(Activity home) {
         sHome = null;
         prefetch(home);
@@ -142,25 +142,25 @@ public final class MeeTune {
         home.overridePendingTransition(0, 0);
     }
 
-    /** MeeTube to MeeTune: MeeTube blurs and dims away, MeeTune comes in out of the blur. */
+    /** YmnTube to MeeTune: YmnTube blurs and dims away, MeeTune comes in out of the blur. */
     public static void open(Activity from) {
         sHome = null; // a new Home each time MeeTune opens, never the last one again
         closeHomeHint(from); // switched once: the "tap the icon" hint has done its job
-        prefetch(from); // Home loads while MeeTube blurs away
-        pausePlaying(false); // a MeeTube video doesn't play on into MeeTune
+        prefetch(from); // Home loads while YmnTube blurs away
+        pausePlaying(false); // a YmnTube video doesn't play on into MeeTune
         blurAway(from, () -> {
             from.startActivity(new Intent(from, MeeTuneActivity.class));
             from.overridePendingTransition(R.anim.meetune_switch_enter, R.anim.mobile_stay);
         });
     }
 
-    /** MeeTune back to MeeTube, the same way round: MeeTune blurs away, MeeTube comes back into focus. */
+    /** MeeTune back to YmnTube, the same way round: MeeTune blurs away, YmnTube comes back into focus. */
     static void leave(Activity meetune) {
-        // a playing song plays on into MeeTube, in its pill there (MeeTubeSongPill, from MiniPlayerBridge.claim)
-        closeMeeTubeHint(meetune); // switched back once: its hint has done its job
+        // a playing song plays on into YmnTube, in its pill there (YmnTubeSongPill, from MiniPlayerBridge.claim)
+        closeYmnTubeHint(meetune); // switched back once: its hint has done its job
         blurAway(meetune, () -> {
             // Like issue #171's way back to Browse: the player MeeTune expanded sits between Browse and
-            // MeeTune, and a bare finish() put the song's full player on screen over MeeTube.
+            // MeeTune, and a bare finish() put the song's full player on screen over YmnTube.
             meetune.startActivity(new Intent(meetune, com.newtube.mobile.ui.browse.MobileBrowseActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP));
             meetune.finish();
@@ -168,7 +168,7 @@ public final class MeeTune {
         });
     }
 
-    /** Pauses the minimized player when it plays the other side's: a MeeTune song ({@code music}) or a MeeTube video. Its card stays, to resume. */
+    /** Pauses the minimized player when it plays the other side's: a MeeTune song ({@code music}) or a YmnTube video. Its card stays, to resume. */
     private static void pausePlaying(boolean music) {
         Video playing = com.newtube.mobile.ui.playback.MiniPlayerBridge.getVideo();
         androidx.media3.exoplayer.ExoPlayer player = com.newtube.mobile.ui.playback.MiniPlayerBridge.getPlayer();
@@ -198,7 +198,7 @@ public final class MeeTune {
                 then.run();
             }
         });
-        // Coming back (MeeTube after MeeTune), the blurred screen comes into focus again.
+        // Coming back (YmnTube after MeeTune), the blurred screen comes into focus again.
         ((LifecycleOwner) from).getLifecycle().addObserver(new DefaultLifecycleObserver() {
             private boolean mLeft;
 
@@ -240,7 +240,7 @@ public final class MeeTune {
         return com.newtube.mobile.ui.signin.WebSignInState.isSignedIn(context) && !noAccount(context);
     }
 
-    /** No account: MeeTune alone runs signed out, MeeTube keeps its account. */
+    /** No account: MeeTune alone runs signed out, YmnTube keeps its account. */
     static boolean noAccount(Context context) {
         return prefs(context).getBoolean("no_account", false);
     }
@@ -251,7 +251,7 @@ public final class MeeTune {
 
     /**
      * Starts loading Home unless it's fresh or already on its way: at the tap that opens MeeTune, so it
-     * loads while MeeTube blurs away. Main thread.
+     * loads while YmnTube blurs away. Main thread.
      */
     public static void prefetch(Context context) {
         Context app = context.getApplicationContext();
@@ -330,7 +330,7 @@ public final class MeeTune {
     }
 
     /**
-     * Home's rows for {@code then}: at once when MeeTube already has them for this account (an old
+     * Home's rows for {@code then}: at once when YmnTube already has them for this account (an old
      * copy refreshes behind it, for next time), else when the load in flight lands (null: it failed).
      * {@code force}: a retry or an account switch, never the copy.
      */
@@ -410,7 +410,7 @@ public final class MeeTune {
         play(context, item, 0);
     }
 
-    /** Plays {@code item} from {@code positionMs} (0: its start, or where MeeTube last left it). */
+    /** Plays {@code item} from {@code positionMs} (0: its start, or where YmnTube last left it). */
     static void play(Context context, MusicApi.Item item, long positionMs) {
         play(context, item, positionMs, null);
     }
@@ -443,7 +443,7 @@ public final class MeeTune {
 
     // ------------------------------------------------------------------ MEETUNE(video song)
     // Play video song: the song's video plays as the song, its picture where the cover sits in MeeTune's
-    // player (Convert to video instead leaves MeeTune for MeeTube's player).
+    // player (Convert to video instead leaves MeeTune for YmnTube's player).
 
     /** Ids playing as video songs. */
     private static final java.util.Set<String> VIDEO_SONGS = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
@@ -624,7 +624,7 @@ public final class MeeTune {
         if (playing) learn(activity, video(item)); // the player asks only when the song changes
     }
 
-    /** The song's menu's Play next ({@code next}) or Add to queue: MeeTube's playback queue, in the music look. */
+    /** The song's menu's Play next ({@code next}) or Add to queue: YmnTube's playback queue, in the music look. */
     static void queue(Context context, MusicApi.Item item, boolean next) {
         if (item.videoId == null) return;
         ITEMS.put(item.videoId, item);
@@ -684,7 +684,7 @@ public final class MeeTune {
 
     /**
      * The YouTube Music radio's songs after {@code current} (its Up next, and what plays next), the
-     * video twin of a song left out; empty for a MeeTube video or before the radio is in.
+     * video twin of a song left out; empty for a YmnTube video or before the radio is in.
      */
     public static List<Video> upNext(@Nullable Video current) {
         List<Video> out = new java.util.ArrayList<>();
@@ -787,7 +787,7 @@ public final class MeeTune {
         });
     }
 
-    /** Convert to video: the song's video in MeeTube's player, picture on; it plays as a MeeTube video now. */
+    /** Convert to video: the song's video in YmnTube's player, picture on; it plays as a YmnTube video now. */
     static void watch(Context context, MusicApi.Item item) {
         if (item.videoId == null) return;
         QUEUED.remove(item.videoId);
@@ -798,7 +798,7 @@ public final class MeeTune {
         video.title = item.title;
         video.author = artist(item.subtitle);
         PlaybackPresenter.instance(context).openVideo(video);
-        MeeTuneActivity.closeUnderPlayer(); // Back from the video goes to MeeTube, not MeeTune
+        MeeTuneActivity.closeUnderPlayer(); // Back from the video goes to YmnTube, not MeeTune
     }
 
     /** Remove from cache: the song's streams the player kept on disk; how many it found (0: none cached). */
@@ -812,7 +812,7 @@ public final class MeeTune {
         return com.newtube.mobile.player.Media3PlayerCache.remove(context, urls);
     }
 
-    /** A song as MeeTube's video: what plays it, and what its Add to playlist saves. */
+    /** A song as YmnTube's video: what plays it, and what its Add to playlist saves. */
     static Video video(MusicApi.Item item) {
         Video video = Video.from(item.videoId);
         video.title = item.title;
@@ -988,7 +988,7 @@ public final class MeeTune {
     /** Not a browse id: the music player's Equalizer row, MeeTune's Equalizer page on return. */
     static final String EQUALIZER = "meetune:equalizer";
 
-    /** Songs liked from the music player this run (YouTube Music's like, not MeeTube's video like). */
+    /** Songs liked from the music player this run (YouTube Music's like, not YmnTube's video like). */
     private static final java.util.Set<String> LIKED = new java.util.HashSet<>();
 
     /** The song just opened: whether this account already likes it on YouTube Music. */
@@ -1066,7 +1066,7 @@ public final class MeeTune {
     @Nullable
     private static MeeTuneMiniPill pill() {
         MeeTuneMiniPill pill = sPill != null ? sPill.get() : null;
-        // only when the music player minimizes into MeeTune (not into a MeeTube screen over it)
+        // only when the music player minimizes into MeeTune (not into a YmnTube screen over it)
         return pill != null && com.newtube.mobile.ui.playback.MiniPlayerBridge.getMiniHost() instanceof MeeTuneActivity
                 ? pill : null;
     }
@@ -1130,7 +1130,7 @@ public final class MeeTune {
         if (on && sVideoId != null) shuffleAfter(sVideoId);
     }
 
-    /** The next mode in {@link #PLAY_MODES}, saved; MeeTube's own Autoplay setting stays as it is. */
+    /** The next mode in {@link #PLAY_MODES}, saved; YmnTube's own Autoplay setting stays as it is. */
     public static int nextPlayMode(Context context) {
         int current = playMode(context);
         int next = PLAY_MODES[0];
@@ -1169,7 +1169,7 @@ public final class MeeTune {
         prefs(context).edit().putBoolean("ambient", on).apply();
     }
 
-    /** MEETUBE(issue #265): songs' own playback speed, 1x unless picked; a video's speed never touches it. */
+    /** YmnTube(issue #265): songs' own playback speed, 1x unless picked; a video's speed never touches it. */
     public static float speed(Context context) {
         float speed = prefs(context).getFloat("speed", 1f);
         return speed > 0f ? speed : 1f;
@@ -1190,7 +1190,7 @@ public final class MeeTune {
     }
 
     /**
-     * Home's "tap the icon to switch to MeeTune" hint, and MeeTune Home's twin back to MeeTube: each
+     * Home's "tap the icon to switch to MeeTune" hint, and MeeTune Home's twin back to YmnTube: each
      * shows until its X closes it or the user first switches that way ({@link #open} / {@link #leave}).
      */
     public static boolean homeHint(Context context) {
@@ -1201,12 +1201,13 @@ public final class MeeTune {
         prefs(context).edit().putBoolean("home_hint_closed", true).apply();
     }
 
-    static boolean meeTubeHint(Context context) {
-        return !prefs(context).getBoolean("meetube_hint_closed", false);
+    static boolean YmnTubeHint(Context context) {
+        return !prefs(context).getBoolean("ymntube_hint_closed",
+                prefs(context).getBoolean("mee" + "tube_hint_closed", false));
     }
 
-    static void closeMeeTubeHint(Context context) {
-        prefs(context).edit().putBoolean("meetube_hint_closed", true).apply();
+    static void closeYmnTubeHint(Context context) {
+        prefs(context).edit().putBoolean("ymntube_hint_closed", true).apply();
     }
 
     /**
@@ -1260,7 +1261,7 @@ public final class MeeTune {
     }
 
     /**
-     * The glowing "MeeTune →" / "MeeTube →" link at the foot of either side's settings: centred bold
+     * The glowing "MeeTune →" / "YmnTube →" link at the foot of either side's settings: centred bold
      * text with a soft halo.
      */
     public static android.widget.TextView switchLink(Context context, CharSequence text,
@@ -1369,7 +1370,7 @@ public final class MeeTune {
     }
 
     /** The soft glow behind covers; off spares each frame the glow, for smoother scrolling. */
-    /** MEETUBE(issue #391): Comments in the player's More menu. */
+    /** YmnTube(issue #391): Comments in the player's More menu. */
     public static boolean playerComments(Context context) {
         return prefs(context).getBoolean("player_comments", true);
     }

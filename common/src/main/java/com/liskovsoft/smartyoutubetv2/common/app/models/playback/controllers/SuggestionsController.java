@@ -727,7 +727,7 @@ public class SuggestionsController extends BasePlayerController {
     /**
      * MEETUNE: (playing, the usual next) -> the next. After a song MeeTune plays it is the next song
      * of its YouTube Music radio (songs, not YouTube's video suggestions), and whatever is picked
-     * stays a song; a MeeTube video gets the usual next back unchanged.
+     * stays a song; a YmnTube video gets the usual next back unchanged.
      */
     @androidx.annotation.Nullable
     public static java.util.function.BiFunction<Video, Video, Video> sMusicNext;
@@ -737,7 +737,7 @@ public class SuggestionsController extends BasePlayerController {
             return null;
         }
 
-        // MEETUBE(shorts): in the Shorts player next/previous walk the Shorts tab's queue in order,
+        // YmnTube(shorts): in the Shorts player next/previous walk the Shorts tab's queue in order,
         // by position (not the playlist's own cursor), and never fall back to a regular video.
         if (getVideo().belongsToShorts()) {
             return getShortNeighbour(getVideo(), 1);
@@ -763,7 +763,7 @@ public class SuggestionsController extends BasePlayerController {
         return result;
     }
 
-    /** MEETUBE(shorts): the short two swipes ahead in the Shorts queue, or null outside Shorts. */
+    /** YmnTube(shorts): the short two swipes ahead in the Shorts queue, or null outside Shorts. */
     public Video getShortAfterNext() {
         if (getPlayer() == null || getVideo() == null || !getVideo().belongsToShorts()) {
             return null;
@@ -791,8 +791,8 @@ public class SuggestionsController extends BasePlayerController {
             }
         }
 
-        // MEETUNE: Previous from a song stays a song - the shared queue's MeeTube video before it
-        // opened MeeTube's player over MeeTune.
+        // MEETUNE: Previous from a song stays a song - the shared queue's YmnTube video before it
+        // opened YmnTube's player over MeeTune.
         java.util.function.Predicate<Video> music = VideoStateController.sOwnHistory;
         if (result != null && music != null && music.test(getVideo()) && !music.test(result)) {
             return null;
@@ -801,9 +801,9 @@ public class SuggestionsController extends BasePlayerController {
         return result;
     }
 
-    /** MEETUBE(shorts): queue size when the Shorts tab was last asked for its next page. */
+    /** YmnTube(shorts): queue size when the Shorts tab was last asked for its next page. */
     private static int sShortsMoreAt = -1;
-    /** MEETUBE(shorts): a page that added nothing (all seen) may be asked again after this. */
+    /** YmnTube(shorts): a page that added nothing (all seen) may be asked again after this. */
     private static long sShortsMoreAtMs;
     private static final long SHORTS_MORE_RETRY_MS = 3_000;
     private static final int SHORTS_AHEAD = 6;
@@ -1154,7 +1154,7 @@ public class SuggestionsController extends BasePlayerController {
         long positionMs = getPlayer().getPositionMs();
         ChapterItem currentChapter = null;
         ChapterItem nextChapter = null;
-        // MEETUBE(issue #151): notifications follow actual chapter starts, not the navigation lookahead.
+        // YmnTube(issue #151): notifications follow actual chapter starts, not the navigation lookahead.
         for (ChapterItem chapter : mChapters) {
             if (chapter.getStartTimeMs() > positionMs) {
                 nextChapter = chapter;
@@ -1363,12 +1363,12 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     private void showChapterDialog(ChapterItem chapter) {
-        // MEETUBE(issue #151): controls, seeks and stalled timers must not repeat the same chapter.
+        // YmnTube(issue #151): controls, seeks and stalled timers must not repeat the same chapter.
         if (chapter != null && chapter.getStartTimeMs() == mLastShownChapterStartMs) {
             return;
         }
 
-        // MEETUBE(issue #223): the phone shows it as a pill that goes by itself, never the dialog.
+        // YmnTube(issue #223): the phone shows it as a pill that goes by itself, never the dialog.
         if (chapter != null && getPlayer() != null && !getPlayer().isOverlayShown() && !Utils.isScreenOff(getContext())
                 && getPlayer().showChapterPill(chapter.getTitle(), () -> {
                     ChapterItem nextChapter = getNextChapter();

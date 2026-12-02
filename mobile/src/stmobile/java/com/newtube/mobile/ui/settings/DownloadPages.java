@@ -20,7 +20,7 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
 
 /**
- * MEETUBE(issues #202, #203): Settings > Downloads - the folder, the quality a Download tap takes
+ * YmnTube(issues #202, #203): Settings > Downloads - the folder, the quality a Download tap takes
  * (Ask each time by default), and auto download from picked channels and playlists.
  */
 final class DownloadPages {
@@ -30,7 +30,7 @@ final class DownloadPages {
     static SettingsPages.Page downloads(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        if (DownloadFolder.isSupported()) { // MEETUBE(download-folder): also a long press on any Download button
+        if (DownloadFolder.isSupported()) { // YmnTube(download-folder): also a long press on any Download button
             rows.add(SettingsRow.action(0, context.getString(R.string.mobile_download_folder_video),
                     () -> DownloadFolder.label(context, false),
                     page -> page.showDialog(DownloadFolder.showOptions(page.requireActivity(), false))));
@@ -40,7 +40,7 @@ final class DownloadPages {
         }
         rows.add(quality(context, context.getString(R.string.mobile_settings_download_quality), true,
                 AutoDownload.defaultQuality(context), q -> AutoDownload.setDefaultQuality(context, q)));
-        // MEETUBE(issue #318): every download waits for Wi-Fi, and a running one pauses off it.
+        // YmnTube(issue #318): every download waits for Wi-Fi, and a running one pauses off it.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_download_wifi),
                 context.getString(R.string.mobile_settings_download_wifi_summary),
                 () -> AutoDownload.wifiOnlyAll(context), on -> AutoDownload.setWifiOnlyAll(context, on)));

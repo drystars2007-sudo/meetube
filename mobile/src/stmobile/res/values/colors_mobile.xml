@@ -69,49 +69,49 @@
          YouTube's: controls and chips over the video, the mini player, the cast overlays. -->
     <color name="mobile_player_on_video">#FFFFFF</color>
     <color name="mobile_player_pill">#6B18181C</color>
-    <!-- MEETUBE(fullscreen): the watch page's fullscreen button, see-through like the controls'
+    <!-- YmnTube(fullscreen): the watch page's fullscreen button, see-through like the controls'
          discs (GlassDrawable's tint), with a dark ring to stand out on light thumbnails (#29). -->
     <color name="mobile_watch_fab_tint">#47000000</color>
     <color name="mobile_watch_fab_ring">#59000000</color>
-    <!-- MEETUBE(issue #162): no shadow on a light page - the see-through disc showed its own
+    <!-- YmnTube(issue #162): no shadow on a light page - the see-through disc showed its own
          shadow through it as an octagon. The elevation stays (it floats over the comments). -->
     <color name="mobile_watch_fab_shadow">#00000000</color>
     <color name="mobile_player_cast_active">#64D2FF</color>
 
-    <!-- MEETUBE(glass): the floating-glass surfaces (light side; dark in values-night). -->
-    <color name="meetube_glass_tint">#66FAFAFA</color>
-    <!-- MEETUBE(stats): a milky frost over a blurred page, for a card on the greeting's glass. -->
-    <color name="meetube_frost_tint">#B3FFFFFF</color>
-    <!-- MEETUBE(youtube mode): the docked bar's frost, denser (dark in values-night). -->
-    <color name="meetube_youtube_nav_tint">#D9F7F7F8</color>
-    <!-- MEETUBE(glass): You's Accounts / Settings and avatar disc: a faint grey glass on a light page (flat white washed out on the glow). -->
-    <color name="meetube_glass_button">#12000000</color>
-    <!-- MEETUBE(glass): the watch page's Comments card, milky glass the page shows through. -->
-    <color name="meetube_watch_card">#8CFFFFFF</color>
-    <!-- MEETUBE(search): milky like the Home pills: a see-through grey let the 6dp shadow show through it
+    <!-- YmnTube(glass): the floating-glass surfaces (light side; dark in values-night). -->
+    <color name="ymntube_glass_tint">#66FAFAFA</color>
+    <!-- YmnTube(stats): a milky frost over a blurred page, for a card on the greeting's glass. -->
+    <color name="ymntube_frost_tint">#B3FFFFFF</color>
+    <!-- YmnTube(youtube mode): the docked bar's frost, denser (dark in values-night). -->
+    <color name="ymntube_youtube_nav_tint">#D9F7F7F8</color>
+    <!-- YmnTube(glass): You's Accounts / Settings and avatar disc: a faint grey glass on a light page (flat white washed out on the glow). -->
+    <color name="ymntube_glass_button">#12000000</color>
+    <!-- YmnTube(glass): the watch page's Comments card, milky glass the page shows through. -->
+    <color name="ymntube_watch_card">#8CFFFFFF</color>
+    <!-- YmnTube(search): milky like the Home pills: a see-through grey let the 6dp shadow show through it
          (issue #162's look), and the pill and its discs turned a dull grey on a white page. -->
-    <color name="meetube_search_glass_tint">#D9F7F7F8</color>
-    <!-- MEETUBE(glass): a frosted dialog card over the blurred page; dark tinted on the dark theme, as the search bar. -->
-    <color name="meetube_dialog_glass_tint">#B8FFFFFF</color>
-    <!-- MEETUBE(glass): the greeting's stats card and pills; dark tinted on the dark theme, as the search bar. -->
-    <color name="meetube_greet_glass_tint">#B3FFFFFF</color>
-    <!-- MEETUBE(glass): a pill on a frosted sheet ("Add a comment"): a see-through lift. -->
-    <color name="meetube_glass_pill_tint">#14000000</color>
-    <!-- MEETUBE(glass): sheet surfaces - the surface, a little see-through over the blurred page. -->
-    <color name="meetube_sheet_glass">#D6FFFFFF</color>
-    <color name="meetube_glass_fill">#0D000000</color>
-    <color name="meetube_glass_stroke">#1A000000</color>
-    <color name="meetube_glass_rim">#1F000000</color>
-    <color name="meetube_glass_sheen">#80FFFFFF</color>
-    <color name="meetube_glass_selected">#14000000</color>
-    <color name="meetube_nav_inactive">#99000000</color>
-    <!-- MEETUBE(nav bloom): the plain tab glow - grey on the light glass, white on the dark. -->
-    <color name="meetube_nav_bloom_plain">#FF8E8E93</color>
-    <!-- MEETUBE(glass): the frosted top bar - the page colour at ~75%. -->
-    <color name="meetube_bar_tint">#C7FFFFFF</color>
-    <color name="meetube_switch_off">#E3E3E8</color>
-    <!-- MEETUBE(accent): the app's accent - switches and choice radios (a picker can come later). -->
-    <!-- MEETUBE(launch): the launch animation (avd_splash_glass): a glass tile holding the red play.
+    <color name="ymntube_search_glass_tint">#D9F7F7F8</color>
+    <!-- YmnTube(glass): a frosted dialog card over the blurred page; dark tinted on the dark theme, as the search bar. -->
+    <color name="ymntube_dialog_glass_tint">#B8FFFFFF</color>
+    <!-- YmnTube(glass): the greeting's stats card and pills; dark tinted on the dark theme, as the search bar. -->
+    <color name="ymntube_greet_glass_tint">#B3FFFFFF</color>
+    <!-- YmnTube(glass): a pill on a frosted sheet ("Add a comment"): a see-through lift. -->
+    <color name="ymntube_glass_pill_tint">#14000000</color>
+    <!-- YmnTube(glass): sheet surfaces - the surface, a little see-through over the blurred page. -->
+    <color name="ymntube_sheet_glass">#D6FFFFFF</color>
+    <color name="ymntube_glass_fill">#0D000000</color>
+    <color name="ymntube_glass_stroke">#1A000000</color>
+    <color name="ymntube_glass_rim">#1F000000</color>
+    <color name="ymntube_glass_sheen">#80FFFFFF</color>
+    <color name="ymntube_glass_selected">#14000000</color>
+    <color name="ymntube_nav_inactive">#99000000</color>
+    <!-- YmnTube(nav bloom): the plain tab glow - grey on the light glass, white on the dark. -->
+    <color name="ymntube_nav_bloom_plain">#FF8E8E93</color>
+    <!-- YmnTube(glass): the frosted top bar - the page colour at ~75%. -->
+    <color name="ymntube_bar_tint">#C7FFFFFF</color>
+    <color name="ymntube_switch_off">#E3E3E8</color>
+    <!-- YmnTube(accent): the app's accent - switches and choice radios (a picker can come later). -->
+    <!-- YmnTube(launch): the launch animation (avd_splash_glass): a glass tile holding the red play.
          Red-tinted glass on white, clear glass on night. -->
     <color name="splash_tile_top">#1CFF453A</color>
     <color name="splash_tile_bottom">#05FF453A</color>
@@ -119,16 +119,16 @@
     <color name="splash_rim_dim">#12FF453A</color>
     <color name="splash_rim_far">#3DFF453A</color>
     <color name="splash_sheen">#BFFFFFFF</color>
-    <!-- MEETUBE(toasts): every message pill's glass and hairline - the app's (MobileSnackbar.style)
+    <!-- YmnTube(toasts): every message pill's glass and hairline - the app's (MobileSnackbar.style)
          and the player's over the video - one dark frost in both themes, white text. -->
-    <color name="meetube_toast_glass">#A3303034</color>
-    <color name="meetube_toast_rim">#3DFFFFFF</color>
+    <color name="ymntube_toast_glass">#A3303034</color>
+    <color name="ymntube_toast_rim">#3DFFFFFF</color>
     <!-- MEETUNE --><color name="meetune_accent">#FF2D55</color>
     <!-- MEETUNE: the music player's glass buttons, white glass over the art in both themes. -->
     <color name="meetune_player_glass">#29FFFFFF</color>
-    <!-- MEETUBE(widget): Quick actions' search bar and tiles. -->
+    <!-- YmnTube(widget): Quick actions' search bar and tiles. -->
     <color name="mobile_color_widget_tile">#0F000000</color>
-    <!-- MEETUBE(widget): glass on the wallpaper; launchers give widgets no blur, so a tint and a light rim. -->
+    <!-- YmnTube(widget): glass on the wallpaper; launchers give widgets no blur, so a tint and a light rim. -->
     <color name="widget_glass_top">#FFFFFFFF</color>
     <color name="widget_glass_bottom">#DFF4F4F8</color>
     <color name="widget_glass_stroke">#F2FFFFFF</color>

@@ -482,7 +482,7 @@ final class DownloadJob {
             throw new IOException("ENOSPC: " + needed + " bytes needed");
         }
 
-        // MEETUBE(4k-download): VP9 + Opus parts (1440p and up) can only go into WebM.
+        // YmnTube(4k-download): VP9 + Opus parts (1440p and up) can only go into WebM.
         boolean webm = DownloadOptions.isWebmFile(videoPart);
         String fileName = DownloadOptions.fileNameFor(mItem.isClip() ? mItem.title + " ("
                         + DownloadOptions.clipLabel(mItem.clipStartMs, mItem.clipEndMs).replace(':', '.') + ")"

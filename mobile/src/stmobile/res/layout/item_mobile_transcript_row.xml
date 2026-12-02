@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(transcript): one caption: its time on a small glass chip, then the words. The line being
+<!-- YmnTube(transcript): one caption: its time on a small glass chip, then the words. The line being
      said gets the rounded highlight (selected) and full-strength text (TranscriptSheet). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -39,7 +39,7 @@
             android:textSize="15sp"
             tools:text="did you try to be faithful and honorable to your wife" />
 
-        <!-- MEETUBE(dual captions): the line in the second captions language (Settings > Captions). -->
+        <!-- YmnTube(dual captions): the line in the second captions language (Settings > Captions). -->
         <TextView
             android:id="@+id/transcript_row_translation"
             android:layout_width="match_parent"
@@ -53,7 +53,7 @@
 
     </LinearLayout>
 
-    <!-- MEETUBE(transcript words): plays just this line again, then pauses (Dual captions on). -->
+    <!-- YmnTube(transcript words): plays just this line again, then pauses (Dual captions on). -->
     <ImageView
         android:id="@+id/transcript_row_replay"
         android:layout_width="36dp"

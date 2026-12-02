@@ -55,7 +55,7 @@ public final class SettingsPages {
     public static final String DEARROW = "dearrow";
     public static final String DOWNLOADS = "downloads";
     public static final String NOTIFICATIONS = "notifications";
-    public static final String DISCORD = "discord"; // MEETUBE(discord)
+    public static final String DISCORD = "discord"; // YmnTube(discord)
     public static final String BACKUP = "backup";
     public static final String STORAGE = "storage";
     public static final String BATTERY = "battery";
@@ -151,7 +151,7 @@ public final class SettingsPages {
     private static Page root(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE: no account or coffee rows here - the You tab switches accounts, About thanks.
+        // YmnTube: no account or coffee rows here - the You tab switches accounts, About thanks.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_app)));
         rows.add(SettingsRow.page(R.drawable.ic_settings_general, context.getString(R.string.mobile_settings_general),
                 context.getString(R.string.mobile_settings_general_summary), GENERAL));
@@ -213,7 +213,7 @@ public final class SettingsPages {
         return new Page(context.getString(R.string.header_settings), rows);
     }
 
-    /** MEETUBE(issue #93): what Battery Saver does to the effects. */
+    /** YmnTube(issue #93): what Battery Saver does to the effects. */
     private static Page battery(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_battery_manual),
@@ -258,10 +258,10 @@ public final class SettingsPages {
                     context.getString(R.string.mobile_settings_update_notify_summary),
                     checker::isUpdateCheckEnabled, on -> {
                         checker.setUpdateCheckEnabled(on);
-                        // MEETUBE(update notify): the background check follows this switch
+                        // YmnTube(update notify): the background check follows this switch
                         com.newtube.mobile.update.UpdateNotifyWorker.schedule(context);
                     })));
-            // MEETUBE(update pop-up): "Don't ask again" on the pop-up turns this off.
+            // YmnTube(update pop-up): "Don't ask again" on the pop-up turns this off.
             com.newtube.mobile.update.AppUpdates updates = com.newtube.mobile.update.AppUpdates.instance(context);
             rows.add(icon(R.drawable.ic_about_campaign, SettingsRow.toggle(context.getString(R.string.mobile_settings_update_prompt),
                     context.getString(R.string.mobile_settings_update_prompt_summary),
@@ -285,7 +285,7 @@ public final class SettingsPages {
     }
 
     /**
-     * MEETUBE(about): a look at MeeTube TV at the bottom of About. The card leans with the phone and the
+     * YmnTube(about): a look at YmnTube TV at the bottom of About. The card leans with the phone and the
      * screenshot, a little zoomed, pans inside its rounded window. The button opens Install on TV.
      */
     private static android.view.View tvTeaser(@NonNull android.view.ViewGroup parent, @NonNull SettingsAdapter.Listener page) {
@@ -296,23 +296,23 @@ public final class SettingsPages {
             if (Build.VERSION.SDK_INT >= 26 && page instanceof SettingsPageFragment) {
                 ((SettingsPageFragment) page).openPage(TV_INSTALL);
             } else {
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv");
+                Utils.openLinkExt(context, "https://github.com/yashoncode/%6Deetube-tv");
             }
         });
         card.findViewById(R.id.about_tv_repo).setOnClickListener(v ->
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv"));
+                Utils.openLinkExt(context, "https://github.com/yashoncode/%6Deetube-tv"));
         TiltParallax.attach((android.view.ViewGroup) card, 0.6f, card.findViewById(R.id.about_tv_shot));
         return card;
     }
 
-    /** MEETUBE(about): an About row's icon, in the same glass bead as the top level's. */
+    /** YmnTube(about): an About row's icon, in the same glass bead as the top level's. */
     private static SettingsRow icon(@androidx.annotation.DrawableRes int icon, SettingsRow row) {
         row.icon = icon;
         return row;
     }
 
     /**
-     * MEETUBE(about): who makes MeeTube - the GitHub photo, name and handle (each opens the profile),
+     * YmnTube(about): who makes YmnTube - the GitHub photo, name and handle (each opens the profile),
      * the coffee pill, and Star, Share and Send log as glass buttons.
      */
     private static android.view.View aboutCard(@NonNull android.view.ViewGroup parent, @NonNull SettingsAdapter.Listener page) {

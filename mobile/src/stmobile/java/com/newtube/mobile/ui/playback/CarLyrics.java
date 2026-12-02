@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * MEETUBE(android auto, issue #253): the car's read-only door to the player's lyrics search. It
+ * YmnTube(android auto, issue #253): the car's read-only door to the player's lyrics search. It
  * hands back timed lyrics only (a line the car can show while it is sung); the player's own lyrics
  * screens never use it.
  */

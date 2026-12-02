@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(launch): the red play pops and one glass ring ripples out from it and fades. 480 ms in all (LaunchSplash). -->
+<!-- YmnTube(launch): the red play pops and one glass ring ripples out from it and fades. 480 ms in all (LaunchSplash). -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">

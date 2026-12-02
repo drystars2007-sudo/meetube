@@ -1,8 +1,8 @@
 <div align="center">
 
-# Nhật ký thay đổi MeeTube
+# Nhật ký thay đổi YmnTube
 
-Tổng hợp mọi phiên bản MeeTube, sắp xếp từ mới nhất.<br>
+Tổng hợp mọi phiên bản YmnTube, sắp xếp từ mới nhất.<br>
 ✨ Tính năng mới &nbsp;·&nbsp; 🛠️ Thay đổi &nbsp;·&nbsp; 🐛 Sửa lỗi
 
 </div>
@@ -26,13 +26,13 @@ Tổng hợp mọi phiên bản MeeTube, sắp xếp từ mới nhất.<br>
 | [**3.2.5** Plazma](#325-plazma) | 2026-11-01 | Mượt mà hơn |
 | [**3.2.3** Mirage](#323-mirage) | 2026-10-31 | Tự chọn vòng xoay tải và biểu tượng, tự động cuộn Shorts, trình phát thu nhỏ trượt theo thanh dưới |
 | [**3.2.1** Sublime](#321-sublime) | 2026-10-28 | Mở Shorts tức thì, nút bỏ qua SponsorBlock, bản chép lời cho bài hát chưa có lyrics |
-| [**3.2.0** Rebirth](#320-rebirth) | 2026-10-28 | MeTube chính thức đổi tên thành MeeTube, tải video lên tới 4K, hiệu ứng GlowFlow khắp ứng dụng |
+| [**3.2.0** Rebirth](#320-rebirth) | 2026-10-28 | MeTube chính thức đổi tên thành YmnTube, tải video lên tới 4K, hiệu ứng GlowFlow khắp ứng dụng |
 | [**3.1.8** Lora](#318-lora) | 2026-10-27 | Viền trạng thái phát trực tiếp, trang Tùy chỉnh sinh động, thu phóng mọi lúc mọi nơi |
 | [**3.1.7** Clozone](#317-clozone) | 2026-10-26 | Sắp xếp thanh công cụ theo ý bạn, trò chuyện trực tiếp bên cạnh video, chia sẻ tại đúng giây đang xem |
 | [**3.1.5** Orizon](#315-orizon) | 2026-10-25 | Trang Bạn hoàn toàn mới, mục Video khác ở chế độ toàn màn hình, hỗ trợ video HDR |
-| [**3.1.1** Spectre](#311-spectre) | 2026-10-22 | MeeTube trên Android TV, chất lượng riêng cho Shorts, tối ưu cho máy tính bảng |
+| [**3.1.1** Spectre](#311-spectre) | 2026-10-22 | YmnTube trên Android TV, chất lượng riêng cho Shorts, tối ưu cho máy tính bảng |
 | [**3.1.0** DoomsSlay](#310-doomsslay) | 2026-10-22 | Thanh thao tác ở chế độ toàn màn hình, khung video tự vừa vặn, Shorts tải nhanh hơn |
-| [**3.0.5**](#305) | 2026-10-21 | MeeTube hỗ trợ Tiếng Trung phồn thể, mục Shorts trên trang kênh, thẻ lọc tìm kiếm |
+| [**3.0.5**](#305) | 2026-10-21 | YmnTube hỗ trợ Tiếng Trung phồn thể, mục Shorts trên trang kênh, thẻ lọc tìm kiếm |
 | [**3.0.1**](#301) | 2026-10-19 | Bộ lọc tìm kiếm chuẩn YouTube, Shorts trong kết quả tìm kiếm, trang kênh hoàn chỉnh |
 | [**3.0.0**](#300) | 2026-10-19 | Tự tùy biến thanh dưới cùng, ba biểu tượng ứng dụng, hiển thị chính xác chất lượng đang phát |
 | [**2.9.9**](#299) | 2026-10-18 | Shorts trong chế độ Hình trong hình (PiP), ảnh đại diện kênh, biểu tượng mới |
@@ -65,7 +65,7 @@ Tổng hợp mọi phiên bản MeeTube, sắp xếp từ mới nhất.<br>
 - **Tạm dừng lịch sử xem thực sự:** Tùy chọn *Không lưu* giờ đây không ghi nhận thêm bất kỳ video nào, dù bạn có đăng nhập hay không. Tùy chọn mới *Không lưu, vẫn hiển thị* cho phép tạm dừng ghi lịch sử nhưng vẫn giữ lại danh sách cũ để bạn xem (#340).
 - **Tắt thông báo mọi kênh chỉ với một chạm:** Công tắc *Thông báo kênh* mới trên trang Thông báo sẽ tắt đồng loạt thông báo của tất cả các kênh nhưng vẫn giữ nguyên trạng thái chuông riêng của từng kênh để khôi phục sau. Trình chọn kênh cũng có thêm hàng *Chọn tất cả* (#333).
 - **Tùy ý bật/tắt vuốt chỉnh độ sáng và âm lượng:** Mỗi cử chỉ giờ có công tắc riêng trong Cài đặt > Trình phát, cả hai đều bật mặc định (#333).
-- **Gia nhập Cộng đồng MeeTube trên Telegram:** Nhận hỗ trợ, chia sẻ ý tưởng và cập nhật sớm nhất về các bản phát hành mới tại [t.me/meetubecommunity](https://t.me/meetubecommunity).
+- **Gia nhập Cộng đồng YmnTube trên Telegram:** Nhận hỗ trợ, chia sẻ ý tưởng và cập nhật sớm nhất về các bản phát hành mới tại [t.me/ymntubecommunity](https://t.me/%6Deetubecommunity).
 - **Có gì mới, bằng chính ngôn ngữ của bạn:** Ghi chú phát hành được dịch sẵn sang mọi ngôn ngữ mà ứng dụng hỗ trợ (#324).
 
 ### 🎵 MeeTune
@@ -84,7 +84,7 @@ Tổng hợp mọi phiên bản MeeTube, sắp xếp từ mới nhất.<br>
 
 - Tùy chọn thêm nút Thông báo lên thanh trên cùng (tắt mặc định). Các nút trên thanh trên cùng được quản lý tại trang Tab, và bạn có thể nhấn giữ trực tiếp nút đó để mở nhanh trang này (#328).
 - Thêm tùy chọn *Không quan tâm* trong menu của các video liên quan trên trang xem video (#316).
-- Tăng cường âm lượng (Volume boost) ngay trong menu trình phát: mục *Âm lượng trình phát* trong biểu tượng bánh răng của MeeTube và mục *Âm lượng* trong menu *Thêm* của MeeTune.
+- Tăng cường âm lượng (Volume boost) ngay trong menu trình phát: mục *Âm lượng trình phát* trong biểu tượng bánh răng của YmnTube và mục *Âm lượng* trong menu *Thêm* của MeeTune.
 - Hỗ trợ giao diện Cài đặt bằng tiếng Thổ Nhĩ Kỳ (#332), và hoàn thiện bản dịch tiếng Việt (#321, #325).
 
 ### Thay đổi
@@ -93,8 +93,8 @@ Tổng hợp mọi phiên bản MeeTube, sắp xếp từ mới nhất.<br>
 - Các nút điều khiển ở chế độ toàn màn hình ngang được dàn đều cân đối hai bên (#339).
 - Nhãn nút trên Shorts hỗ trợ xuống hai dòng, giúp các từ dài như nút "Không thích" trong tiếng Nga hiển thị trọn vẹn (#342).
 - Thẻ *Tiếp theo* trên trang xem video trong suốt hơn để ánh sáng nền ambient xuyên qua đẹp mắt.
-- Màn hình Giới thiệu loại bỏ các mục quyên góp, phản hồi và liên kết cũ; đường dẫn Telegram chuyển về Cộng đồng MeeTube và cập nhật mã QR UPI mới.
-- MeeTube chính thức chuyển sang giấy phép GPLv3.
+- Màn hình Giới thiệu loại bỏ các mục quyên góp, phản hồi và liên kết cũ; đường dẫn Telegram chuyển về Cộng đồng YmnTube và cập nhật mã QR UPI mới.
+- YmnTube chính thức chuyển sang giấy phép GPLv3.
 
 ### Sửa lỗi
 
@@ -107,7 +107,7 @@ Tổng hợp mọi phiên bản MeeTube, sắp xếp từ mới nhất.<br>
 
 ### Lời cảm ơn
 
-Cảm ơn Cộng đồng MeeTube vì mọi báo cáo lỗi — chính các bạn đã định hình nên từng bản cập nhật. Trong phiên bản này, xin cảm ơn @lqchibl-creator, @AbhishekGanvir, @Ishaanj2007, @kylinzang, @SneednFeed88, @vdevloper, @murat0252, @kayronnBR, @zine3064-del và @TimurNTa đã báo lỗi, cùng @socsieuquaypro-sketch cho bản dịch tiếng Việt và các phản hồi giá trị.
+Cảm ơn Cộng đồng YmnTube vì mọi báo cáo lỗi — chính các bạn đã định hình nên từng bản cập nhật. Trong phiên bản này, xin cảm ơn @lqchibl-creator, @AbhishekGanvir, @Ishaanj2007, @kylinzang, @SneednFeed88, @vdevloper, @murat0252, @kayronnBR, @zine3064-del và @TimurNTa đã báo lỗi, cùng @socsieuquaypro-sketch cho bản dịch tiếng Việt và các phản hồi giá trị.
 
 ## 3.6.0 Sakura
 
@@ -120,28 +120,28 @@ Cảm ơn Cộng đồng MeeTube vì mọi báo cáo lỗi — chính các bạn
 - **Trang chủ MeeTune giống YouTube Music:** Tải đầy đủ mọi kệ nội dung (Thịnh hành, Phát hành mới, Tuyển tập dành cho bạn và nhiều hơn nữa) cùng các thẻ lọc phía trên, tự động tải thêm khi cuộn (#304).
 - **Đồng bộ lịch sử nghe hai chiều với YouTube Music**, đi kèm công tắc trong cài đặt MeeTune để tạm dừng khi cần (#305).
 - **Hàng đợi *Tiếp theo* thực thụ:** Một trang toàn màn hình với ô tìm kiếm, mục Đang phát, các bài Phát tiếp theo bạn đã chọn và danh sách Radio tự động phát. Kéo thả để sắp xếp lại thứ tự hoặc chạm dấu X để xóa bài.
-- **MeeTune tiếp tục phát khi dùng MeeTube:** Khi chuyển qua lại giữa hai giao diện, nhạc vẫn phát trong một viên thuốc kính mờ nổi, cho phép kéo đi mọi nơi và vuốt ra mép bất kỳ để đóng.
+- **MeeTune tiếp tục phát khi dùng YmnTube:** Khi chuyển qua lại giữa hai giao diện, nhạc vẫn phát trong một viên thuốc kính mờ nổi, cho phép kéo đi mọi nơi và vuốt ra mép bất kỳ để đóng.
 - **Phát tiếp từ bản xem trước ở Trang chủ:** Chạm vào một video trên Trang chủ khi bản xem trước đang chạy sẽ phát tiếp ngay từ đoạn đó. Có thể tắt trong Cài đặt > Trình phát (#320).
 - **Chỉ tải xuống qua Wi-Fi** trong Cài đặt > Tải xuống. Khi dùng dữ liệu di động, các lượt tải sẽ tạm chờ, và tệp đang tải sẽ tự tạm dừng rồi tiếp tục khi có Wi-Fi (#318).
 
 ### 🎵 MeeTune
 
-- Nhấn giữ logo MeeTune để xem lời chào kèm thống kê nghe nhạc, hẹn giờ tắt và lối tắt vào cài đặt. Thời gian sử dụng MeeTube và MeeTune được thống kê tách biệt.
+- Nhấn giữ logo MeeTune để xem lời chào kèm thống kê nghe nhạc, hẹn giờ tắt và lối tắt vào cài đặt. Thời gian sử dụng YmnTube và MeeTune được thống kê tách biệt.
 - Ảnh bìa tải nhanh hơn khoảng 4 lần và cuộn các danh sách mượt hơn đáng kể.
 - Âm thanh không gian có thêm chế độ *Wide* (được đặt làm mặc định), mang lại âm trường rộng và sắc nét hơn khi đeo tai nghe.
 - Các danh sách phát lớn hiển thị trọn vẹn mọi bài hát thay vì giới hạn 100 bài đầu, đồng thời tìm kiếm bên trong danh sách phát quét được toàn bộ bài (#308).
 - Chế độ Karaoke vẫn duy trì tách giọng hát ổn định ngay cả khi máy bị trễ nhịp nhất thời và không còn gây nóng máy (#314).
-- Giao diện Cài đặt được sắp xếp thành các mục riêng biệt tương tự MeeTube, mỗi mục mở thành một trang độc lập.
-- Các thẻ lọc Trang chủ tự ẩn khi cuộn xuống và gọi lại qua mũi tên nhỏ cạnh biểu tượng trái tim; thanh trên cùng đồng bộ phong cách với Trang chủ MeeTube khi bật chế độ YouTube.
+- Giao diện Cài đặt được sắp xếp thành các mục riêng biệt tương tự YmnTube, mỗi mục mở thành một trang độc lập.
+- Các thẻ lọc Trang chủ tự ẩn khi cuộn xuống và gọi lại qua mũi tên nhỏ cạnh biểu tượng trái tim; thanh trên cùng đồng bộ phong cách với Trang chủ YmnTube khi bật chế độ YouTube.
 
 ### Tính năng mới
 
-- Tùy biến tên ứng dụng trong Cài đặt > Tùy chỉnh > Tab và thanh điều hướng, tối đa 10 ký tự cho cả MeeTube và MeeTune.
+- Tùy biến tên ứng dụng trong Cài đặt > Tùy chỉnh > Tab và thanh điều hướng, tối đa 10 ký tự cho cả YmnTube và MeeTune.
 - Dùng tệp phông chữ của riêng bạn trong Cài đặt phông chữ: chọn bất kỳ tệp TTF hoặc OTF nào từ máy để áp dụng cho toàn ứng dụng.
 - Các nút điều khiển trình phát toàn màn hình ngang nằm gọn ở các góc màn hình trên phần viền đen giống YouTube (#303).
 - Chế độ Ambient bao phủ toàn bộ trang xem video trên máy tính bảng.
 - Chạm vào tên kênh `@name` hoặc liên kết kênh trong phần mô tả sẽ mở trực tiếp trong ứng dụng (#310).
-- MeeTube hỗ trợ giao diện tiếng Việt.
+- YmnTube hỗ trợ giao diện tiếng Việt.
 
 ### Thay đổi
 
@@ -159,7 +159,7 @@ Cảm ơn Cộng đồng MeeTube vì mọi báo cáo lỗi — chính các bạn
 
 ### 💬 Cộng đồng
 
-MeeTube đã có nhóm Telegram chính thức. Hãy ghé thăm để giao lưu, nhận hỗ trợ, đóng góp ý tưởng và cập nhật bản mới sớm nhất: [MeeTube Community](https://t.me/meetubecommunity) (#313).
+YmnTube đã có nhóm Telegram chính thức. Hãy ghé thăm để giao lưu, nhận hỗ trợ, đóng góp ý tưởng và cập nhật bản mới sớm nhất: [YmnTube Community](https://t.me/%6Deetubecommunity) (#313).
 
 ### Lời cảm ơn
 
@@ -176,12 +176,12 @@ Cảm ơn tất cả mọi người đã đóng góp báo lỗi, đặc biệt t
 - **MeeTuneMix:** Automix được đổi tên thành MeeTuneMix. Bài hát đang kết thúc sẽ nhỏ dần đúng đoạn nhạc dứt và bài kế tiếp lớn dần lên mượt mà, không bị nhảy âm lượng, cắt ngang giọng hát hay khoảng lặng chờ đợi. Mô hình Beat This được gỡ bỏ giúp dung lượng APK trở lại gọn nhẹ như trước.
 - **Tích hợp Spotify vào MeeTune:** Đăng nhập Spotify để hiển thị hình nền động Canvas sau trình phát và nhập các danh sách phát Spotify của bạn. Tùy chọn này nằm trong mục Tiện ích mở rộng (Add-ons) của cài đặt MeeTune.
 - **Thư viện không cần tài khoản:** Tạo danh sách phát, lưu và ghim album/danh sách phát, xuất hoặc nhập dữ liệu dưới dạng tệp — thoải mái lưu bài hát vào danh sách phát mà không cần đăng nhập (#280).
-- **Tận dụng Dolby Atmos của điện thoại:** MeeTube bàn giao luồng âm thanh trực tiếp cho bộ xử lý âm thanh gốc của thiết bị, giúp Dolby Atmos và các hiệu ứng âm thanh trong cài đặt máy hoạt động trọn vẹn với cả nhạc, video và qua các đoạn chuyển tiếp crossfade. Các bản nhạc Dolby vẫn phát được trên máy không có bộ giải mã Dolby, và MeeTune sẽ hiển thị nhãn `DOLBY` hoặc `DOLBY ATMOS` khi đang phát (#284).
+- **Tận dụng Dolby Atmos của điện thoại:** YmnTube bàn giao luồng âm thanh trực tiếp cho bộ xử lý âm thanh gốc của thiết bị, giúp Dolby Atmos và các hiệu ứng âm thanh trong cài đặt máy hoạt động trọn vẹn với cả nhạc, video và qua các đoạn chuyển tiếp crossfade. Các bản nhạc Dolby vẫn phát được trên máy không có bộ giải mã Dolby, và MeeTune sẽ hiển thị nhãn `DOLBY` hoặc `DOLBY ATMOS` khi đang phát (#284).
 
 ### 🎵 MeeTune
 
 - Canvas hỗ trợ phát thêm ảnh bìa động từ Apple Music, Tidal và các đoạn lặp không tiếng cắt từ MV chính thức của bài hát (tải một lần và phát trực tiếp từ máy).
-- Thêm nút chế độ phát (Tự động phát, Phát ngẫu nhiên, Lặp lại một bài, Tắt) hoạt động độc lập với chế độ Tự động phát của MeeTube.
+- Thêm nút chế độ phát (Tự động phát, Phát ngẫu nhiên, Lặp lại một bài, Tắt) hoạt động độc lập với chế độ Tự động phát của YmnTube.
 - Mũi tên thu gọn bên dưới cụm điều khiển giúp ẩn thanh âm lượng và thẻ tên bài, phóng to dòng lời bài hát đang hát.
 - Thêm nút tìm kiếm bên cạnh tiêu đề Thư viện để lọc nhanh danh sách phát theo tên; các danh sách phát YouTube Music trong Thư viện có thể đổi tên hoặc xóa bằng cách nhấn giữ.
 - Hộp thoại *Danh sách phát mới* và *Đổi tên* dùng nền kính mờ đồng bộ với các cửa sổ bật lên khác của MeeTune, nút Tạo sẽ chờ đến khi bạn nhập tên.
@@ -228,7 +228,7 @@ Cảm ơn mọi người đã góp sức báo lỗi, đặc biệt trong bản n
 
 - **Automix (beta) trên MeeTune:** Hòa âm chuyển bài như một DJ thực thụ. Bài tiếp theo tự động vào đúng nhịp sau khi đã khớp tempo, bỏ qua phần intro im lặng và hoán đổi dải âm trầm (bass) đúng vạch nhịp. Bật tính năng này trong mục Crossfade thuộc cài đặt MeeTune (#279).
 - **Chỉnh tốc độ và chất lượng ngay trong chế độ toàn màn hình:** Hai nút mới cạnh nút toàn màn hình hiển thị rõ tốc độ và chất lượng đang phát, chạm để mở nhanh menu tùy chỉnh. Có thể ẩn đi trong Tùy chỉnh > Nút trình phát (#271).
-- **Bản lồng tiếng theo ngôn ngữ của bạn:** Cài đặt > Tùy chọn âm thanh > Ngôn ngữ âm thanh tự động phát bản lồng tiếng khớp với ngôn ngữ của MeeTube hoặc Android, và dùng bản gốc nếu không có (#256).
+- **Bản lồng tiếng theo ngôn ngữ của bạn:** Cài đặt > Tùy chọn âm thanh > Ngôn ngữ âm thanh tự động phát bản lồng tiếng khớp với ngôn ngữ của YmnTube hoặc Android, và dùng bản gốc nếu không có (#256).
 - **Tăng âm lượng nghe rõ rệt:** Mỗi lần tăng gấp đôi mức Âm lượng trình phát sẽ cộng thêm +10 dB, đi kèm biểu tượng loa sáng dần từng vạch sóng theo thao tác kéo (#272).
 - **Chọn phông chữ yêu thích:** Tùy chỉnh > Phông chữ cho phép chọn Google Sans, Minecraft hoặc Vazirmatn cho toàn ứng dụng (hỗ trợ Android 8 trở lên).
 
@@ -249,7 +249,7 @@ Cảm ơn mọi người đã góp sức báo lỗi, đặc biệt trong bản n
 
 ### Thay đổi
 
-- Các nút phát, tạm dừng, bài tiếp theo và bài trước trên MeeTube được bo tròn đồng bộ với cụm điều khiển của MeeTune.
+- Các nút phát, tạm dừng, bài tiếp theo và bài trước trên YmnTube được bo tròn đồng bộ với cụm điều khiển của MeeTune.
 - Âm lượng trình phát được tách thành một thẻ riêng trong Cài đặt, và mục Chất lượng âm thanh được đổi tên thành Tùy chọn âm thanh.
 - Các nút trên trình phát thu nhỏ hiện dần lên từ lớp làm mờ nhẹ sau khi hạ cánh đúng vị trí.
 - Khi đang mở khung bình luận trên Shorts, video sẽ phát lặp lại thay vì cuộn sang clip khác, và chạm vào video chỉ hiện nút phát, thời gian cùng thanh tua.
@@ -260,9 +260,9 @@ Cảm ơn mọi người đã góp sức báo lỗi, đặc biệt trong bản n
 - Khắc phục lỗi văng ứng dụng khi phát video trên một số dòng máy (#275).
 - Shorts không còn tự ý tạm dừng khi bạn lướt nhanh (#278).
 - Khi thu nhỏ, trình phát hạ cánh chuẩn xác vào góc màn hình; nếu bạn kéo thẻ sang góc khác, vị trí đó vẫn được giữ nguyên sau khi thoát chế độ Hình trong hình (#273).
-- Các bài hát phát trong MeeTune không còn lẫn vào Lịch sử xem và trình phát thu nhỏ của MeeTube.
+- Các bài hát phát trong MeeTune không còn lẫn vào Lịch sử xem và trình phát thu nhỏ của YmnTube.
 - Phần nội dung bên dưới video không còn bị trắng trơn sau khi thoát toàn màn hình.
-- Vuốt bỏ trình phát thu nhỏ của bài hát chỉ đóng trình phát đó thay vì tự động nhảy về Trang chủ MeeTube.
+- Vuốt bỏ trình phát thu nhỏ của bài hát chỉ đóng trình phát đó thay vì tự động nhảy về Trang chủ YmnTube.
 - Dòng lời bài hát phía trên thanh công cụ không còn nhấp nháy khi chuyển bài.
 
 ### Lời cảm ơn
@@ -291,8 +291,8 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @y4
 
 ### Thay đổi
 
-- Mọi nút Quay lại trong cả MeeTube và MeeTune chuyển sang dạng dấu chevron thanh mảnh.
-- Các trang và trình phát của MeeTune tràn lên dưới thanh trạng thái với lớp kính mờ đồng bộ với MeeTube.
+- Mọi nút Quay lại trong cả YmnTube và MeeTune chuyển sang dạng dấu chevron thanh mảnh.
+- Các trang và trình phát của MeeTune tràn lên dưới thanh trạng thái với lớp kính mờ đồng bộ với YmnTube.
 - Nút phát/tạm dừng trên trình phát thu nhỏ tỏa vầng sáng theo màu ảnh bìa.
 - Mục *Thêm > Thu phóng* hiển thị rõ chế độ thu phóng đang dùng (Kéo giãn, Vừa chiều rộng, v.v.).
 - Ở bố cục lưới từ 3 cột trở lên, trang tìm kiếm hiển thị Shorts thành một hàng các thẻ cao.
@@ -311,7 +311,7 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @y4
 
 ### ✨ Điểm nổi bật
 
-- **MeeTune, bản cập nhật lớn (beta, đang hoàn thiện):** MeeTube nay có không gian âm nhạc riêng. Chạm vào logo ở Trang chủ để chuyển đổi: giao diện Trang chủ, Khám phá, Thư viện và Tìm kiếm của YouTube Music với đầy đủ album, nghệ sĩ, danh sách phát, tâm trạng/thể loại, trình phát chuyên biệt kèm lời bài hát đồng bộ và bộ cài đặt riêng.
+- **MeeTune, bản cập nhật lớn (beta, đang hoàn thiện):** YmnTube nay có không gian âm nhạc riêng. Chạm vào logo ở Trang chủ để chuyển đổi: giao diện Trang chủ, Khám phá, Thư viện và Tìm kiếm của YouTube Music với đầy đủ album, nghệ sĩ, danh sách phát, tâm trạng/thể loại, trình phát chuyên biệt kèm lời bài hát đồng bộ và bộ cài đặt riêng.
 - **Mượt mà toàn diện:** Trình phát thu nhỏ gập xuống không còn khựng, bật/tắt bộ cân bằng âm thanh không làm ngắt tiếng, hiệu ứng kính mờ xử lý mượt nội dung cuộn bên dưới và chế độ Hình trong hình từ trình phát thu nhỏ hoạt động trở lại trên Android 17.
 - **Chuông thông báo cho từng kênh:** Bật hoặc tắt thông báo video mới ngay cạnh nút *Đã đăng ký* trên từng kênh. Chuông rung lắc nhẹ kèm âm thanh vui tai (và tự im lặng nếu máy đang bật chế độ im lặng) (#239).
 - **Cố định thanh công cụ:** Hai tùy chọn *Cố định thanh trên* và *Cố định thanh điều hướng* trong Tùy chỉnh > Thanh điều hướng giúp giữ nguyên hai thanh này khi cuộn (tắt mặc định).
@@ -321,12 +321,12 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @y4
 - Trải nghiệm đúng chất ứng dụng nghe nhạc: bài tiếp theo và hàng đợi *Tiếp theo* lấy từ đài phát radio của YouTube Music, ưu tiên các bài bạn chọn *Phát tiếp theo* hoặc *Thêm vào hàng đợi*, và radio sẽ không quay lại bài vừa mới phát.
 - Chuyển bài tức thì: bài hát kế tiếp được lưu trước vào máy trong lúc bài hiện tại đang phát, và mục Thư viện > Bài hát đã lưu đệm (Cached songs) cho phép nghe lại mọi bài đã đệm mà không cần mạng.
 - Các bài hát và lời bài hát đã tải xuống có thể phát ngoại tuyến ngay từ mục Tải xuống riêng trong Thư viện của MeeTune.
-- Có Lịch sử nghe riêng lưu trên điện thoại, không làm loãng Lịch sử xem video của MeeTube.
+- Có Lịch sử nghe riêng lưu trên điện thoại, không làm loãng Lịch sử xem video của YmnTube.
 - Một menu bài hát kính mờ thống nhất ở mọi nơi: Thích, Không thích, Chia sẻ, Bắt đầu radio, Phát tiếp theo, Thêm vào hàng đợi, Tải xuống, Mở album hoặc nghệ sĩ, Thông tin bài hát và nhiều hơn nữa.
 - Trình phát nhạc: nút trái tim đồng bộ lượt thích lên YouTube Music, cụm điều khiển lớn phát sáng, ảnh bìa hòa tan vào nền, ảnh bìa động cho một số bài hát và thẻ hiển thị định dạng âm thanh cùng tên tai nghe của bạn.
 - Giao diện Tìm kiếm chuẩn YouTube Music với các thẻ Bài hát, Video, Album, Nghệ sĩ, Danh sách phát, mục Kết quả hàng đầu và nhãn `E` (Explicit).
 - Bộ cân bằng âm thanh (Equalizer) riêng cho MeeTune chỉ tác động lên nhạc: hỗ trợ bảng chỉnh âm sắc động (Dynamic tone pad) hoặc kéo từng dải tần thủ công, cân bằng trái/phải và gọi trình cân bằng hệ thống của máy.
-- MeeTube và MeeTune duy trì trình phát độc lập: chuyển bên này sẽ tự tạm dừng bên kia, và mỗi bên đều giữ nguyên vị trí bạn đang xem/nghe dở.
+- YmnTube và MeeTune duy trì trình phát độc lập: chuyển bên này sẽ tự tạm dừng bên kia, và mỗi bên đều giữ nguyên vị trí bạn đang xem/nghe dở.
 - Vì đang ở giai đoạn beta nên một số chi tiết vẫn có thể thay đổi hoặc phát sinh lỗi. Hãy báo lại trong mục Issues để mình sửa thật nhanh nhé.
 
 ### 📣 Đôi lời từ mình
@@ -362,15 +362,15 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @y4
 
 ### ✨ Điểm nổi bật
 
-- **Phiên bản ổn định:** Sau khi Android giải phóng MeeTube khỏi bộ nhớ nền, trình phát sẽ khôi phục đúng đoạn bạn đang xem thay vì hiện màn hình trắng hay quay về 0:00; trình phát thu nhỏ và Hình trong hình cũng hoạt động chuẩn xác khi quay lại.
-- **Hẹn giờ (Timer):** Nhấn giữ logo để mở bộ hẹn giờ kính mờ nhỏ gọn (15, 25, 45, 60 phút, hoặc nhấn giữ để tự nhập số phút bất kỳ). Khi hết giờ, MeeTube sẽ hỏi *"Are ya winning, son?"* (Đang làm tốt chứ?) và nhắc bạn quay lại tập trung, hoặc cho thêm 5 phút.
-- **Tiết kiệm pin:** Khi bật Tiết kiệm pin của điện thoại, MeeTube sẽ đề xuất một lần việc tắt hiệu ứng chuyển động và kính mờ; bạn có thể bật/tắt tùy ý bất cứ lúc nào trong Cài đặt > Tiết kiệm pin (#93).
-- **Thống kê cá nhân:** Nhấn giữ logo cũng hiển thị tổng thời gian dùng MeeTube hôm nay, thời lượng xem video, số video đã xem và biểu đồ 7 ngày gần nhất — mọi dữ liệu chỉ lưu cục bộ trên máy bạn.
+- **Phiên bản ổn định:** Sau khi Android giải phóng YmnTube khỏi bộ nhớ nền, trình phát sẽ khôi phục đúng đoạn bạn đang xem thay vì hiện màn hình trắng hay quay về 0:00; trình phát thu nhỏ và Hình trong hình cũng hoạt động chuẩn xác khi quay lại.
+- **Hẹn giờ (Timer):** Nhấn giữ logo để mở bộ hẹn giờ kính mờ nhỏ gọn (15, 25, 45, 60 phút, hoặc nhấn giữ để tự nhập số phút bất kỳ). Khi hết giờ, YmnTube sẽ hỏi *"Are ya winning, son?"* (Đang làm tốt chứ?) và nhắc bạn quay lại tập trung, hoặc cho thêm 5 phút.
+- **Tiết kiệm pin:** Khi bật Tiết kiệm pin của điện thoại, YmnTube sẽ đề xuất một lần việc tắt hiệu ứng chuyển động và kính mờ; bạn có thể bật/tắt tùy ý bất cứ lúc nào trong Cài đặt > Tiết kiệm pin (#93).
+- **Thống kê cá nhân:** Nhấn giữ logo cũng hiển thị tổng thời gian dùng YmnTube hôm nay, thời lượng xem video, số video đã xem và biểu đồ 7 ngày gần nhất — mọi dữ liệu chỉ lưu cục bộ trên máy bạn.
 
 ### 📣 Đôi lời từ mình
 
-- **MeeTube TV nay đã có kho lưu trữ (repo) riêng — hãy thử trên TV bất cứ khi nào bạn thích:** [yashoncode/meetube-tv](https://github.com/yashoncode/meetube-tv) là nơi tập trung bản tải về, nhật ký thay đổi và báo lỗi riêng cho TV. Mục Cài đặt > Giới thiệu > Cài đặt lên TV của tôi hỗ trợ gửi tệp cài đặt thẳng từ điện thoại sang TV. Không vội đâu, cứ thử khi bạn rảnh nhé.
-- **Yêu thích MeeTube? Một ly cà phê giúp mình có thêm động lực thức khuya code tiếp, hoàn toàn tùy tâm:** `sudo brew coffee` trong Giới thiệu, [Buy me a coffee](https://buymeacoffee.com/yashwynth), hoặc UPI `yashwynth@slc` tại Ấn Độ. Cảm ơn vì từng ngôi sao, góp ý và lời chia sẻ của các bạn.
+- **YmnTube TV nay đã có kho lưu trữ (repo) riêng — hãy thử trên TV bất cứ khi nào bạn thích:** [kho lưu trữ YmnTube TV](https://github.com/yashoncode/%6Deetube-tv) là nơi tập trung bản tải về, nhật ký thay đổi và báo lỗi riêng cho TV. Mục Cài đặt > Giới thiệu > Cài đặt lên TV của tôi hỗ trợ gửi tệp cài đặt thẳng từ điện thoại sang TV. Không vội đâu, cứ thử khi bạn rảnh nhé.
+- **Yêu thích YmnTube? Một ly cà phê giúp mình có thêm động lực thức khuya code tiếp, hoàn toàn tùy tâm:** `sudo brew coffee` trong Giới thiệu, [Buy me a coffee](https://buymeacoffee.com/yashwynth), hoặc UPI `yashwynth@slc` tại Ấn Độ. Cảm ơn vì từng ngôi sao, góp ý và lời chia sẻ của các bạn.
 
 ### Tính năng mới
 
@@ -378,12 +378,12 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @y4
 - Tùy biến bố cục cho từng trang riêng biệt: chọn kiểu hiển thị video cho Trang chủ, Kênh đăng ký, danh sách phát, trang kênh, tìm kiếm và Tiếp theo; mục Tùy chỉnh được chia gọn thành năm trang (#92).
 - Lưu danh sách phát của người khác vào trang Bạn (và đồng bộ vào thư viện tài khoản nếu đã đăng nhập), với mục *Danh sách phát đã lưu* và *Kênh đã ghim* nằm trên các thẻ kính bên dưới Lịch sử (#242).
 - Bổ sung độ phân giải 240p và 144p vào danh sách chất lượng mặc định cho Wi-Fi, dữ liệu di động và Shorts, rất hữu ích khi dùng gói cước dung lượng thấp (#244).
-- Cuối trang Giới thiệu có thêm thẻ MeeTube TV nghiêng theo cảm biến điện thoại, kèm nút *Cài đặt lên TV của tôi* và liên kết đến repo.
+- Cuối trang Giới thiệu có thêm thẻ YmnTube TV nghiêng theo cảm biến điện thoại, kèm nút *Cài đặt lên TV của tôi* và liên kết đến repo.
 - Các phân đoạn thẻ lọc trên Trang chủ nay có hiệu ứng đàn hồi dẻo (jelly): phồng nhẹ dưới ngón tay, giãn hướng về lựa chọn mới và nảy về chỗ cũ. Nhấn giữ và kéo thấu kính để lướt mượt qua toàn bộ thanh thẻ.
 
 ### Thay đổi
 
-- Tính năng *Cài đặt lên TV* tải MeeTube TV trực tiếp từ repo mới và hiển thị hướng dẫn đúng tên các menu trên TV.
+- Tính năng *Cài đặt lên TV* tải YmnTube TV trực tiếp từ repo mới và hiển thị hướng dẫn đúng tên các menu trên TV.
 - Các hàng trong mục *Tiếp theo* đồng bộ kiểu dáng với các danh sách khác: tiêu đề tối đa 3 dòng, 2 dòng thông tin chi tiết và nút menu ba chấm (#131).
 - Danh sách Chương (Chapters) ở chế độ dọc mở ngay trong bảng bên dưới video giống Bản chép lời, và chạm vào video vẫn điều khiển phát/tạm dừng bình thường (#238).
 - Các menu bám theo thao tác kéo xuống của ngón tay để đóng hoặc bật nảy trở lại khi thả tay.
@@ -398,7 +398,7 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @y4
 
 ### Lời cảm ơn
 
-Cảm ơn tất cả mọi người đã báo lỗi, thử nghiệm các bản dựng và giới thiệu MeeTube đến bạn bè.
+Cảm ơn tất cả mọi người đã báo lỗi, thử nghiệm các bản dựng và giới thiệu YmnTube đến bạn bè.
 
 ## 3.4.0 Bleach
 
@@ -407,12 +407,12 @@ Cảm ơn tất cả mọi người đã báo lỗi, thử nghiệm các bản d
 
 ### ✨ Điểm nổi bật
 
-- **Chế độ YouTube:** Chỉ một công tắc trong Cài đặt > Tùy chỉnh > Giao diện (Look) sẽ biến trải nghiệm MeeTube giống hệt YouTube. Thanh điều hướng dưới cùng nằm phẳng sát mép đáy trên nền kính mờ, Tìm kiếm chuyển lên thanh trên cùng, thẻ lọc Trang chủ chuyển thành tab chữ và các thẻ video có góc vuông sắc nét hơn.
+- **Chế độ YouTube:** Chỉ một công tắc trong Cài đặt > Tùy chỉnh > Giao diện (Look) sẽ biến trải nghiệm YmnTube giống hệt YouTube. Thanh điều hướng dưới cùng nằm phẳng sát mép đáy trên nền kính mờ, Tìm kiếm chuyển lên thanh trên cùng, thẻ lọc Trang chủ chuyển thành tab chữ và các thẻ video có góc vuông sắc nét hơn.
 - **Màu nhấn tùy ý:** Chọn *Màu tùy chỉnh* bằng bộ chọn màu đầy đủ (sắc độ, độ bão hòa, độ sáng, 16 màu chọn nhanh hoặc nhập mã hex), toàn bộ ứng dụng sẽ đổi tông theo màu bạn chọn.
 - **Làm mới giao diện Cài đặt:** Các mục Cài đặt nằm trên các thẻ kính phân nhóm với 7 kiểu thẻ khác nhau để lựa chọn, chuyển trang có hiệu ứng kính mờ vào/ra và trang Tùy chỉnh bổ sung thêm hình minh họa trực quan cho nhiều tùy chọn.
 - **Nội dung Thịnh hành/Hype (Hyped):** Bảng xếp hạng của YouTube trong mục Khám phá (hoặc đặt làm một tab trên thanh điều hướng dưới), hiển thị thứ hạng trực tiếp trên ảnh thu nhỏ mỗi video và thẻ *Hype video này* bên cạnh phần bình luận trên trang xem video.
 - **Thông báo video mới:** Video mới từ các kênh bạn đăng ký sẽ hiện trên thanh thông báo điện thoại, hoạt động cả khi có hoặc không đăng nhập tài khoản. Tắt trong Cài đặt > Chung > Thông báo video mới (#220).
-- **Tiếng Ba Lan và tiếng Bồ Đào Nha (Brazil):** MeeTube đã được dịch trọn vẹn 100% mọi màn hình và cài đặt sang hai ngôn ngữ này.
+- **Tiếng Ba Lan và tiếng Bồ Đào Nha (Brazil):** YmnTube đã được dịch trọn vẹn 100% mọi màn hình và cài đặt sang hai ngôn ngữ này.
 - **Nâng cấp trải nghiệm lõi:** Khi tua trên thanh thời gian sẽ hiển thị khung hình thực ở đúng chất lượng của video, biểu đồ *Đoạn được xem lại nhiều nhất (Most replayed)* nổi lên phía trên thanh tua và có phản hồi rung nhẹ khi chạm vào thanh điều hướng dưới.
 
 ### Tính năng mới
@@ -448,17 +448,17 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @m0
 
 ### ✨ Điểm nổi bật
 
-- **Bài đăng cộng đồng (Community posts):** Trang kênh bổ sung tab *Bài đăng*. Bạn có thể thích bài viết, bình luận và trả lời bình luận trực tiếp trong MeeTube với số lượng cập nhật tức thì kèm hiệu ứng nảy khi thích.
+- **Bài đăng cộng đồng (Community posts):** Trang kênh bổ sung tab *Bài đăng*. Bạn có thể thích bài viết, bình luận và trả lời bình luận trực tiếp trong YmnTube với số lượng cập nhật tức thì kèm hiệu ứng nảy khi thích.
 - **Trò chuyện trực tiếp (Live chat) trên livestream:** Tương tác trực tiếp qua khung nhập bình luận thực thụ, chọn tài khoản Google để chat (kèm ảnh đại diện) và xem trọn vẹn lịch sử luồng Live chat ngay khi mở.
-- **Hiệu chỉnh tai nghe AutoEq:** Tìm kiếm gần 9.000 cấu hình tai nghe từ cơ sở dữ liệu AutoEq ngay trong Equalizer để MeeTube tinh chỉnh âm thanh chuẩn xác cho đúng mẫu tai nghe của bạn và lưu ngoại tuyến.
-- **Thông báo cập nhật:** Khi MeeTube có phiên bản mới, thông báo sẽ hiện ngay trên thanh trạng thái ngay cả khi ứng dụng đang đóng. Tắt trong Cài đặt > Giới thiệu > Thông báo cập nhật.
+- **Hiệu chỉnh tai nghe AutoEq:** Tìm kiếm gần 9.000 cấu hình tai nghe từ cơ sở dữ liệu AutoEq ngay trong Equalizer để YmnTube tinh chỉnh âm thanh chuẩn xác cho đúng mẫu tai nghe của bạn và lưu ngoại tuyến.
+- **Thông báo cập nhật:** Khi YmnTube có phiên bản mới, thông báo sẽ hiện ngay trên thanh trạng thái ngay cả khi ứng dụng đang đóng. Tắt trong Cài đặt > Giới thiệu > Thông báo cập nhật.
 
 ### Tính năng mới
 
 - Tài khoản web dùng để trò chuyện và bình luận bài đăng được xếp vào một tab riêng trong bảng Tài khoản, tách biệt với tài khoản chính; nút *Đăng nhập* đổi tên thành *Thêm tài khoản*.
 - Bảng màu nhấn (Accent colour palette): chọn màu chủ đạo cho ứng dụng từ 8 dải màu chuyển sắc trong Tùy chỉnh; thanh tiến trình của trình phát và Shorts cũng đổi màu theo.
 - Chạm đúp để tua hiển thị viên thuốc kính nảy cộng dồn `+10`, `+20`, `+30` theo số lần chạm. Mục Tùy chỉnh > Viên thuốc tua (Seek pill) cho phép quay lại hiệu ứng gợn sóng cổ điển.
-- Cài đặt > Bộ nhớ hiển thị dung lượng trống của điện thoại, dung lượng MeeTube đang chiếm dụng và cho phép xóa bộ nhớ đệm (cache) chỉ bằng một chạm mà vẫn giữ nguyên các tệp đã tải xuống.
+- Cài đặt > Bộ nhớ hiển thị dung lượng trống của điện thoại, dung lượng YmnTube đang chiếm dụng và cho phép xóa bộ nhớ đệm (cache) chỉ bằng một chạm mà vẫn giữ nguyên các tệp đã tải xuống.
 - Các thẻ Mix và danh sách phát hiển thị dạng chồng thẻ xếp lớp phía trên ảnh thu nhỏ.
 - Nhãn thời lượng video hiển thị thêm biểu tượng sóng radio cho Mix và nốt nhạc cho video âm nhạc. Tắt trong Tùy chỉnh > Biểu tượng trên nhãn thời gian.
 - Chế độ Ambient khi xoay ngang: phần dải viền hai bên của các video không lấp đầy màn hình sẽ phát sáng theo màu video.
@@ -499,7 +499,7 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @Is
 
 - **Tự động phát trên Trang chủ:** Thẻ video nằm giữa bảng tin sẽ tự động phát tắt tiếng ngay trong khung ảnh thu nhỏ, kèm nút bật/tắt tiếng, phụ đề và đếm ngược. Chọn *Chỉ Wi-Fi*, *Luôn luôn* hoặc *Tắt* trong Cài đặt > Phát lại.
 - **Tải xuống thông minh:** Trang Cài đặt > Tải xuống mới. Chọn thư mục lưu và chất lượng mặc định để tải nhanh chỉ với một chạm, hoặc bật tự động tải video mới từ những kênh và danh sách phát bạn chọn (#202, #203).
-- **Dolby Atmos:** Khi video có luồng âm thanh Dolby Atmos hoặc 5.1 và điện thoại của bạn giải mã được, MeeTube sẽ ưu tiên phát thay cho âm thanh stereo. Bật mặc định và có thể tắt trong Cài đặt > Âm thanh.
+- **Dolby Atmos:** Khi video có luồng âm thanh Dolby Atmos hoặc 5.1 và điện thoại của bạn giải mã được, YmnTube sẽ ưu tiên phát thay cho âm thanh stereo. Bật mặc định và có thể tắt trong Cài đặt > Âm thanh.
 - **Tự chọn nút kéo thanh tua:** Thay thế chấm tròn trên thanh tua của trình phát bằng bất kỳ hình ảnh nào từ điện thoại trong Tùy chỉnh > Nút kéo thanh tua (Seek bar thumb). Hỗ trợ cả ảnh động GIF và WebP.
 - **Thanh phân đoạn kiểu iOS:** Thẻ lọc Trang chủ, bộ lọc tìm kiếm và mục Tiếp theo nằm trong thanh phân đoạn kính mờ với viên thuốc đàn hồi có thể kéo trượt qua lại. Mục Tùy chỉnh > Kiểu thẻ lọc (Chips style) cho phép quay lại kiểu thẻ cũ.
 
@@ -509,11 +509,11 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @Is
 - Thêm nút *Video khác* ngay trong cụm điều khiển toàn màn hình (#196).
 - Các kiểu trình phát thu nhỏ trong Tùy chỉnh: Mặc định (chụm hai ngón để phóng to/thu nhỏ), Tối giản, Tối giản 2 hoặc Tắt. Trình phát cũng nằm yên tại đúng vị trí bạn thả tay (#188).
 - Cho phép gỡ bỏ tab Trang chủ khỏi thanh điều hướng dưới cùng (#213).
-- Cài đặt > Cài đặt lên TV hỗ trợ đưa MeeTube TV lên Android TV, Google TV hoặc Fire TV trực tiếp từ điện thoại kèm hướng dẫn từng bước.
+- Cài đặt > Cài đặt lên TV hỗ trợ đưa YmnTube TV lên Android TV, Google TV hoặc Fire TV trực tiếp từ điện thoại kèm hướng dẫn từng bước.
 - Công tắc Phản hồi xúc giác (Haptics) trong Cài đặt > Ứng dụng để tắt toàn bộ hiệu ứng rung.
 - Các công tắc trong Tùy chỉnh để ẩn nút Truyền (Cast) và dải thẻ chủ đề trên Trang chủ.
 - Mục *Sudo brew coffee* trong Giới thiệu hỏi khu vực của bạn: hiển thị UPI cho Ấn Độ và Buy Me a Coffee cho các quốc gia khác.
-- MeeTube hỗ trợ tiếng Nga nhờ đóng góp của @MAKAKAIglitch (#194).
+- YmnTube hỗ trợ tiếng Nga nhờ đóng góp của @MAKAKAIglitch (#194).
 
 ### Thay đổi
 
@@ -549,9 +549,9 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @Kr
 - Tắt mặc định tính năng *Âm lượng ổn định* (Stable volume) để bạn nghe đúng chất âm gốc của YouTube thay vì luồng âm thanh đã bị nén.
 - Âm lượng trình phát hỗ trợ khuếch đại lên đến 200%.
 
-### 📺 Trải nghiệm MeeTube TV
+### 📺 Trải nghiệm YmnTube TV
 
-Thiết kế kính mờ đặc trưng của MeeTube đã có mặt trên Android TV và Google TV (bản beta). Tải về [MeeTube TV 0.0.1 Beta](https://github.com/yashoncode/meetube/releases/tag/tv-v0.0.1-beta), dùng thử trên TV của bạn và chia sẻ cảm nhận bằng cách [mở issue](https://github.com/yashoncode/meetube/issues/new/choose) (chọn mục MeeTube TV) hoặc bình luận trong [Thảo luận (Discussions)](https://github.com/yashoncode/meetube/discussions).
+Thiết kế kính mờ đặc trưng của YmnTube đã có mặt trên Android TV và Google TV (bản beta). Tải về [YmnTube TV 0.0.1 Beta](https://github.com/yashoncode/%6Deetube/releases/tag/tv-v0.0.1-beta), dùng thử trên TV của bạn và chia sẻ cảm nhận bằng cách [mở issue](https://github.com/yashoncode/%6Deetube/issues/new/choose) (chọn mục YmnTube TV) hoặc bình luận trong [Thảo luận (Discussions)](https://github.com/yashoncode/%6Deetube/discussions).
 
 ### Tính năng mới
 
@@ -560,7 +560,7 @@ Thiết kế kính mờ đặc trưng của MeeTube đã có mặt trên Android
 - Nhấn giữ một kênh trên dải Kênh đăng ký để mở menu của kênh, và chạm lại vào kênh đang chọn để quay về *Tất cả* (#87).
 - Kiểu nút trình phát trong Tùy chỉnh: *Trong suốt*, *Kính mờ* hoặc *Tối giản* chỉ hiện biểu tượng trần giống YouTube.
 - Tùy chọn ẩn/hiện *Tên ứng dụng trên thanh trên cùng* trong Tùy chỉnh: tắt đi sẽ chỉ giữ lại biểu tượng.
-- MeeTube hỗ trợ tiếng Ả Rập đầy đủ trên mọi màn hình và cài đặt, kèm nhiều chỉnh sửa cho bản dịch tiếng Ả Rập hiện có (#69).
+- YmnTube hỗ trợ tiếng Ả Rập đầy đủ trên mọi màn hình và cài đặt, kèm nhiều chỉnh sửa cho bản dịch tiếng Ả Rập hiện có (#69).
 
 ### Thay đổi
 
@@ -594,7 +594,7 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @Ha
 
 ### Tính năng mới
 
-- Trải nghiệm ngay [MeeTube TV](https://github.com/yashoncode/meetube/releases/tag/tv-v0.0.1-beta) trên TV của bạn (bản beta trong mục Releases).
+- Trải nghiệm ngay [YmnTube TV](https://github.com/yashoncode/%6Deetube/releases/tag/tv-v0.0.1-beta) trên TV của bạn (bản beta trong mục Releases).
 - Khi xoay ngang điện thoại, phần mô tả mở thành một thẻ nằm bên cạnh video đang tiếp tục phát.
 - Chạm vào tiêu đề video ở chế độ toàn màn hình để mở nhanh mô tả (#164).
 - Chạm vào tên kênh trong phần mô tả để mở thẳng trang kênh, loại bỏ nút *Video* thừa (#160).
@@ -612,7 +612,7 @@ Cảm ơn mọi người đã báo lỗi, và trong bản này xin cảm ơn @Ha
 - Trang Tùy chỉnh hiển thị minh họa trực quan bằng hình ảnh cho các lựa chọn và công tắc.
 - Các ô Shorts được bo tròn góc đồng bộ ở mọi nơi.
 - Giao diện Sáng: ánh sáng tab và hiệu ứng mở ứng dụng dùng tông đỏ, nút Tài khoản và Cài đặt sáng rõ hơn, thẻ Bình luận trong suốt và tắt mặc định chế độ Ambient trừ khi bạn tự bật.
-- Màn hình truyền phát (Cast) cập nhật tên thành *MeeTube TV / SmartTube TV* ở mọi vị trí trước đây chỉ ghi SmartTube.
+- Màn hình truyền phát (Cast) cập nhật tên thành *YmnTube TV / SmartTube TV* ở mọi vị trí trước đây chỉ ghi SmartTube.
 - Bỏ bóng đổ bên dưới các thẻ lọc của mục Tiếp theo.
 
 ### Sửa lỗi
@@ -692,7 +692,7 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 ### Sắp ra mắt
 
-**MeeTube cho TV.**
+**YmnTube cho TV.**
 
 ## 3.2.3 Mirage
 
@@ -738,21 +738,21 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 | Issue | Yêu cầu | Trong bản 3.2.3 |
 | :-- | :-- | :-- |
-| [#85](https://github.com/yashoncode/meetube/issues/85) | Chất lượng 4K, 2K và 60 fps trên mọi điện thoại | Liệt kê cả các mức bộ giải mã chưa chắc chắn |
-| [#114](https://github.com/yashoncode/meetube/issues/114) | Mang vòng xoay tải kính mờ trở lại | Bộ chọn vòng xoay với kiểu Kính mờ và nhiều mẫu mới |
-| [#117](https://github.com/yashoncode/meetube/issues/117) | Mép Shorts chuyển mờ mượt hơn | Hẹp hơn một nửa, dịu hai đầu, bám theo Short phóng to |
-| [#118](https://github.com/yashoncode/meetube/issues/118) | Thanh điều hướng vừa vặn ở màn hình ngang | Căn giữa, rộng tối đa 480dp |
-| [#120](https://github.com/yashoncode/meetube/issues/120) | Tắt âm thanh khi làm mới | Tắt mặc định, có công tắc bật trong Tùy chỉnh |
-| [#121](https://github.com/yashoncode/meetube/issues/121) | Hiện nút điều khiển khi phát từ bên ngoài | Hiện lên khi bấm phát từ tai nghe, màn hình khóa và thông báo |
-| [#122](https://github.com/yashoncode/meetube/issues/122) | Ẩn mục Tiếp theo phải ẩn sạch hoàn toàn | Không còn tiêu đề, hàng chờ hay thẻ lọc |
-| [#123](https://github.com/yashoncode/meetube/issues/123) | Thẻ Tiếp theo toàn màn hình gọn hơn | Thẻ tự co giãn theo kích thước nội dung |
-| [#124](https://github.com/yashoncode/meetube/issues/124) | Nút khóa kính có thể di chuyển | Nút khóa kính trên trình phát, kéo đi mọi nơi |
-| [#125](https://github.com/yashoncode/meetube/issues/125) | Trình phát thu nhỏ trượt xuống cùng thanh dưới | Tự trượt theo thanh dưới ở Trang chủ, Tìm kiếm và trang kênh |
-| [#127](https://github.com/yashoncode/meetube/issues/127) | Trạng thái khóa hiển thị rõ ràng | Viên thuốc *"Đã khóa · chạm để mở"* kèm ổ khóa đóng |
-| [#129](https://github.com/yashoncode/meetube/issues/129) | Vuốt chỉnh độ sáng tuyến tính | Vuốt đến giữa là 50% độ sáng |
-| [#130](https://github.com/yashoncode/meetube/issues/130) | Hành động mới khi nhấn giữ thanh dưới | Gợi ý kính mở nhanh mục Tùy chỉnh tab |
-| [#132](https://github.com/yashoncode/meetube/issues/132) | Ẩn vạch đỏ đã xem | Thêm công tắc trong Tùy chỉnh |
-| [#134](https://github.com/yashoncode/meetube/issues/134) | Tự động cuộn trong Shorts | Phát lại hoặc tự trượt sang Short tiếp theo khi hết video |
+| [#85](https://github.com/yashoncode/%6Deetube/issues/85) | Chất lượng 4K, 2K và 60 fps trên mọi điện thoại | Liệt kê cả các mức bộ giải mã chưa chắc chắn |
+| [#114](https://github.com/yashoncode/%6Deetube/issues/114) | Mang vòng xoay tải kính mờ trở lại | Bộ chọn vòng xoay với kiểu Kính mờ và nhiều mẫu mới |
+| [#117](https://github.com/yashoncode/%6Deetube/issues/117) | Mép Shorts chuyển mờ mượt hơn | Hẹp hơn một nửa, dịu hai đầu, bám theo Short phóng to |
+| [#118](https://github.com/yashoncode/%6Deetube/issues/118) | Thanh điều hướng vừa vặn ở màn hình ngang | Căn giữa, rộng tối đa 480dp |
+| [#120](https://github.com/yashoncode/%6Deetube/issues/120) | Tắt âm thanh khi làm mới | Tắt mặc định, có công tắc bật trong Tùy chỉnh |
+| [#121](https://github.com/yashoncode/%6Deetube/issues/121) | Hiện nút điều khiển khi phát từ bên ngoài | Hiện lên khi bấm phát từ tai nghe, màn hình khóa và thông báo |
+| [#122](https://github.com/yashoncode/%6Deetube/issues/122) | Ẩn mục Tiếp theo phải ẩn sạch hoàn toàn | Không còn tiêu đề, hàng chờ hay thẻ lọc |
+| [#123](https://github.com/yashoncode/%6Deetube/issues/123) | Thẻ Tiếp theo toàn màn hình gọn hơn | Thẻ tự co giãn theo kích thước nội dung |
+| [#124](https://github.com/yashoncode/%6Deetube/issues/124) | Nút khóa kính có thể di chuyển | Nút khóa kính trên trình phát, kéo đi mọi nơi |
+| [#125](https://github.com/yashoncode/%6Deetube/issues/125) | Trình phát thu nhỏ trượt xuống cùng thanh dưới | Tự trượt theo thanh dưới ở Trang chủ, Tìm kiếm và trang kênh |
+| [#127](https://github.com/yashoncode/%6Deetube/issues/127) | Trạng thái khóa hiển thị rõ ràng | Viên thuốc *"Đã khóa · chạm để mở"* kèm ổ khóa đóng |
+| [#129](https://github.com/yashoncode/%6Deetube/issues/129) | Vuốt chỉnh độ sáng tuyến tính | Vuốt đến giữa là 50% độ sáng |
+| [#130](https://github.com/yashoncode/%6Deetube/issues/130) | Hành động mới khi nhấn giữ thanh dưới | Gợi ý kính mở nhanh mục Tùy chỉnh tab |
+| [#132](https://github.com/yashoncode/%6Deetube/issues/132) | Ẩn vạch đỏ đã xem | Thêm công tắc trong Tùy chỉnh |
+| [#134](https://github.com/yashoncode/%6Deetube/issues/134) | Tự động cuộn trong Shorts | Phát lại hoặc tự trượt sang Short tiếp theo khi hết video |
 
 ## 3.2.1 Sublime
 
@@ -767,7 +767,7 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 - **Mới đối với bạn và Tiếp tục xem.** Thêm hai thẻ lọc cho mục Tiếp theo giúp phân tách các video bạn chưa từng xem và các video bạn đang xem dở (#104, #105).
 - **Tùy chọn Hình trong hình khi thoát ứng dụng.** Khi tắt Cài đặt > Phát lại > Hình trong hình, thoát ứng dụng lúc video đang chạy sẽ chuyển sang phát âm thanh nền. Bạn vẫn mở được Hình trong hình thủ công từ menu trình phát (#103).
 - **Shorts trong Lịch sử.** Lịch sử lưu cả các Shorts bạn đã xem; chạm vào sẽ mở lại trong trình phát Shorts nối tiếp với các Shorts đã xem khác.
-- **Nhắc nhở nghỉ ngơi.** Sau 30 phút lướt Shorts liên tục, MeeTube sẽ nhẹ nhàng gợi ý bạn nghỉ mắt.
+- **Nhắc nhở nghỉ ngơi.** Sau 30 phút lướt Shorts liên tục, YmnTube sẽ nhẹ nhàng gợi ý bạn nghỉ mắt.
 - **Quy trình dựng mở hoàn toàn.** Mục Giới thiệu và README dẫn thẳng tới quy trình build công khai tạo ra từng bản phát hành.
 
 ### 🛠️ Thay đổi
@@ -781,29 +781,29 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 ### 🐛 Sửa lỗi
 
-- **Tua video không còn làm đứt phát** khi dùng luồng SABR; nếu SABR gặp lỗi, MeeTube tự chuyển sang DASH ngay tại đúng đoạn đang phát thay vì dừng hẳn (#109).
+- **Tua video không còn làm đứt phát** khi dùng luồng SABR; nếu SABR gặp lỗi, YmnTube tự chuyển sang DASH ngay tại đúng đoạn đang phát thay vì dừng hẳn (#109).
 - **Chạm vào một kênh trong danh sách Kênh** không còn thay thế toàn bộ danh sách bằng video tải lên của kênh đó khiến nhấn Quay lại vẫn bị kẹt (#84).
 - **Loại bỏ dải trống phía trên bảng Lời bài hát và Bản chép lời.** Tay nắm kéo của bảng nằm sát ngay dưới video trở lại.
 
 ## 3.2.0 Rebirth
 
-> **MeTube chính thức đổi tên thành MeeTube: tải video lên tới 4K, hiệu ứng GlowFlow khắp ứng dụng**<br>
+> **MeTube chính thức đổi tên thành YmnTube: tải video lên tới 4K, hiệu ứng GlowFlow khắp ứng dụng**<br>
 > 📅 2026-10-28 · đóng các issue #47, #71, #74, #75, #76, #77, #90, #91, #94, #98, #99 và #101
 
-### 📣 MeTube nay là MeeTube
+### 📣 MeTube nay là YmnTube
 
-- **Tên mới, ứng dụng mới.** MeTube tái sinh dưới tên gọi MeeTube với mã định danh ứng dụng mới (`io.yash.meetube`). Android nhận diện đây là một ứng dụng độc lập, nên **MeeTube sẽ cài đặt song song bên cạnh MeTube** thay vì ghi đè cập nhật.
-- **Cài đặt MeeTube, sau đó gỡ MeTube cũ.** Bạn chỉ cần đăng nhập lại và thiết lập tùy chọn một lần trong MeeTube; bản cũ vẫn giữ nguyên dữ liệu riêng và sẽ không còn nhận cập nhật nữa.
-- **Các tệp đã tải cũ vẫn giữ nguyên vị trí** trong `Movies/MeTube` và `Music/MeTube`. Lượt tải mới sẽ lưu vào `Movies/MeeTube` và `Music/MeeTube`.
-- **Biểu tượng mặc định mới.** Trái tim đỏ trên nền trắng là biểu tượng mới của MeeTube. Mẫu trái tim vẽ tay cũ vẫn được giữ lại dưới tên *Fantasy* cùng mẫu *Classic* trong Cài đặt > Tùy chỉnh > Biểu tượng ứng dụng.
+- **Tên mới, ứng dụng mới.** MeTube tái sinh dưới tên gọi YmnTube với mã định danh ứng dụng mới (`io.yash.ymntube`). Android nhận diện đây là một ứng dụng độc lập, nên **YmnTube sẽ cài đặt song song bên cạnh MeTube** thay vì ghi đè cập nhật.
+- **Cài đặt YmnTube, sau đó gỡ MeTube cũ.** Bạn chỉ cần đăng nhập lại và thiết lập tùy chọn một lần trong YmnTube; bản cũ vẫn giữ nguyên dữ liệu riêng và sẽ không còn nhận cập nhật nữa.
+- **Các tệp đã tải cũ vẫn giữ nguyên vị trí** trong `Movies/MeTube` và `Music/MeTube`. Lượt tải mới sẽ lưu vào `Movies/YmnTube` và `Music/YmnTube`.
+- **Biểu tượng mặc định mới.** Trái tim đỏ trên nền trắng là biểu tượng mới của YmnTube. Mẫu trái tim vẽ tay cũ vẫn được giữ lại dưới tên *Fantasy* cùng mẫu *Classic* trong Cài đặt > Tùy chỉnh > Biểu tượng ứng dụng.
 
 ### ✨ Tính năng mới
 
-- **Tải video lên tới 4K.** Lưu video ở độ phân giải 1440p và 4K bên cạnh mức tối đa 1080p trước đây. Do YouTube chỉ cung cấp mức này ở định dạng VP9, MeeTube sẽ tải luồng video VP9 và âm thanh Opus tốt nhất rồi ghép thành tệp WebM ngay trên máy bạn. Từ 1080p trở xuống vẫn giữ định dạng MP4 (#94).
+- **Tải video lên tới 4K.** Lưu video ở độ phân giải 1440p và 4K bên cạnh mức tối đa 1080p trước đây. Do YouTube chỉ cung cấp mức này ở định dạng VP9, YmnTube sẽ tải luồng video VP9 và âm thanh Opus tốt nhất rồi ghép thành tệp WebM ngay trên máy bạn. Từ 1080p trở xuống vẫn giữ định dạng MP4 (#94).
 - **Lưu tệp tải xuống ở nơi bạn muốn.** Chọn thư mục bất kỳ trên điện thoại trong Cài đặt, hoặc nhấn giữ nút *Tải xuống* trên trang xem video. Nếu thư mục mất quyền ghi, ứng dụng tự động lưu về thư mục mặc định (#75).
 - **Mở trong thư mục.** Menu của tệp tải xuống thêm nút mở thẳng thư mục chứa tệp bằng trình quản lý tệp.
 - **GlowFlow — ánh sáng chuyển động cùng bạn.** Ánh sáng lan tỏa khắp ứng dụng:
-  - **Ánh sáng tab (Tab glow):** Vầng sáng dịu phía sau tab đang chọn, trượt mượt sang tab mới và đổi màu khi chuyển. Chọn *Trắng*, *Màu theo tab* (mỗi tab một màu riêng) hoặc *Màu nhấn* (đỏ MeeTube) trong Cài đặt > Tùy chỉnh > Ánh sáng tab, hoặc tắt đi (#47).
+  - **Ánh sáng tab (Tab glow):** Vầng sáng dịu phía sau tab đang chọn, trượt mượt sang tab mới và đổi màu khi chuyển. Chọn *Trắng*, *Màu theo tab* (mỗi tab một màu riêng) hoặc *Màu nhấn* (đỏ YmnTube) trong Cài đặt > Tùy chỉnh > Ánh sáng tab, hoặc tắt đi (#47).
   - **Ánh sáng tiến trình (Progress glow):** Phần đã phát của mọi thanh tiến trình đều phát sáng ở đầu nút và bo tròn: thanh tua trình phát, vạch đã xem trên thẻ, trình phát thu nhỏ và Shorts. Tắt trong Cài đặt > Tùy chỉnh > Ánh sáng tiến trình.
   - **Bộ đếm chạy số:** Số lượt trên Shorts chạy tăng dần từ 0 ở lần hiển thị đầu tiên.
 - **Vuốt trượt trên thanh điều hướng dưới.** Trượt ngón tay dọc theo thanh: thấu kính kính mờ bám theo kèm rung nhẹ qua từng tab, thả tay ở tab nào sẽ mở tab đó (#90).
@@ -839,18 +839,18 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 | Issue | Yêu cầu | Trong bản 3.2.0 |
 | :-- | :-- | :-- |
-| [#47](https://github.com/yashoncode/meetube/issues/47) | Vầng sáng màu trên tab đang chọn | Ánh sáng tab: Trắng, Màu theo tab hoặc Màu nhấn |
-| [#71](https://github.com/yashoncode/meetube/issues/71) | Vuốt ngang xóa ở trang Lịch sử | Vuốt thẻ để gỡ khỏi lịch sử |
-| [#74](https://github.com/yashoncode/meetube/issues/74) | Thẻ chủ đề khi đang xem video | Thẻ *Tất cả* và *Từ kênh này* ở mục Tiếp theo |
-| [#75](https://github.com/yashoncode/meetube/issues/75) | Nhấn giữ nút Tải xuống để lưu vào bộ nhớ máy | Nhấn giữ để chọn thư mục lưu |
-| [#76](https://github.com/yashoncode/meetube/issues/76) | Tùy biến các nút trình phát | Ẩn hoặc hiện từng nút trên trình phát |
-| [#77](https://github.com/yashoncode/meetube/issues/77) | Vòng xoay tải kính mờ | Vòng cung trắng trên nền kính mờ |
-| [#90](https://github.com/yashoncode/meetube/issues/90) | Thanh điều hướng tốt hơn | Kéo dọc thanh để chuyển tab |
-| [#91](https://github.com/yashoncode/meetube/issues/91) | Làm mới hiện khung thẻ khi đang dùng bố cục Danh sách | Dùng khung chờ dạng hàng ngang cho bố cục Danh sách |
-| [#94](https://github.com/yashoncode/meetube/issues/94) | Tải video 4K | Hỗ trợ tải 1440p và 4K |
-| [#98](https://github.com/yashoncode/meetube/issues/98) | Khóa trình phát | Nút khóa ở chế độ toàn màn hình |
-| [#99](https://github.com/yashoncode/meetube/issues/99) | Hiệu ứng phóng to trình phát thu nhỏ | Bung từ đúng thẻ, không kéo giãn hình |
-| [#101](https://github.com/yashoncode/meetube/issues/101) | Hiện nút điều khiển khi bị tạm dừng từ ngoài | Tự hiện điều khiển mỗi khi có tác nhân ngoài tạm dừng |
+| [#47](https://github.com/yashoncode/%6Deetube/issues/47) | Vầng sáng màu trên tab đang chọn | Ánh sáng tab: Trắng, Màu theo tab hoặc Màu nhấn |
+| [#71](https://github.com/yashoncode/%6Deetube/issues/71) | Vuốt ngang xóa ở trang Lịch sử | Vuốt thẻ để gỡ khỏi lịch sử |
+| [#74](https://github.com/yashoncode/%6Deetube/issues/74) | Thẻ chủ đề khi đang xem video | Thẻ *Tất cả* và *Từ kênh này* ở mục Tiếp theo |
+| [#75](https://github.com/yashoncode/%6Deetube/issues/75) | Nhấn giữ nút Tải xuống để lưu vào bộ nhớ máy | Nhấn giữ để chọn thư mục lưu |
+| [#76](https://github.com/yashoncode/%6Deetube/issues/76) | Tùy biến các nút trình phát | Ẩn hoặc hiện từng nút trên trình phát |
+| [#77](https://github.com/yashoncode/%6Deetube/issues/77) | Vòng xoay tải kính mờ | Vòng cung trắng trên nền kính mờ |
+| [#90](https://github.com/yashoncode/%6Deetube/issues/90) | Thanh điều hướng tốt hơn | Kéo dọc thanh để chuyển tab |
+| [#91](https://github.com/yashoncode/%6Deetube/issues/91) | Làm mới hiện khung thẻ khi đang dùng bố cục Danh sách | Dùng khung chờ dạng hàng ngang cho bố cục Danh sách |
+| [#94](https://github.com/yashoncode/%6Deetube/issues/94) | Tải video 4K | Hỗ trợ tải 1440p và 4K |
+| [#98](https://github.com/yashoncode/%6Deetube/issues/98) | Khóa trình phát | Nút khóa ở chế độ toàn màn hình |
+| [#99](https://github.com/yashoncode/%6Deetube/issues/99) | Hiệu ứng phóng to trình phát thu nhỏ | Bung từ đúng thẻ, không kéo giãn hình |
+| [#101](https://github.com/yashoncode/%6Deetube/issues/101) | Hiện nút điều khiển khi bị tạm dừng từ ngoài | Tự hiện điều khiển mỗi khi có tác nhân ngoài tạm dừng |
 
 ## 3.1.8 Lora
 
@@ -892,32 +892,32 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 | Issue | Yêu cầu | Trong bản 3.1.8 |
 | :-- | :-- | :-- |
-| [#46](https://github.com/yashoncode/meetube/issues/46) | Thanh dưới Liquid Glass kèm tùy chỉnh hiệu ứng | Thấu kính kính trượt giữa các tab kèm công tắc riêng |
-| [#55](https://github.com/yashoncode/meetube/issues/55) | Thu phóng trong trình phát video | Chụm tay thu phóng lên tới 5x ở mọi chế độ |
-| [#73](https://github.com/yashoncode/meetube/issues/73) | Viền đỏ cho kênh đang livestream | Vòng viền phát sáng ở mọi nơi kênh xuất hiện |
-| [#78](https://github.com/yashoncode/meetube/issues/78) | Thao tác bình luận giống YouTube | Chạm xem trả lời, chạm đúp để thích |
-| [#79](https://github.com/yashoncode/meetube/issues/79) | Thẻ Trang chủ cá nhân hóa | Thẻ lọc cho các kênh bạn xem nhiều nhất |
-| [#80](https://github.com/yashoncode/meetube/issues/80) | Mất nút trình phát dạng kính | Thêm công tắc *Nút trình phát kính mờ* |
-| [#81](https://github.com/yashoncode/meetube/issues/81) | Tên tab thanh dưới bị lệch dòng | Rút gọn vừa vặn trên một dòng |
-| [#82](https://github.com/yashoncode/meetube/issues/82) | Hiển thị video dạng danh sách | Tùy chọn Bố cục video: Thẻ hoặc Danh sách |
-| [#83](https://github.com/yashoncode/meetube/issues/83) | Livestream vừa kết thúc chỉ hiện Thử lại | Phát lại bình thường từ đầu |
-| [#86](https://github.com/yashoncode/meetube/issues/86) | Nhấn Quay lại từ một kênh bị văng về Trang chủ | Quay về *Tất cả* trước khi ra Trang chủ |
+| [#46](https://github.com/yashoncode/%6Deetube/issues/46) | Thanh dưới Liquid Glass kèm tùy chỉnh hiệu ứng | Thấu kính kính trượt giữa các tab kèm công tắc riêng |
+| [#55](https://github.com/yashoncode/%6Deetube/issues/55) | Thu phóng trong trình phát video | Chụm tay thu phóng lên tới 5x ở mọi chế độ |
+| [#73](https://github.com/yashoncode/%6Deetube/issues/73) | Viền đỏ cho kênh đang livestream | Vòng viền phát sáng ở mọi nơi kênh xuất hiện |
+| [#78](https://github.com/yashoncode/%6Deetube/issues/78) | Thao tác bình luận giống YouTube | Chạm xem trả lời, chạm đúp để thích |
+| [#79](https://github.com/yashoncode/%6Deetube/issues/79) | Thẻ Trang chủ cá nhân hóa | Thẻ lọc cho các kênh bạn xem nhiều nhất |
+| [#80](https://github.com/yashoncode/%6Deetube/issues/80) | Mất nút trình phát dạng kính | Thêm công tắc *Nút trình phát kính mờ* |
+| [#81](https://github.com/yashoncode/%6Deetube/issues/81) | Tên tab thanh dưới bị lệch dòng | Rút gọn vừa vặn trên một dòng |
+| [#82](https://github.com/yashoncode/%6Deetube/issues/82) | Hiển thị video dạng danh sách | Tùy chọn Bố cục video: Thẻ hoặc Danh sách |
+| [#83](https://github.com/yashoncode/%6Deetube/issues/83) | Livestream vừa kết thúc chỉ hiện Thử lại | Phát lại bình thường từ đầu |
+| [#86](https://github.com/yashoncode/%6Deetube/issues/86) | Nhấn Quay lại từ một kênh bị văng về Trang chủ | Quay về *Tất cả* trước khi ra Trang chủ |
 
 ## 3.1.7 Clozone
 
 > **Sắp xếp thanh công cụ theo ý bạn, trò chuyện trực tiếp bên cạnh video, chia sẻ tại đúng giây đang xem**<br>
 > 📅 2026-10-26 · đóng các issue #31, #32, #33, #37, #42, #54, #63, #65, #66, #67 và #68
 
-### 💌 Thích MeeTube? Có thể bạn bè bạn cũng sẽ thích đấy!
+### 💌 Thích YmnTube? Có thể bạn bè bạn cũng sẽ thích đấy!
 
-- **Có quen ai vẫn phải ngồi xem hết quảng cáo không?** Nếu MeeTube đã giúp bạn né được dù chỉ một quảng cáo không thể bỏ qua trong tuần này, hẳn ngoài kia vẫn có một người bạn, đứa em họ hay mẹ của bạn đang phải ngồi xem trọn vẹn từng giây quảng cáo như thể đang ở năm 2015 vậy. Hãy gửi cho họ [liên kết tải ứng dụng](https://github.com/yashoncode/meetube/releases/latest) nhé. Hoặc giữ bí mật hưởng thụ một mình cũng được — còn tụi mình thì cứ ở đây nhấn F5 đếm lượt tải mỗi 5 phút thôi, hoàn toàn ổn cả mà!
+- **Có quen ai vẫn phải ngồi xem hết quảng cáo không?** Nếu YmnTube đã giúp bạn né được dù chỉ một quảng cáo không thể bỏ qua trong tuần này, hẳn ngoài kia vẫn có một người bạn, đứa em họ hay mẹ của bạn đang phải ngồi xem trọn vẹn từng giây quảng cáo như thể đang ở năm 2015 vậy. Hãy gửi cho họ [liên kết tải ứng dụng](https://github.com/yashoncode/%6Deetube/releases/latest) nhé. Hoặc giữ bí mật hưởng thụ một mình cũng được — còn tụi mình thì cứ ở đây nhấn F5 đếm lượt tải mỗi 5 phút thôi, hoàn toàn ổn cả mà!
 
 ### ✨ Tính năng mới
 
 - **Kéo thả sắp xếp thanh công cụ.** Cài đặt > Tùy chỉnh > Tab hiển thị các mục của bạn dưới dạng chồng thẻ kèm bản xem trước nhỏ phía trên. Nhấn giữ một thẻ hoặc nắm vào tay cầm để trượt sắp xếp: Tìm kiếm và hai tab tùy chọn có thể đổi chỗ giữa Trang chủ và Bạn theo đúng bản xem trước. Kéo mục Tìm kiếm lên trên sẽ đưa nút kính lúp lên thanh trên cùng cạnh nút Truyền (Cast) giống YouTube. Chạm vào từng tab để đổi nội dung hiển thị (#31).
 - **Trò chuyện trực tiếp (Live chat) bên cạnh video.** Ở chế độ dọc, khung chat nằm gọn dưới video thay vì đè lên hình. Khi xoay ngang toàn màn hình, nút chat trên viên thuốc điều khiển mở khung trò chuyện thành một thẻ bên phải và video tự dịch sang trái nhường chỗ. Bình luận ở màn hình ngang cũng dùng chung khung thẻ này (#32).
 - **Chia sẻ tại đúng giây đang xem.** Chạm nút *Chia sẻ* để gửi liên kết như bình thường; nhấn giữ nút *Chia sẻ* để gửi liên kết kèm mốc thời gian hiện tại giúp bạn bè mở đúng ngay đoạn hay nhất (#68).
-- **Chạm vào thời gian để xem thời lượng còn lại.** Bộ đếm thời gian trên trình phát chuyển đổi qua lại giữa thời gian đã phát và thời gian còn lại, và MeeTube ghi nhớ lựa chọn của bạn (#67).
+- **Chạm vào thời gian để xem thời lượng còn lại.** Bộ đếm thời gian trên trình phát chuyển đổi qua lại giữa thời gian đã phát và thời gian còn lại, và YmnTube ghi nhớ lựa chọn của bạn (#67).
 - **Nhấn giữ video trong mục Tiếp theo để mở menu.** Đầy đủ các hành động như ngoài Trang chủ: thêm vào hàng đợi, lưu vào danh sách phát, chia sẻ, v.v. (#66).
 - **Vuốt xóa video khỏi danh sách phát của bạn.** Áp dụng cho cả danh sách *Xem sau*. Lỡ tay xóa nhầm? Nhấn *Hoàn tác* để khôi phục (#65).
 - **Tắt tiếng, tìm kiếm và tải xuống trên Shorts**, bố trí gọn ở góc trên bên phải như YouTube. Trạng thái tắt tiếng giữ nguyên xuyên suốt khi chuyển qua các Short cho tới khi bạn bật lại.
@@ -939,24 +939,24 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 - **Lịch sử hiển thị đầy đủ các Shorts bạn đã xem.** Trước đây nếu bạn chủ yếu xem Shorts, trang Lịch sử trông như bị trống.
 - **Tab đưa lên thanh điều hướng luôn hiển thị.** Trước đây tắt một mục trong trang Bạn khiến nó biến mất luôn trên thanh dưới; nay đặt tab lên thanh dưới sẽ tự bật lại mục đó (#54).
-- **Lỗi bộ giải mã nhất thời không còn hạ chất lượng vĩnh viễn.** Khi máy không khởi chạy được một video ở chất lượng cao, MeeTube từng hạ về 1080p cho mọi video về sau; nay chỉ riêng video lỗi đó hạ chất lượng. Cảm ơn dự án NewTube vì bản vá này.
+- **Lỗi bộ giải mã nhất thời không còn hạ chất lượng vĩnh viễn.** Khi máy không khởi chạy được một video ở chất lượng cao, YmnTube từng hạ về 1080p cho mọi video về sau; nay chỉ riêng video lỗi đó hạ chất lượng. Cảm ơn dự án NewTube vì bản vá này.
 - **Vuốt thu nhỏ trình phát từ trang Tìm kiếm** không còn trượt lọt xuống dưới thanh điều hướng và bị nhảy giật.
 
 ### ✅ Các vấn đề đã giải quyết
 
 | Issue | Yêu cầu | Trong bản 3.1.7 |
 | :-- | :-- | :-- |
-| [#31](https://github.com/yashoncode/meetube/issues/31) | Nút tìm kiếm trên thanh trên cùng | Kéo Tìm kiếm lên đặt ở thanh trên cùng |
-| [#32](https://github.com/yashoncode/meetube/issues/32) | Live chat khó nhìn và thiếu ở chế độ ngang | Chat nằm dưới video (dọc) hoặc thành thẻ bên cạnh (ngang) |
-| [#33](https://github.com/yashoncode/meetube/issues/33) | Xem mô tả của Shorts | Chạm vào tiêu đề Short |
-| [#37](https://github.com/yashoncode/meetube/issues/37) | Thanh dưới tự ẩn giống YouTube | Tự ẩn khi cuộn xuống |
-| [#42](https://github.com/yashoncode/meetube/issues/42) | Nội dung Shorts không khớp ứng dụng YouTube | Ưu tiên Shorts từ Trang chủ tài khoản của bạn |
-| [#54](https://github.com/yashoncode/meetube/issues/54) | Kênh đăng ký bị mất khỏi thanh dưới | Tab đã đưa lên thanh luôn hiển thị |
-| [#63](https://github.com/yashoncode/meetube/issues/63) | Nhãn HDR cạnh chất lượng | Luồng HDR hiển thị kèm chữ HDR |
-| [#65](https://github.com/yashoncode/meetube/issues/65) | Vuốt để xóa khỏi danh sách phát | Vuốt bỏ ra ngoài, kèm nút Hoàn tác |
-| [#66](https://github.com/yashoncode/meetube/issues/66) | Nhấn giữ video để mở menu | Nhấn giữ bất kỳ video nào trong mục Tiếp theo |
-| [#67](https://github.com/yashoncode/meetube/issues/67) | Hiển thị thời gian còn lại | Chạm vào bộ đếm thời gian để chuyển đổi |
-| [#68](https://github.com/yashoncode/meetube/issues/68) | Chia sẻ kèm mốc thời gian | Nhấn giữ nút Chia sẻ |
+| [#31](https://github.com/yashoncode/%6Deetube/issues/31) | Nút tìm kiếm trên thanh trên cùng | Kéo Tìm kiếm lên đặt ở thanh trên cùng |
+| [#32](https://github.com/yashoncode/%6Deetube/issues/32) | Live chat khó nhìn và thiếu ở chế độ ngang | Chat nằm dưới video (dọc) hoặc thành thẻ bên cạnh (ngang) |
+| [#33](https://github.com/yashoncode/%6Deetube/issues/33) | Xem mô tả của Shorts | Chạm vào tiêu đề Short |
+| [#37](https://github.com/yashoncode/%6Deetube/issues/37) | Thanh dưới tự ẩn giống YouTube | Tự ẩn khi cuộn xuống |
+| [#42](https://github.com/yashoncode/%6Deetube/issues/42) | Nội dung Shorts không khớp ứng dụng YouTube | Ưu tiên Shorts từ Trang chủ tài khoản của bạn |
+| [#54](https://github.com/yashoncode/%6Deetube/issues/54) | Kênh đăng ký bị mất khỏi thanh dưới | Tab đã đưa lên thanh luôn hiển thị |
+| [#63](https://github.com/yashoncode/%6Deetube/issues/63) | Nhãn HDR cạnh chất lượng | Luồng HDR hiển thị kèm chữ HDR |
+| [#65](https://github.com/yashoncode/%6Deetube/issues/65) | Vuốt để xóa khỏi danh sách phát | Vuốt bỏ ra ngoài, kèm nút Hoàn tác |
+| [#66](https://github.com/yashoncode/%6Deetube/issues/66) | Nhấn giữ video để mở menu | Nhấn giữ bất kỳ video nào trong mục Tiếp theo |
+| [#67](https://github.com/yashoncode/%6Deetube/issues/67) | Hiển thị thời gian còn lại | Chạm vào bộ đếm thời gian để chuyển đổi |
+| [#68](https://github.com/yashoncode/%6Deetube/issues/68) | Chia sẻ kèm mốc thời gian | Nhấn giữ nút Chia sẻ |
 
 ## 3.1.5 Orizon
 
@@ -965,7 +965,7 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 ### 📣 Sắp có tên gọi mới
 
-- **MeTube sẽ sớm đổi tên mới.** Ứng dụng, toàn bộ tính năng và cài đặt của bạn vẫn giữ nguyên, các bản cập nhật vẫn ra đều đặn như hiện tại. Tụi mình muốn cùng bạn chọn tên mới: hãy chia sẻ ý tưởng và bình chọn tại [GitHub Discussions](https://github.com/yashoncode/meetube/discussions).
+- **MeTube sẽ sớm đổi tên mới.** Ứng dụng, toàn bộ tính năng và cài đặt của bạn vẫn giữ nguyên, các bản cập nhật vẫn ra đều đặn như hiện tại. Tụi mình muốn cùng bạn chọn tên mới: hãy chia sẻ ý tưởng và bình chọn tại [GitHub Discussions](https://github.com/yashoncode/%6Deetube/discussions).
 
 ### ✨ Tính năng mới
 
@@ -994,26 +994,26 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 | Issue | Yêu cầu | Trong bản 3.1.5 |
 | :-- | :-- | :-- |
-| [#24](https://github.com/yashoncode/meetube/issues/24) | Bảng Video khác vuốt lên trong toàn màn hình | Vuốt lên ở màn hình ngang để xem hàng video Tiếp theo |
-| [#34](https://github.com/yashoncode/meetube/issues/34) | Sửa trình phát thu nhỏ | Một chạm mở lại, các nút tự động ẩn |
-| [#35](https://github.com/yashoncode/meetube/issues/35) | Hỗ trợ video HDR | Công tắc Video HDR trong Cài đặt > Trình phát |
-| [#36](https://github.com/yashoncode/meetube/issues/36) | Vuốt lên xem chi tiết dưới video cao | Khung video thu nhỏ trước rồi trang mới cuộn |
-| [#38](https://github.com/yashoncode/meetube/issues/38) | Hình trong hình hiển thị cả ứng dụng | Chỉ nổi khung hình video và không còn văng khi thoát |
-| [#41](https://github.com/yashoncode/meetube/issues/41) | Tiêu đề video thỉnh thoảng bị thiếu | Tự động điền bổ sung các tiêu đề bị thiếu |
-| [#45](https://github.com/yashoncode/meetube/issues/45) | Thích Shorts không cập nhật số đếm | Số lượt thích tăng giảm theo thao tác của bạn |
-| [#50](https://github.com/yashoncode/meetube/issues/50) | Tab kênh bị nhảy về đầu trang | Từng tab ghi nhớ vị trí cuộn riêng |
-| [#56](https://github.com/yashoncode/meetube/issues/56) | Trang chủ kẹt ở màn hình chờ tải | Khung chờ luôn nhường chỗ ngay khi có video |
-| [#57](https://github.com/yashoncode/meetube/issues/57) | Shorts biến thành video thường khi xoay ngang | Giữ nguyên giao diện Shorts ở mọi hướng xoay |
-| [#58](https://github.com/yashoncode/meetube/issues/58) | Chọn 1080p nhưng lại phát 240p | Phát đúng chất lượng gần nhất với lựa chọn |
+| [#24](https://github.com/yashoncode/%6Deetube/issues/24) | Bảng Video khác vuốt lên trong toàn màn hình | Vuốt lên ở màn hình ngang để xem hàng video Tiếp theo |
+| [#34](https://github.com/yashoncode/%6Deetube/issues/34) | Sửa trình phát thu nhỏ | Một chạm mở lại, các nút tự động ẩn |
+| [#35](https://github.com/yashoncode/%6Deetube/issues/35) | Hỗ trợ video HDR | Công tắc Video HDR trong Cài đặt > Trình phát |
+| [#36](https://github.com/yashoncode/%6Deetube/issues/36) | Vuốt lên xem chi tiết dưới video cao | Khung video thu nhỏ trước rồi trang mới cuộn |
+| [#38](https://github.com/yashoncode/%6Deetube/issues/38) | Hình trong hình hiển thị cả ứng dụng | Chỉ nổi khung hình video và không còn văng khi thoát |
+| [#41](https://github.com/yashoncode/%6Deetube/issues/41) | Tiêu đề video thỉnh thoảng bị thiếu | Tự động điền bổ sung các tiêu đề bị thiếu |
+| [#45](https://github.com/yashoncode/%6Deetube/issues/45) | Thích Shorts không cập nhật số đếm | Số lượt thích tăng giảm theo thao tác của bạn |
+| [#50](https://github.com/yashoncode/%6Deetube/issues/50) | Tab kênh bị nhảy về đầu trang | Từng tab ghi nhớ vị trí cuộn riêng |
+| [#56](https://github.com/yashoncode/%6Deetube/issues/56) | Trang chủ kẹt ở màn hình chờ tải | Khung chờ luôn nhường chỗ ngay khi có video |
+| [#57](https://github.com/yashoncode/%6Deetube/issues/57) | Shorts biến thành video thường khi xoay ngang | Giữ nguyên giao diện Shorts ở mọi hướng xoay |
+| [#58](https://github.com/yashoncode/%6Deetube/issues/58) | Chọn 1080p nhưng lại phát 240p | Phát đúng chất lượng gần nhất với lựa chọn |
 
 ## 3.1.1 Spectre
 
-> **MeeTube trên Android TV, chất lượng riêng cho Shorts, tối ưu cho máy tính bảng**<br>
+> **YmnTube trên Android TV, chất lượng riêng cho Shorts, tối ưu cho máy tính bảng**<br>
 > 📅 2026-10-22 · đóng các issue #21, #25, #26, #27, #28, #29 và #30
 
 ### ✨ Tính năng mới
 
-- **MeeTube trên Android TV và TV Box.** Cài lên TV, mở từ màn hình chính của TV và điều khiển trọn vẹn chỉ bằng remote. Vòng viền trắng hiển thị rõ vị trí bạn đang chọn ở mọi màn hình. Ở Trang chủ, bấm Lên từ hàng đầu tiên để lên các thẻ chủ đề và bấm Quay lại để xuống thanh điều hướng dưới. Trong trình phát, nút OK để phát/tạm dừng, Trái/Phải để tua, Lên/Xuống để hiện cụm điều khiển và Quay lại để ẩn trước khi thoát video. Trong Shorts, bấm Lên/Xuống để chuyển Short. Đây chính là giao diện MeeTube quen thuộc trên điện thoại, khác với giao diện TV của SmartTube (#21).
+- **YmnTube trên Android TV và TV Box.** Cài lên TV, mở từ màn hình chính của TV và điều khiển trọn vẹn chỉ bằng remote. Vòng viền trắng hiển thị rõ vị trí bạn đang chọn ở mọi màn hình. Ở Trang chủ, bấm Lên từ hàng đầu tiên để lên các thẻ chủ đề và bấm Quay lại để xuống thanh điều hướng dưới. Trong trình phát, nút OK để phát/tạm dừng, Trái/Phải để tua, Lên/Xuống để hiện cụm điều khiển và Quay lại để ẩn trước khi thoát video. Trong Shorts, bấm Lên/Xuống để chuyển Short. Đây chính là giao diện YmnTube quen thuộc trên điện thoại, khác với giao diện TV của SmartTube (#21).
 - **Chất lượng mặc định riêng cho Shorts.** Cài đặt > Chất lượng video thêm dòng *Shorts* bên cạnh *Wi-Fi* và *Dữ liệu di động*, giúp bạn tiết kiệm dung lượng khi lướt Shorts mà vẫn giữ độ nét cao cho video thường, hoặc ngược lại (#26).
 
 ### 🛠️ Thay đổi
@@ -1032,13 +1032,13 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 | Issue | Yêu cầu | Trong bản 3.1.1 |
 | :-- | :-- | :-- |
-| [#21](https://github.com/yashoncode/meetube/issues/21) | Dùng MeeTube bằng điều khiển TV | Biểu tượng trên màn hình chính TV và điều hướng bằng remote khắp mọi nơi |
-| [#25](https://github.com/yashoncode/meetube/issues/25) | Shorts bị kéo giãn trên máy tính bảng | Máy tính bảng hiển thị trọn Short khi thu phóng đặt Mặc định |
-| [#26](https://github.com/yashoncode/meetube/issues/26) | Thiết lập chất lượng riêng cho Shorts | Thêm dòng *Shorts* trong Cài đặt > Chất lượng video |
-| [#27](https://github.com/yashoncode/meetube/issues/27) | Bình luận Shorts không mở hết cỡ | Bình luận chiếm 2/3 màn hình |
-| [#28](https://github.com/yashoncode/meetube/issues/28) | Giật nhẹ khi mở tùy chọn video | Video tiếp tục phát mượt mà |
-| [#29](https://github.com/yashoncode/meetube/issues/29) | Nút toàn màn hình thoáng hơn | Nút trong suốt kèm viền tối |
-| [#30](https://github.com/yashoncode/meetube/issues/30) | Bảng lời bài hát đè lên trình phát thu nhỏ | Tự đóng các bảng đang mở khi thu nhỏ trình phát |
+| [#21](https://github.com/yashoncode/%6Deetube/issues/21) | Dùng YmnTube bằng điều khiển TV | Biểu tượng trên màn hình chính TV và điều hướng bằng remote khắp mọi nơi |
+| [#25](https://github.com/yashoncode/%6Deetube/issues/25) | Shorts bị kéo giãn trên máy tính bảng | Máy tính bảng hiển thị trọn Short khi thu phóng đặt Mặc định |
+| [#26](https://github.com/yashoncode/%6Deetube/issues/26) | Thiết lập chất lượng riêng cho Shorts | Thêm dòng *Shorts* trong Cài đặt > Chất lượng video |
+| [#27](https://github.com/yashoncode/%6Deetube/issues/27) | Bình luận Shorts không mở hết cỡ | Bình luận chiếm 2/3 màn hình |
+| [#28](https://github.com/yashoncode/%6Deetube/issues/28) | Giật nhẹ khi mở tùy chọn video | Video tiếp tục phát mượt mà |
+| [#29](https://github.com/yashoncode/%6Deetube/issues/29) | Nút toàn màn hình thoáng hơn | Nút trong suốt kèm viền tối |
+| [#30](https://github.com/yashoncode/%6Deetube/issues/30) | Bảng lời bài hát đè lên trình phát thu nhỏ | Tự đóng các bảng đang mở khi thu nhỏ trình phát |
 
 ## 3.1.0 DoomsSlay
 
@@ -1047,7 +1047,7 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 ### ✨ Tính năng mới
 
-- **Thích, bình luận và chia sẻ ngay trong toàn màn hình.** Một viên thuốc kính mờ nhỏ gọn dưới thanh tua (ở cả toàn màn hình ngang và dọc) tích hợp nút thích, không thích, bình luận, tải xuống và chia sẻ, đồng bộ trạng thái với trang xem video. Mũi tên cạnh nút toàn màn hình giúp ẩn thanh này đi và MeeTube ghi nhớ lựa chọn của bạn (#9).
+- **Thích, bình luận và chia sẻ ngay trong toàn màn hình.** Một viên thuốc kính mờ nhỏ gọn dưới thanh tua (ở cả toàn màn hình ngang và dọc) tích hợp nút thích, không thích, bình luận, tải xuống và chia sẻ, đồng bộ trạng thái với trang xem video. Mũi tên cạnh nút toàn màn hình giúp ẩn thanh này đi và YmnTube ghi nhớ lựa chọn của bạn (#9).
 - **Khung trình phát tự co giãn theo đúng tỷ lệ video.** Video vuông hay video dọc không còn bị nhốt trong khung 16:9 kèm hai vạch đen hai bên. Khung hình tự động khớp theo video (tối đa 2/3 màn hình) để tiêu đề và các nút thao tác luôn nằm trong tầm mắt (#13).
 - **Kính mờ thời gian thực phủ trên trình phát.** Bảng cài đặt và các bảng chọn mở trên video (chất lượng tải, lặp lại, thu phóng, lưu vào danh sách phát) làm mờ trực tiếp khung hình video đang phát thay vì chụp một ảnh tĩnh đóng băng. Hỗ trợ từ Android 12 trở lên (#17).
 - **Lướt Shorts nhanh hơn.** Short tiếp theo bắt đầu nạp ngay trong lúc video cũ trượt đi và được giữ sẵn bộ đệm trong khi video hiện tại phát lặp lại. Tốc độ bắt đầu phát Short mới nhanh hơn khoảng 1/3, không còn vòng xoay đỏ che màn hình hay hiện tượng nhảy khựng từ ảnh bìa sang video.
@@ -1067,8 +1067,8 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 ### 🐛 Sửa lỗi
 
 - **Khung chờ màu xám trên Trang chủ từng che mất các video đã tải xong** trong vài giây trên máy yếu và nháy lại khi thoát Shorts — nay mờ biến mất gọn gàng một lần duy nhất (#20).
-- **Mục Video của tôi từng trông như bị lỗi nếu chỉ có video riêng tư hoặc không công khai.** Do YouTube không trả về các video này cho phiên đăng nhập của MeeTube (chỉ hiển thị video công khai), trang trống nay giải thích rõ điều này thay vì chỉ ghi *"Chưa có gì để hiển thị"* (#19).
-- **Không còn bị đứng hình và tua ngược ở mốc 1 phút.** Khi YouTube từ chối phiên phát ở giây thứ 60, phần video đã đệm vẫn tiếp tục phát trong lúc MeeTube âm thầm lấy đường dẫn mới cho cùng luồng phát đó.
+- **Mục Video của tôi từng trông như bị lỗi nếu chỉ có video riêng tư hoặc không công khai.** Do YouTube không trả về các video này cho phiên đăng nhập của YmnTube (chỉ hiển thị video công khai), trang trống nay giải thích rõ điều này thay vì chỉ ghi *"Chưa có gì để hiển thị"* (#19).
+- **Không còn bị đứng hình và tua ngược ở mốc 1 phút.** Khi YouTube từ chối phiên phát ở giây thứ 60, phần video đã đệm vẫn tiếp tục phát trong lúc YmnTube âm thầm lấy đường dẫn mới cho cùng luồng phát đó.
 - **Nút Quay lại bài trước hoạt động chuẩn ngay cả khi bật SponsorBlock.** Bấm lần hai sẽ quay về đúng video trước đó kể cả khi SponsorBlock vừa bỏ qua đoạn mở đầu, và phát tiếp tại đúng chỗ bạn đã xem dở.
 - **Ứng dụng mở lại được trên Android 7.0.**
 - **Chế độ toàn màn hình trên Android 11:** thanh điều hướng cử chỉ không còn bị kẹt lại trên màn hình.
@@ -1081,20 +1081,20 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 | Issue | Yêu cầu | Trong bản 3.1.0 |
 | :-- | :-- | :-- |
-| [#9](https://github.com/yashoncode/meetube/issues/9) | Nút thích, bình luận và chia sẻ trong trình phát | Viên thuốc thao tác kính mờ dưới thanh tua toàn màn hình |
-| [#13](https://github.com/yashoncode/meetube/issues/13) | Khung video vừa vặn theo video | Khung video tự co giãn theo tỷ lệ video |
-| [#17](https://github.com/yashoncode/meetube/issues/17) | Kính mờ trên bảng cài đặt của trình phát | Kính mờ thời gian thực cho mọi bảng mở trên video |
-| [#19](https://github.com/yashoncode/meetube/issues/19) | Mục Video của tôi không hiện video đã tải lên | Giải thích rõ lý do thiếu video riêng tư và không công khai |
-| [#20](https://github.com/yashoncode/meetube/issues/20) | Khung chờ bị kẹt che Trang chủ lúc mở | Khung chờ tự ẩn đi ngay khi video tải xong |
+| [#9](https://github.com/yashoncode/%6Deetube/issues/9) | Nút thích, bình luận và chia sẻ trong trình phát | Viên thuốc thao tác kính mờ dưới thanh tua toàn màn hình |
+| [#13](https://github.com/yashoncode/%6Deetube/issues/13) | Khung video vừa vặn theo video | Khung video tự co giãn theo tỷ lệ video |
+| [#17](https://github.com/yashoncode/%6Deetube/issues/17) | Kính mờ trên bảng cài đặt của trình phát | Kính mờ thời gian thực cho mọi bảng mở trên video |
+| [#19](https://github.com/yashoncode/%6Deetube/issues/19) | Mục Video của tôi không hiện video đã tải lên | Giải thích rõ lý do thiếu video riêng tư và không công khai |
+| [#20](https://github.com/yashoncode/%6Deetube/issues/20) | Khung chờ bị kẹt che Trang chủ lúc mở | Khung chờ tự ẩn đi ngay khi video tải xong |
 
 ## 3.0.5
 
-> **MeeTube hỗ trợ Tiếng Trung phồn thể, mục Shorts trên trang kênh, thẻ lọc tìm kiếm**<br>
+> **YmnTube hỗ trợ Tiếng Trung phồn thể, mục Shorts trên trang kênh, thẻ lọc tìm kiếm**<br>
 > 📅 2026-10-21
 
 ### ✨ Tính năng mới
 
-- **MeeTube bằng Tiếng Trung phồn thể (繁體中文).** Mọi màn hình điện thoại đều được dịch chuẩn cho Đài Loan nhờ [@Capricornus007](https://github.com/Capricornus007) (#14). Trang kênh cũng hiển thị các số liệu thống kê theo định dạng chữ của ngôn ngữ bạn dùng.
+- **YmnTube bằng Tiếng Trung phồn thể (繁體中文).** Mọi màn hình điện thoại đều được dịch chuẩn cho Đài Loan nhờ [@Capricornus007](https://github.com/Capricornus007) (#14). Trang kênh cũng hiển thị các số liệu thống kê theo định dạng chữ của ngôn ngữ bạn dùng.
 - **Tab Shorts trên trang kênh.** Giống YouTube: các ô hình cao xếp ba cột mỗi hàng kèm lượt xem trên từng ô. Chạm vào để mở trình phát Shorts và lướt xem toàn bộ Shorts của kênh. Những kênh chỉ đăng Shorts không còn bị hiển thị trang trắng nữa.
 - **Đăng ký ngay trên trang kênh.** Khi đã đăng nhập, phần đầu trang kênh có nút Đăng ký kèm hiệu ứng bung màu giống trang xem video và tùy chọn Hoàn tác.
 - **Thẻ lọc tìm kiếm.** Các thẻ *Tất cả*, *Video*, *Shorts*, *Trực tiếp* và *Mới tải lên gần đây* nằm ngay dưới thanh tìm kiếm giống YouTube giúp lọc kết quả chỉ bằng một chạm.
@@ -1133,7 +1133,7 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 ### ✨ Tính năng mới
 
 - **Tự chọn thanh điều hướng dưới cùng.** Trang chủ, Tìm kiếm và Bạn luôn giữ cố định; hai tab kẹp trước và sau Tìm kiếm do bạn tự chọn: *Shorts*, *Kênh đăng ký*, *Tải xuống*, *Lịch sử* hoặc *Không có*. Chỉnh trong Cài đặt › Tùy chỉnh › Tab. Nếu chọn trùng với tab bên kia, hai tab sẽ tự hoán đổi vị trí cho nhau. Kênh đăng ký nay đã quay trở lại thanh dưới cùng (#7).
-- **Biểu tượng thứ ba: MeeTube (Fantasy).** Trái tim đỏ với nút phát trắng trên nền gạch trắng, bên cạnh MeeTube (Mặc định) và MeeTube (Cổ điển). Danh sách hiển thị trực quan từng mẫu để bạn chọn.
+- **Biểu tượng thứ ba: YmnTube (Fantasy).** Trái tim đỏ với nút phát trắng trên nền gạch trắng, bên cạnh YmnTube (Mặc định) và YmnTube (Cổ điển). Danh sách hiển thị trực quan từng mẫu để bạn chọn.
 - **Biểu tượng đồng bộ mọi nơi.** Mẫu biểu tượng bạn chọn sẽ xuất hiện cả trên viên thuốc Trang chủ, màn hình chờ khởi động và bảng thông báo cập nhật chứ không chỉ riêng ngoài màn hình chính. Khi đổi biểu tượng sẽ có gợi ý Khởi động lại để áp dụng ngay.
 
 ### 🛠️ Thay đổi
@@ -1161,13 +1161,13 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 - **Chọn thời gian tua khi chạm đúp.** Cài đặt › Phát lại › Chạm đúp để tua: 3, 5, 10, 15 hoặc 30 giây.
 - **Biểu tượng ứng dụng mới.** Trái tim bóng bẩy kèm nút phát, xuất hiện trên màn hình chính, hiệu ứng khởi động và viên thuốc Trang chủ. Thích mẫu cũ hơn? Chọn Cài đặt › Tùy chỉnh › Biểu tượng ứng dụng › Cổ điển.
 - **Trang Tùy chỉnh riêng biệt.** Cài đặt › Tùy chỉnh gom các mục giao diện, biểu tượng, hiệu ứng kính, cỡ giao diện, màn hình khởi đầu, bố cục Trang chủ, tab, menu video, ảnh thu nhỏ và kiểu danh sách phát. Mục Chung giữ lại ngôn ngữ, quốc gia, tìm kiếm giọng nói và định dạng số.
-- **Cửa sổ nhắc cập nhật.** Khi có phiên bản mới, MeeTube hỏi một lần với lựa chọn *Cập nhật ngay* hoặc *Để sau*. Chọn *Để sau* sẽ nhắc lại vào ngày hôm sau; *Không hỏi lại* để tắt hẳn (Cài đặt › Giới thiệu › Nhắc cập nhật).
+- **Cửa sổ nhắc cập nhật.** Khi có phiên bản mới, YmnTube hỏi một lần với lựa chọn *Cập nhật ngay* hoặc *Để sau*. Chọn *Để sau* sẽ nhắc lại vào ngày hôm sau; *Không hỏi lại* để tắt hẳn (Cài đặt › Giới thiệu › Nhắc cập nhật).
 
 ### 🛠️ Thay đổi
 
 - Tiêu đề các nhóm trong Cài đặt và hộp thoại nhỏ hơn và chuyển màu đỏ để không bị nhầm là nút bấm.
 - Mục Tài khoản và Buy me a coffee được đưa ra khỏi đầu trang Cài đặt. Bạn có thể chuyển tài khoản từ tab Bạn; lời cảm ơn giữ lại ở cuối trang Giới thiệu.
-- Khi nâng cấp lên 2.9.9, lối tắt MeeTube ngoài màn hình chính sẽ bị gỡ một lần (do đổi tên mục khởi chạy để phục vụ tính năng đổi biểu tượng). Ứng dụng vẫn nằm nguyên trong ngăn kéo ứng dụng để bạn kéo ra ghim lại.
+- Khi nâng cấp lên 2.9.9, lối tắt YmnTube ngoài màn hình chính sẽ bị gỡ một lần (do đổi tên mục khởi chạy để phục vụ tính năng đổi biểu tượng). Ứng dụng vẫn nằm nguyên trong ngăn kéo ứng dụng để bạn kéo ra ghim lại.
 
 ### 🐛 Sửa lỗi
 
@@ -1184,7 +1184,7 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 ### ✨ Tính năng mới
 
-- **Bộ lọc trên Trang chủ.** Dải thẻ lọc Liquid Glass ở đầu Trang chủ gồm: *Tất cả*, *Âm nhạc*, *Trò chơi*, *Tin tức*, *Thể thao* và *Trực tiếp*. Dải thẻ tự trượt ẩn khi cuộn xuống; cuộn nhẹ lên sẽ thấy mũi tên nhỏ cạnh viên thuốc MeeTube để kéo ra lại.
+- **Bộ lọc trên Trang chủ.** Dải thẻ lọc Liquid Glass ở đầu Trang chủ gồm: *Tất cả*, *Âm nhạc*, *Trò chơi*, *Tin tức*, *Thể thao* và *Trực tiếp*. Dải thẻ tự trượt ẩn khi cuộn xuống; cuộn nhẹ lên sẽ thấy mũi tên nhỏ cạnh viên thuốc YmnTube để kéo ra lại.
 - **Trang chủ dạng Hàng ngang.** Cài đặt › Chung › Bố cục Trang chủ › Dạng hàng hiển thị Trang chủ kiểu SmartTube: mỗi chủ đề là một hàng có tiêu đề để cuộn ngang. Kiểu Bảng tin vẫn là mặc định.
 - **Dải kênh trên mục Kênh đăng ký.** Hàng ảnh đại diện các kênh bạn theo dõi nằm ngay đầu trang Kênh đăng ký. Chạm vào một kênh để lọc riêng video của kênh đó; chạm *Tất cả* để xem lại toàn bộ.
 - **Hẹn giờ tắt (Sleep timer).** Nằm trong cài đặt trình phát: tự động tạm dừng sau 10 đến 90 phút, hoặc khi hết video hiện tại.
@@ -1193,7 +1193,7 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 
 ### 🐛 Sửa lỗi
 
-- **Nhạc bị ngắt và ứng dụng bị đóng khi tắt màn hình.** MeeTube nay giữ kết nối mạng và trạng thái hoạt động trong lúc phát, đồng thời xin quyền chạy nền một lần — giúp vượt qua trình tiết kiệm pin khắt khe trên các máy như realme. Mục Cài đặt › Phát lại › *"Tiếp tục phát khi tắt màn hình"* hiển thị rõ trạng thái đã cấp quyền hay chưa.
+- **Nhạc bị ngắt và ứng dụng bị đóng khi tắt màn hình.** YmnTube nay giữ kết nối mạng và trạng thái hoạt động trong lúc phát, đồng thời xin quyền chạy nền một lần — giúp vượt qua trình tiết kiệm pin khắt khe trên các máy như realme. Mục Cài đặt › Phát lại › *"Tiếp tục phát khi tắt màn hình"* hiển thị rõ trạng thái đã cấp quyền hay chưa.
 
 ## 2.9.6
 
@@ -1214,7 +1214,7 @@ Cảm ơn mọi người đã báo lỗi, đặc biệt là @sushi1579, @AshUchi
 - **Nút tai nghe trên trình phát thu nhỏ.** Cả trình phát thu nhỏ trong ứng dụng lẫn cửa sổ nổi Hình trong hình đều có thêm nút tai nghe để chuyển nhanh sang chế độ chỉ nghe âm thanh.
 - **Công tắc phong cách iOS.** Các công tắc trong Cài đặt là dạng viên thuốc gọn gàng với nút gạt trắng hóa thành kính trong suốt khi trượt.
 - **Thanh tìm kiếm kính mờ trong Cài đặt.** Thanh *"Tìm kiếm cài đặt"* sử dụng chất liệu Liquid Glass để danh sách cuộn mượt bên dưới, đồng bộ theo thiết lập Liquid Glass của bạn.
-- **Buy me a coffee.** Nếu yêu thích MeeTube và muốn ủng hộ tác giả, liên kết ủng hộ được đặt trong Cài đặt kèm lời cảm ơn nhỏ ở cuối trang Giới thiệu.
+- **Buy me a coffee.** Nếu yêu thích YmnTube và muốn ủng hộ tác giả, liên kết ủng hộ được đặt trong Cài đặt kèm lời cảm ơn nhỏ ở cuối trang Giới thiệu.
 
 ### 🛠️ Thay đổi
 
@@ -1322,7 +1322,7 @@ Bảy bản sửa lỗi cuối cùng được kế thừa từ NewTube 1.15.1.
 
 ### 🐛 Sửa lỗi
 
-- **Hình trong hình mượt mà hơn.** MeeTube không còn gửi lại danh sách nút của cửa sổ mỗi khi video nạp đệm, khắc phục tình trạng giật khựng hiệu ứng thu nhỏ cửa sổ.
+- **Hình trong hình mượt mà hơn.** YmnTube không còn gửi lại danh sách nút của cửa sổ mỗi khi video nạp đệm, khắc phục tình trạng giật khựng hiệu ứng thu nhỏ cửa sổ.
 
 ## 2.5.1
 
@@ -1336,9 +1336,9 @@ Bảy bản sửa lỗi cuối cùng được kế thừa từ NewTube 1.15.1.
 
 ### 🐛 Sửa lỗi
 
-- **Không còn văng ứng dụng sau khi thoát Hình trong hình ở chất lượng cao.** Ở mức 1440p trở lên, MeeTube từng giữ tới 2 phút video đã xem trong RAM khiến máy có thể tràn bộ nhớ khi quay lại từ Hình trong hình. Bộ nhớ đệm video nay có mức trần nghiêm ngặt theo giới hạn ứng dụng; tua lùi quá 20 giây sẽ đọc lại từ bộ đệm ổ đĩa.
+- **Không còn văng ứng dụng sau khi thoát Hình trong hình ở chất lượng cao.** Ở mức 1440p trở lên, YmnTube từng giữ tới 2 phút video đã xem trong RAM khiến máy có thể tràn bộ nhớ khi quay lại từ Hình trong hình. Bộ nhớ đệm video nay có mức trần nghiêm ngặt theo giới hạn ứng dụng; tua lùi quá 20 giây sẽ đọc lại từ bộ đệm ổ đĩa.
 - **Cài đặt trong toàn màn hình.** Menu Cài đặt và *Thêm* không còn làm hiện lại thanh trạng thái và thanh điều hướng, cũng không hiện thêm bảng phẳng thứ hai bên cạnh bảng kính mờ.
-- **Tệp nhật ký chẩn đoán được đặt tên là `meetube-diagnostics`.**
+- **Tệp nhật ký chẩn đoán được đặt tên là `ymntube-diagnostics`.**
 
 ## 2.5.0
 
@@ -1349,19 +1349,19 @@ Bảy bản sửa lỗi cuối cùng được kế thừa từ NewTube 1.15.1.
 
 - **Đếm ngược video tiếp theo.** Khi video kết thúc, một thẻ nhỏ trên trình phát đếm ngược 10 giây trước khi chuyển sang video kế tiếp. Chạm *Phát ngay* để chuyển tức thì, *Phát lại* để xem lại hoặc *Hủy* để dừng chờ (tua ngược lại cũng tự hủy đếm ngược).
 - **Hiệu ứng bung màu khi thích hoặc đăng ký.** Một vòng tròn và tia màu tỏa ra từ nút bấm.
-- **Thanh trên cùng kính nổi.** Thanh ngang tràn màn hình biến mất: logo MeeTube cùng hai nút Truyền và Tìm kiếm nổi thành hai viên thuốc Liquid Glass giống thanh điều hướng.
-- **Hiển thị câu trích dẫn khi chạm vào logo MeeTube.** Hiện trong 3 giây, mỗi lần chạm mang lại một câu mới không lặp lại cho đến khi bạn đọc hết kho câu nói.
+- **Thanh trên cùng kính nổi.** Thanh ngang tràn màn hình biến mất: logo YmnTube cùng hai nút Truyền và Tìm kiếm nổi thành hai viên thuốc Liquid Glass giống thanh điều hướng.
+- **Hiển thị câu trích dẫn khi chạm vào logo YmnTube.** Hiện trong 3 giây, mỗi lần chạm mang lại một câu mới không lặp lại cho đến khi bạn đọc hết kho câu nói.
 - **Menu kính mờ.** Bảng cài đặt trình phát, menu *Thêm* và menu thẻ video phủ kính mờ trên bản làm mờ của nền phía sau trong khi phần trang xung quanh vẫn sắc nét.
 - **Cài đặt Liquid Glass.** Tắt đi trong Cài đặt → Chung để dùng nền làm mờ đơn giản giúp tiết kiệm pin hơn.
 - **Định dạng số đếm theo K và M.** Lượt xem và lượt thích hiển thị dạng `250K` và `12M` ngay cả khi điện thoại đặt ngôn ngữ Tiếng Anh (Ấn Độ). Nếu thích kiểu đếm *lakh* và *crore*, bạn có thể bật lại trong Cài đặt → Chung.
 
 ### 🛠️ Thay đổi
 
-- **Lướt Shorts nhanh hơn.** MeeTube tìm nạp trước cả Short thứ hai kế tiếp; nếu bạn vuốt sang một Short đang tải dở, trình phát sẽ phát tiếp từ phần đã đệm sẵn thay vì tải lại từ đầu. Ảnh thu nhỏ các video lân cận cũng tải ngay lập tức.
+- **Lướt Shorts nhanh hơn.** YmnTube tìm nạp trước cả Short thứ hai kế tiếp; nếu bạn vuốt sang một Short đang tải dở, trình phát sẽ phát tiếp từ phần đã đệm sẵn thay vì tải lại từ đầu. Ảnh thu nhỏ các video lân cận cũng tải ngay lập tức.
 - **Nút Đã đăng ký chuyển thành viên thuốc kính**, đồng bộ với các nút phía trên.
 - **Tiêu đề và lượt xem gộp thành một nút** để chạm mở nhanh phần mô tả.
 - **Thanh điều hướng nảy nhẹ** mỗi khi bạn chuyển tab.
-- **Tải xuống lưu vào `Movies/MeeTube` và `Music/MeeTube`.** Các tệp đã tải trước đây vẫn giữ nguyên vị trí cũ.
+- **Tải xuống lưu vào `Movies/YmnTube` và `Music/YmnTube`.** Các tệp đã tải trước đây vẫn giữ nguyên vị trí cũ.
 
 ## 2.0.2
 
@@ -1377,10 +1377,10 @@ Bảy bản sửa lỗi cuối cùng được kế thừa từ NewTube 1.15.1.
 
 ### 🛠️ Thay đổi
 
-- **Shorts khởi phát nhanh hơn.** Trong lúc bạn xem một Short, MeeTube tải trước những giây đầu của Short tiếp theo: gửi yêu cầu lấy Short mới ở giây thứ 0.3 (trước đây chờ tới 5 giây) và tải dữ liệu ngay khi video hiện tại đã đệm đủ 3 giây. Thử nghiệm thực tế cho thấy sau khoảng 3 giây, Short tiếp theo gần như phát ngay sau 0.5 giây khi bạn lướt tới.
+- **Shorts khởi phát nhanh hơn.** Trong lúc bạn xem một Short, YmnTube tải trước những giây đầu của Short tiếp theo: gửi yêu cầu lấy Short mới ở giây thứ 0.3 (trước đây chờ tới 5 giây) và tải dữ liệu ngay khi video hiện tại đã đệm đủ 3 giây. Thử nghiệm thực tế cho thấy sau khoảng 3 giây, Short tiếp theo gần như phát ngay sau 0.5 giây khi bạn lướt tới.
 - **Thanh tua to dày hơn khi kéo** kèm chấm tròn lớn giống YouTube.
 - **Nút thu nhỏ ở toàn màn hình** là nút tròn nhỏ dễ nhận diện trên mọi nền hình ảnh.
-- **Bỏ tiêu đề trang trên thanh trên cùng.** Chỉ giữ lại logo MeeTube, nút Truyền và Tìm kiếm.
+- **Bỏ tiêu đề trang trên thanh trên cùng.** Chỉ giữ lại logo YmnTube, nút Truyền và Tìm kiếm.
 - **Bình luận Shorts:** Kéo bảng bình luận xuống không còn lộ ra hình dạng video thường bên dưới, và Short phóng to trở lại toàn màn hình mượt mà cùng nhịp trượt xuống của bình luận.
 
 ## 2.0.1
@@ -1398,7 +1398,7 @@ Bảy bản sửa lỗi cuối cùng được kế thừa từ NewTube 1.15.1.
 
 ### 🛠️ Thay đổi
 
-- **Shorts đã xem sẽ không hiện lại.** MeeTube ghi nhớ 3.000 Shorts gần nhất trong 7 ngày xuyên suốt các lần tắt mở ứng dụng để luôn cấp video mới. Nếu cuộn qua 3 trang mà vẫn không có video mới nào, ứng dụng sẽ phát lại nội dung hiện có thay vì quay vòng tải mãi.
+- **Shorts đã xem sẽ không hiện lại.** YmnTube ghi nhớ 3.000 Shorts gần nhất trong 7 ngày xuyên suốt các lần tắt mở ứng dụng để luôn cấp video mới. Nếu cuộn qua 3 trang mà vẫn không có video mới nào, ứng dụng sẽ phát lại nội dung hiện có thay vì quay vòng tải mãi.
 - **Thanh tiến trình trên Shorts đã chuyển động.** Ở bản 2.0.0 thanh này bị đứng yên không chạy trong khi phát.
 
 ## 2.0.0
@@ -1430,7 +1430,7 @@ Bảy bản sửa lỗi cuối cùng được kế thừa từ NewTube 1.15.1.
 
 - **Shorts.** Thêm tab Shorts với lưới các thẻ dọc. Chạm vào để phát toàn màn hình; vuốt lên để chuyển Short tiếp theo và vuốt xuống để về video trước. Mỗi Short tự lặp lại cho tới khi bạn vuốt, trong lúc đó video tiếp theo đã được nạp sẵn. Các nút thích, không thích và chia sẻ nằm ở cạnh phải.
 - **Ánh sáng Ambient (Ambient glow).** Trên trang xem video, sắc màu từ khung hình đang phát lan tỏa dịu nhẹ phía dưới trình phát rồi tan vào nền trang và thay đổi theo từng cảnh phim.
-- **Biểu tượng MeeTube mới.** Chữ M bo tròn trên nền chuyển sắc từ san hô sang hồng tím kèm bong bóng kính nhỏ.
+- **Biểu tượng YmnTube mới.** Chữ M bo tròn trên nền chuyển sắc từ san hô sang hồng tím kèm bong bóng kính nhỏ.
 
 ### 🛠️ Thay đổi
 
@@ -1447,7 +1447,7 @@ Bảy bản sửa lỗi cuối cùng được kế thừa từ NewTube 1.15.1.
 
 - **Kính nổi (Floating glass).** Thanh điều hướng dưới cùng chuyển thành viên thuốc kính mờ nổi bên trên trang với hiệu ứng làm mờ thời gian thực những nội dung cuộn phía dưới. Từ Android 13 trở lên, mép thanh có hiệu ứng bẻ cong hình ảnh như thấu kính.
 - **Diện mạo mới.** Nền trang tối sâu hơn, màu nhấn đỏ, tiêu đề tab cỡ lớn, ảnh thu nhỏ bo góc cùng các nút và thẻ kính trên trang xem video.
-- **MeeTube.** Tên gọi mới và mã ứng dụng riêng giúp cài đặt song song bên cạnh NewTube. Các bản cập nhật phát hành tại `github.com/yashoncode/meetube`.
+- **YmnTube.** Tên gọi mới và mã ứng dụng riêng giúp cài đặt song song bên cạnh NewTube. Các bản cập nhật phát hành tại `github.com/yashoncode/%6Deetube`.
 
 ### 🛠️ Thay đổi
 

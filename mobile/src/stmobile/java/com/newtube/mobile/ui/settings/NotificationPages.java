@@ -22,9 +22,9 @@ import java.util.Map;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 
 /**
- * MEETUBE(issue #239): Settings > Notifications - new uploads on or off, how often they are checked,
+ * YmnTube(issue #239): Settings > Notifications - new uploads on or off, how often they are checked,
  * which channels ring (the same bell as beside Subscribed on a channel page), and what keeps the
- * checks running with MeeTube closed.
+ * checks running with YmnTube closed.
  */
 final class NotificationPages {
     private NotificationPages() {
@@ -108,7 +108,7 @@ final class NotificationPages {
                         return;
                     }
                     Map<String, String> muted = NewUploadsWorker.muted(context);
-                    // MEETUBE(issue #333): row 0 is "Select all", ticked while every channel is.
+                    // YmnTube(issue #333): row 0 is "Select all", ticked while every channel is.
                     List<String> ids = new ArrayList<>(offered.keySet());
                     ids.add(0, null);
                     List<CharSequence> names = new ArrayList<>(offered.values());

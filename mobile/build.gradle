@@ -48,7 +48,7 @@ abstract class CopyRenamedApks extends DefaultTask {
         builtArtifacts.elements.each { artifact ->
             def abi = artifact.filters.find { it.filterType.toString() == 'ABI' }?.identifier ?: 'universal'
             def version = (artifact.versionName ?: 'unknown').split(' ')[0] // without the code name
-            def outputFile = new File(outputDirectory, "MeeTube_${version}_${nameTag.get()}${abi}.apk")
+            def outputFile = new File(outputDirectory, "YmnTube_${version}_${nameTag.get()}${abi}.apk")
             Files.copy(new File(artifact.outputFile).toPath(), outputFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
         }
     }
@@ -271,14 +271,14 @@ android {
     }
 
     packagingOptions {
-        // MEETUBE(size): native libs go into the APK compressed (extracted at install), not stored
+        // YmnTube(size): native libs go into the APK compressed (extracted at install), not stored
         // raw: J2V8 alone is 32 MB raw and 9 MB compressed, so the arm64 APK drops from 62 MB to ~33.
         jniLibs {
             useLegacyPackaging = true
         }
     }
 
-    // MEETUBE(size): only the languages MeeTube itself is translated into. The libraries (Material,
+    // YmnTube(size): only the languages YmnTube itself is translated into. The libraries (Material,
     // AppCompat, media3) carry ~80 more, whose strings would sit next to English app text anyway.
     // A new translation adds its locale here.
     androidResources {
@@ -370,7 +370,7 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
     implementation 'androidx.annotation:annotation:' + annotationXVersion
-    implementation 'androidx.work:work-runtime:' + workVersion // MEETUBE(auto download): already common's, compiled against here
+    implementation 'androidx.work:work-runtime:' + workVersion // YmnTube(auto download): already common's, compiled against here
     implementation 'androidx.activity:activity:' + activityXVersion
     implementation 'androidx.lifecycle:lifecycle-runtime:' + liveDataVersion
     implementation 'androidx.recyclerview:recyclerview:' + recyclerviewXVersion // exoplayer 2.12.1 fix
@@ -418,7 +418,7 @@ dependencies {
     // (EXTENSION_RENDERER_MODE_ON), so it only plays what the phone can't. Built against media3
     // 1.9.0; its renderer implements every abstract method 1.10.1 has. Bump with media3.
     stmobileImplementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.9.0+1'
-    // MEETUBE(android auto, issue #253): CarMediaService's library session for the car.
+    // YmnTube(android auto, issue #253): CarMediaService's library session for the car.
     stmobileImplementation 'androidx.media3:media3-session:' + media3Version
     // Cronet leaf transport for the media path (H2/QUIC, like the legacy engine had): our copy of
     // media3's CronetDataSource (player/cronet) on the embedded Cronet engine that :sharedutils
@@ -461,7 +461,7 @@ dependencies {
     // :common module already declares for WebProxyDialog; the root build forces okhttpVersion.
     implementation 'com.squareup.okhttp3:okhttp:' + okhttpVersion
 
-    // MEETUBE(tv install): ADB over Wi-Fi to install MeeTube TV from the phone
+    // YmnTube(tv install): ADB over Wi-Fi to install YmnTube TV from the phone
     implementation 'dev.mobile:dadb:2.0.0'
 
     // debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
@@ -476,7 +476,7 @@ configurations {
     sabrProofProtoc
 }
 dependencies {
-    // MEETUBE: the compiler for the machine running the build (it was pinned to Linux only).
+    // YmnTube: the compiler for the machine running the build (it was pinned to Linux only).
     def os = System.getProperty('os.name').toLowerCase()
     def arch = System.getProperty('os.arch') in ['aarch64', 'arm64'] ? 'aarch_64' : 'x86_64'
     def protocTarget = os.contains('win') ? 'windows-x86_64' : (os.contains('mac') ? 'osx-' + arch : 'linux-' + arch)

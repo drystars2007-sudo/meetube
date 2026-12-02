@@ -1,15 +1,15 @@
-# Privacy Policy for MeeTube
+# Privacy Policy for YmnTube
 
 **Last updated:** December 2, 2026
 
-This Privacy Policy applies to **MeeTube**, an open-source YouTube client for
-Android phones (package ID `ymn.ymntube.studio`). MeeTube is an
+This Privacy Policy applies to **YmnTube**, an open-source YouTube client for
+Android phones (package ID `ymn.ymntube.studio`). YmnTube is an
 independent, unofficial fork of NewTube and SmartTube. It is not affiliated with Google,
 YouTube, or SmartTube's developer.
 
 ## 1. Summary
 
-MeeTube has no account system of its own. The app does not send usage analytics or
+YmnTube has no account system of its own. The app does not send usage analytics or
 telemetry to the developer, and it has no advertising or crash reporting SDKs.
 It makes direct requests to YouTube/Google and, when a relevant feature is used
 or enabled, to the providers described below. Some lookups happen automatically
@@ -29,24 +29,24 @@ files, or the canvas index, as described below.
 Android system backup remains enabled for ordinary app data and settings,
 subject to the exclusions listed below. If you use Ask about this video and
 choose **Save**, its conversation is stored in app files; Android's system
-backup may include that saved conversation. MeeTube's app-data backup and
+backup may include that saved conversation. YmnTube's app-data backup and
 Settings Transfer export do not include it.
 
 ## 3. YouTube / Google
 
-- **Sign-in is optional.** You can use MeeTube fully signed out. If you choose to
-  sign in, MeeTube uses Google's official OAuth 2.0 **device-code flow** — you
+- **Sign-in is optional.** You can use YmnTube fully signed out. If you choose to
+  sign in, YmnTube uses Google's official OAuth 2.0 **device-code flow** — you
   authorize the app on Google's own page; your password is never seen by, or
   shared with, the developer.
 - **Tokens are stored locally.** They are sent to YouTube/Google as needed to
-  authenticate requests, not to the MeeTube developer. Since 1.15.1, Android
-  cloud backup, device-to-device transfer, and MeeTube's Settings Transfer
+  authenticate requests, not to the YmnTube developer. Since 1.15.1, Android
+  cloud backup, device-to-device transfer, and YmnTube's Settings Transfer
   exclude sign-in tokens, so a new install restored or moved that way starts
   signed out. Older app backup files made before 1.15.1 may still contain
   account data.
 - **Direct connection.** Video streams, search, and account data are fetched
   directly from YouTube/Google servers to your device. Your use of YouTube's
-  services through MeeTube is also subject to Google's and YouTube's own terms
+  services through YmnTube is also subject to Google's and YouTube's own terms
   and privacy policies.
 
 ## 4. Community features
@@ -65,7 +65,7 @@ not your YouTube account token:
   Dislike counts).
 
 The corresponding features can be turned off in Settings. These services are
-operated by their respective projects, not by MeeTube; their operators receive
+operated by their respective projects, not by YmnTube; their operators receive
 the requests and IP addresses under their own privacy practices.
 
 ## 5. Music, lyrics, and Spotify
@@ -81,11 +81,11 @@ the requests and IP addresses under their own privacy practices.
 - **Animated covers and community canvases.** Cover lookup is enabled by
   default and runs when a MeeTune song plays; you can turn it off in MeeTune's
   Canvas settings. Apple Music and Tidal searches use the song's title and
-  artist. MeeTube also downloads a community canvas index and matches it on the
+  artist. YmnTube also downloads a community canvas index and matches it on the
   device; that index request does not include the song metadata. A per-song
   setting can suppress canvas lookup.
 - **Spotify.** Spotify sign-in is optional. If you enable Spotify Canvas while
-  signed in, Spotify receives a search using the song title and artist; MeeTube
+  signed in, Spotify receives a search using the song title and artist; YmnTube
   compares the returned tracks' durations on-device. Importing playlists is a
   separate action; it reads your Spotify library and playlist tracks using your
   Spotify session. Spotify's sign-in page and APIs are operated by Spotify, and
@@ -95,7 +95,7 @@ the requests and IP addresses under their own privacy practices.
 
 - **Translation.** When you request translation of a comment or transcript
   word, its text and target language are sent to Google's Translate endpoint.
-  If that endpoint is unavailable, MeeTube may try Google's alternate Translate
+  If that endpoint is unavailable, YmnTube may try Google's alternate Translate
   endpoint or offer to open the Google Translate app.
 - **Ask about this video.** This optional feature uses the Gemini API key you
   provide. When you ask a question, Google receives that key, the video's title
@@ -105,7 +105,7 @@ the requests and IP addresses under their own privacy practices.
   title and description. Google's Gemini terms and privacy practices apply.
 - **Gemini key storage.** The key is kept in a dedicated local preferences file,
   separate from ordinary settings, and excluded from Android cloud backup and
-  device transfer as well as MeeTube's app-data backup and Settings Transfer
+  device transfer as well as YmnTube's app-data backup and Settings Transfer
   export. An existing key is moved out of the old settings file when the app
   starts. A backup captured before that migration completes may still contain
   the old key.
@@ -114,7 +114,7 @@ the requests and IP addresses under their own privacy practices.
 
 Discord status is optional: you choose to download the Discord add-on and sign
 in. Its video and music presence switches default to on, but you can turn them
-off in Settings. While playback is active, MeeTube sends Discord the current
+off in Settings. While playback is active, YmnTube sends Discord the current
 video/song title, creator, YouTube link, artwork URL, and playback timing/status
 so Discord can show a presence card. The add-on uses your Discord token to
 authenticate with Discord; the token is encrypted using Android Keystore and
@@ -124,7 +124,7 @@ apply.
 
 ## 8. GitHub and project files
 
-Unless a store manages updates for you, MeeTube periodically checks
+Unless a store manages updates for you, YmnTube periodically checks
 GitHub-hosted update information. The APK is not downloaded until you choose
 the update. GitHub is also used for optional downloads (such as the Discord
 add-on and MeeTune karaoke files), Spotify query configuration, and some public
@@ -133,7 +133,7 @@ web requests; they do not include your YouTube account token or Gemini key.
 
 ## 9. Advertising and support
 
-MeeTube shows no ads and has no in-app purchases. The About screen includes an
+YmnTube shows no ads and has no in-app purchases. The About screen includes an
 optional support link and payment details; using them opens an external service
 or payment app.
 
@@ -145,5 +145,5 @@ under their own policies.
 
 ## 11. Contact
 
-For questions about this policy or MeeTube's privacy design, please open an issue
+For questions about this policy or YmnTube's privacy design, please open an issue
 on the project's GitHub repository.

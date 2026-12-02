@@ -14,7 +14,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import java.util.function.Consumer;
 
 /**
- * MEETUBE(app label): the name in the top-left brand pill, MeeTube's or MeeTune's, picked by the
+ * YmnTube(app label): the name in the top-left brand pill, YmnTube's or MeeTune's, picked by the
  * user (Customization). Up to {@link #MAX} characters; saved empty, the app's own name comes back.
  */
 public final class BrandLabel {
@@ -66,7 +66,7 @@ public final class BrandLabel {
         fit(view, text, null);
     }
 
-    /** {@link #fit}, in the font style picked for {@code app} ("meetube" or "meetune"; null: as laid out). */
+    /** {@link #fit}, in the font style picked for {@code app} ("ymntube" or "meetune"; null: as laid out). */
     public static void fit(android.widget.TextView view, CharSequence text, @androidx.annotation.Nullable String app) {
         if (view.getTag(R.id.mobile_title_bar) == null) {
             view.setTag(R.id.mobile_title_bar, view.getTypeface() != null ? view.getTypeface() : android.graphics.Typeface.DEFAULT);
@@ -98,7 +98,7 @@ public final class BrandLabel {
             R.string.mobile_settings_brand_font_caps};
 
     private static android.content.SharedPreferences prefs(Context context) {
-        return context.getSharedPreferences("meetube_ui", Context.MODE_PRIVATE);
+        return context.getSharedPreferences("ymntube_ui", Context.MODE_PRIVATE);
     }
 
     public static int font(Context context, String app) {

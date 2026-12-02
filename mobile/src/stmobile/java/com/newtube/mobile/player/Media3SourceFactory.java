@@ -997,7 +997,7 @@ public class Media3SourceFactory {
         return sources.size() == 1 ? source : new MergingMediaSource(sources.toArray(new MediaSource[0]));
     }
 
-    /** MEETUBE(issue #177): capture once per source, shared by direct MPD, XML fallback and SABR. */
+    /** YmnTube(issue #177): capture once per source, shared by direct MPD, XML fallback and SABR. */
     PlaybackAudioFormats playbackFormats(MediaItemFormatInfo info) {
         return info instanceof PlaybackAudioFormats ? (PlaybackAudioFormats) info
                 : PlaybackAudioFormats.select(info, AudioPreferences.isStableVolumeEnabled(mContext));
@@ -1220,7 +1220,7 @@ public class Media3SourceFactory {
                 .createMediaSource(MediaItem.fromUri(uri));
     }
 
-    /** MEETUBE(subtitles): a downloaded file with the subtitle track saved beside it. */
+    /** YmnTube(subtitles): a downloaded file with the subtitle track saved beside it. */
     MediaSource fromLocalWithSubtitles(String fileUri, java.io.File subtitle, String language) {
         MediaSource video = fromUrlList(java.util.Collections.singletonList(fileUri));
         String mime = subtitle.getName().endsWith(".ttml") ? MimeTypes.APPLICATION_TTML : MimeTypes.TEXT_VTT;

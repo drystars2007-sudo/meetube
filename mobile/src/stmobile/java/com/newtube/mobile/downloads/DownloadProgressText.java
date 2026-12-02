@@ -9,7 +9,7 @@ final class DownloadProgressText {
     private DownloadProgressText() {
     }
 
-    /** MEETUBE(issue #265): " · 2.4 MB/s · 1:23 left" once the rate is known, else nothing. */
+    /** YmnTube(issue #265): " · 2.4 MB/s · 1:23 left" once the rate is known, else nothing. */
     static String speed(Context context, DownloadItem item) {
         float rate = item.bytesPerSec;
         if (rate < 1f) return "";

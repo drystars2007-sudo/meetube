@@ -86,7 +86,7 @@ final class CommentComposer {
         mSend = mRoot.findViewById(R.id.comment_composer_send);
         mProgress = mRoot.findViewById(R.id.comment_composer_progress);
         mBottomPadding = mRoot.getPaddingBottom();
-        // MEETUBE: the bar opens where the "Add a comment…" bar is; its surface fades in, and
+        // YmnTube: the bar opens where the "Add a comment…" bar is; its surface fades in, and
         // wherever the keyboard moves it (in one jump on some phones) it glides there.
         Drawable surface = mRoot.getBackground().mutate();
         android.animation.ValueAnimator fade = android.animation.ValueAnimator.ofInt(0, 255).setDuration(220);
@@ -129,7 +129,7 @@ final class CommentComposer {
         mSend.setOnClickListener(v -> send());
         updateSend();
 
-        // MEETUBE(motion): the window fills the screen and the bar rides the keyboard inside it. A
+        // YmnTube(motion): the window fills the screen and the bar rides the keyboard inside it. A
         // window that wrapped the bar grew with every frame of the keyboard's slide - a window
         // relayout each frame, which stuttered behind the keyboard. A tap above the bar closes it.
         FrameLayout screen = new FrameLayout(context);
@@ -144,9 +144,9 @@ final class CommentComposer {
                 ViewGroup.LayoutParams.MATCH_PARENT));
         mDialog.setOnShowListener(d -> {
             showKeyboard();
-            // MEETUBE(glass): frosted like the sheets, so the comments behind never show through.
+            // YmnTube(glass): frosted like the sheets, so the comments behind never show through.
             com.newtube.mobile.ui.common.SheetGlass.frostDocked(mRoot, activity.getWindow());
-            // MEETUBE: the arrow pops in as the bar lifts off.
+            // YmnTube: the arrow pops in as the bar lifts off.
             mSend.setScaleX(0.4f);
             mSend.setScaleY(0.4f);
             mSend.animate().scaleX(1f).scaleY(1f).setStartDelay(60).setDuration(320)

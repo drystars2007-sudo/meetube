@@ -151,7 +151,7 @@ public final class MiniPlayerBridge {
         sClosingAbort = abort;
     }
 
-    /** MEETUBE(issue #233): a card already dismissed must not be saved by a Shorts takeover. */
+    /** YmnTube(issue #233): a card already dismissed must not be saved by a Shorts takeover. */
     static boolean isClosing() {
         return sClosingAbort != null;
     }
@@ -357,7 +357,7 @@ public final class MiniPlayerBridge {
     }
 
     /**
-     * MEETUNE: a MeeTube screen ({@code music} false) or MeeTune ({@code music} true) comes to the
+     * MEETUNE: a YmnTube screen ({@code music} false) or MeeTune ({@code music} true) comes to the
      * front. The other side's song or video never plays or shows there: it pauses, and this side's
      * own parked session, if any, comes back paused in its place. True when the docked session is
      * now this side's (show it), false when there is none for this side (hide the card).
@@ -370,14 +370,14 @@ public final class MiniPlayerBridge {
 
     public static boolean claim(boolean music) {
         if (!isActive()) {
-            com.newtube.mobile.ui.meetune.MeeTubeSongPill.hide();
+            com.newtube.mobile.ui.meetune.YmnTubeSongPill.hide();
             return false;
         }
         MobilePlaybackActivity activity = sActivity.get();
-        // MEETUNE(song pill): a song playing when MeeTube comes to the front plays on there in its own pill
+        // MEETUNE(song pill): a song playing when YmnTube comes to the front plays on there in its own pill
         if (music) {
-            com.newtube.mobile.ui.meetune.MeeTubeSongPill.hide(); // back in MeeTune: its own pill has the song
-        } else if (com.newtube.mobile.ui.meetune.MeeTubeSongPill.show()) {
+            com.newtube.mobile.ui.meetune.YmnTubeSongPill.hide(); // back in MeeTune: its own pill has the song
+        } else if (com.newtube.mobile.ui.meetune.YmnTubeSongPill.show()) {
             return false;
         }
         if (com.newtube.mobile.ui.meetune.MeeTune.isMusic(activity.getVideo()) == music) {
@@ -388,7 +388,7 @@ public final class MiniPlayerBridge {
     }
 
     /**
-     * Close from the bar's X. MEETUNE: when the other side (MeeTube or MeeTune) has a parked session,
+     * Close from the bar's X. MEETUNE: when the other side (YmnTube or MeeTune) has a parked session,
      * it takes the player back, paused and hidden here, and true is returned: the caller puts back the
      * volume it lowered for the close. Otherwise {@link #closeAll()}.
      */

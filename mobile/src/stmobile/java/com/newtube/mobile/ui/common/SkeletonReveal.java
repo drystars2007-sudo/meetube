@@ -70,7 +70,7 @@ public final class SkeletonReveal {
     }
 
     private static void fade(View skeleton, View grid, Runnable onGone) {
-        Motion.frostIn(grid); // MEETUBE(frost): a refreshed page clears out of blur instead of popping in
+        Motion.frostIn(grid); // YmnTube(frost): a refreshed page clears out of blur instead of popping in
         skeleton.animate().cancel();
         skeleton.animate().alpha(0f).setDuration(100 /* short: two shapes half-shown at once read as a glitch */).setInterpolator(Motion.STANDARD)
                 .withEndAction(onGone).start();

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(glass press): the bell's glass disc, lit on a press. -->
+<!-- YmnTube(glass press): the bell's glass disc, lit on a press. -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="4dp">
     <layer-list>
         <item>
             <shape android:shape="oval">
-                <solid android:color="@color/meetube_glass_fill"/>
-                <stroke android:width="0.5dp" android:color="@color/meetube_glass_stroke"/>
+                <solid android:color="@color/ymntube_glass_fill"/>
+                <stroke android:width="0.5dp" android:color="@color/ymntube_glass_stroke"/>
             </shape>
         </item>
         <item>

@@ -27,7 +27,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * MEETUBE(glass): {@link GlassView}'s frost as a background drawable, for controls whose visibility,
+ * YmnTube(glass): {@link GlassView}'s frost as a background drawable, for controls whose visibility,
  * alpha and size the code already drives (the player's buttons) - it follows them with no wrapper
  * view. A disc (a pill, on a wide view) inset into the bounds: the {@link GlassSource} under it
  * (the video) saturated and blurred, a dark tint, grain and a light rim, with a ripple on press.
@@ -38,9 +38,9 @@ import androidx.annotation.Nullable;
 public final class GlassDrawable extends Drawable {
     private static final float BLUR_DP = 12f;
     private static final float PILL_BLUR_DP = 28f;
-    /** MEETUBE(issue #250): a page pill frosts what scrolls under it to colour, as the search bar. */
+    /** YmnTube(issue #250): a page pill frosts what scrolls under it to colour, as the search bar. */
     private static final float PAGE_BLUR_DP = 24f;
-    /** A dark-theme page pill's tint: the app's glass (meetube_glass_tint), as the search bar. */
+    /** A dark-theme page pill's tint: the app's glass (ymntube_glass_tint), as the search bar. */
     private static final int PAGE_TINT = 0x66000000;
     private static final float SATURATION = 1.5f;
     private static final int TINT = 0x47000000;
@@ -93,7 +93,7 @@ public final class GlassDrawable extends Drawable {
     }
 
     /**
-     * MEETUBE(minimal buttons): a player, Shorts or mini player control - its disc as {@link #apply},
+     * YmnTube(minimal buttons): a player, Shorts or mini player control - its disc as {@link #apply},
      * or with Player buttons on Minimal no disc: a round ripple under a press, and over the video
      * ({@code shadow}) a soft dark halo around the icon so it reads on a bright frame, YouTube's look.
      * The halo is a RenderEffect: API 31+, the bare icon below.
@@ -130,7 +130,7 @@ public final class GlassDrawable extends Drawable {
     }
 
     /**
-     * MEETUBE(glass press): a disc or pill, whatever the bounds, lit like glass under a press (a white
+     * YmnTube(glass press): a disc or pill, whatever the bounds, lit like glass under a press (a white
      * sheen from the top and a light rim) that fades in fast and out slowly, in place of a ripple.
      */
     private static Drawable press(@NonNull View host, int insetPx) {
@@ -147,7 +147,7 @@ public final class GlassDrawable extends Drawable {
         return states;
     }
 
-    /** MEETUBE(light mode): a page's milky light glass, its hairline dark; the video's glass stays dark. */
+    /** YmnTube(light mode): a page's milky light glass, its hairline dark; the video's glass stays dark. */
     public static final int LIGHT_TINT = 0xD9F2F2F4;
 
     /**
@@ -216,7 +216,7 @@ public final class GlassDrawable extends Drawable {
         mDensity = host.getResources().getDisplayMetrics().density;
         mLiquid = Glass.isLiquid(host.getContext());
         boolean live = GlassSource.HARDWARE && source != null;
-        mNode = live ? new RenderNode("MeeTube glass button") : null;
+        mNode = live ? new RenderNode("YmnTube glass button") : null;
         mNoise.setShader(new BitmapShader(GlassView.noise(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
         mNoise.setAlpha(NOISE_ALPHA);
         mRim.setStyle(Paint.Style.STROKE);
@@ -246,7 +246,7 @@ public final class GlassDrawable extends Drawable {
         if (mTintColor != 0) {
             // a message pill: the app message pill's flat hairline (SheetGlass), not the buttons' light
             mRim.setColor(mTintColor == LIGHT_TINT ? 0x1A000000 // a light page pill: a dark hairline
-                    : androidx.core.content.ContextCompat.getColor(mHost.getContext(), com.liskovsoft.smartyoutubetv2.tv.R.color.meetube_toast_rim));
+                    : androidx.core.content.ContextCompat.getColor(mHost.getContext(), com.liskovsoft.smartyoutubetv2.tv.R.color.ymntube_toast_rim));
             mRecordedX = Integer.MIN_VALUE;
             return;
         }
@@ -263,7 +263,7 @@ public final class GlassDrawable extends Drawable {
             return;
         }
         float r = mCorner >= 0 ? mCorner : Math.min(mShape.width(), mShape.height()) / 2f;
-        mSampled = mSource != null && mSource.sampling && !BatterySaver.lite(); // MEETUBE(issue #93)
+        mSampled = mSource != null && mSource.sampling && !BatterySaver.lite(); // YmnTube(issue #93)
         boolean live = mNode != null && !mPaused && mSampled && canvas.isHardwareAccelerated()
                 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
         mTint.setColor(live || mSource == null || mPaused || !mSampled
@@ -280,7 +280,7 @@ public final class GlassDrawable extends Drawable {
             mNode.setOutline(outline);
             Canvas recording = mNode.beginRecording();
             recording.translate(-mRecordedX, -mRecordedY);
-            // MEETUBE(issue #250): the source's own ground first, as GlassView does: text on a bare
+            // YmnTube(issue #250): the source's own ground first, as GlassView does: text on a bare
             // background blurs to near-transparent and the sharp page showed through the pill.
             Drawable ground = mSource.getBackground();
             if (ground != null) {

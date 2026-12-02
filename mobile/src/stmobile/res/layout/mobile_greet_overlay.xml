@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(greeting): the held brand pill frosts the page. GreetingOverlay adds the stats,
+<!-- YmnTube(greeting): the held brand pill frosts the page. GreetingOverlay adds the stats,
      timer and shortcuts for the side that opened it. -->
 <com.newtube.mobile.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -13,7 +13,7 @@
     android:visibility="gone"
     app:glassCornerRadius="0dp"
     app:glassLiquid="false"
-    app:glassTint="@color/meetube_glass_tint">
+    app:glassTint="@color/ymntube_glass_tint">
 
     <LinearLayout
         android:id="@+id/mobile_greet_content"

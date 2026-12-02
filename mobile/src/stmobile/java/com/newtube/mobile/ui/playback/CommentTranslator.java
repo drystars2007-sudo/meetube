@@ -16,7 +16,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 /**
- * MEETUBE(issue #139): a comment in the app's language, from Google Translate's public endpoint
+ * YmnTube(issue #139): a comment in the app's language, from Google Translate's public endpoint
  * (the one its web widget uses; no key). Blocking: call it off the main thread.
  */
 final class CommentTranslator {
@@ -33,7 +33,7 @@ final class CommentTranslator {
     }
 
     /**
-     * MEETUBE(transcript words): a word's translation and its dictionary meanings ("noun: shark,
+     * YmnTube(transcript words): a word's translation and its dictionary meanings ("noun: shark,
      * dogfish"), one part of speech a line; null when the word already is in {@code target}.
      */
     static String[] word(String word, String target) throws IOException {
@@ -80,7 +80,7 @@ final class CommentTranslator {
     private static volatile long sBlockedUntil;
 
     /**
-     * MEETUBE(transcript words): Google answers a burst with HTTP 429 for a while, comments included.
+     * YmnTube(transcript words): Google answers a burst with HTTP 429 for a while, comments included.
      * Then the Chrome dictionary extension's endpoint (no dictionary meanings) stands in, shaped as
      * gtx's reply: [[["translation", "original"]], null, "source language"].
      */
@@ -150,7 +150,7 @@ final class CommentTranslator {
     }
 
     /**
-     * MEETUBE(translate hand-off): when both endpoints failed, the text goes to the Google Translate
+     * YmnTube(translate hand-off): when both endpoints failed, the text goes to the Google Translate
      * app (Android's "process text" hand-off, as its Translate entry in a text selection). False
      * without the app.
      */

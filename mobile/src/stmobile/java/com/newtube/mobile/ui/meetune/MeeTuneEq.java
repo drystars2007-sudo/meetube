@@ -12,7 +12,7 @@ import java.nio.ByteBuffer;
 import java.util.Locale;
 
 /**
- * MEETUNE: MeeTune's own equalizer, for MeeTune songs only (MeeTube's equalizer is MeeTube's and is
+ * MEETUNE: MeeTune's own equalizer, for MeeTune songs only (YmnTube's equalizer is YmnTube's and is
  * left alone). Seven bands (60 Hz to 14 kHz) run as biquads in the player's audio sink, so the curve
  * is exact and the same on every phone. Two ways to shape it:
  * <ul>
@@ -20,7 +20,7 @@ import java.util.Locale;
  *     middle and up brings it forward; Broad moves wide stretches, Focused only the ends.</li>
  *     <li>Manual: the seven bands one by one, from a preset or your own.</li>
  * </ul>
- * Balance quietens one ear. Off, or a MeeTube video playing: the processor copies the sound untouched.
+ * Balance quietens one ear. Off, or a YmnTube video playing: the processor copies the sound untouched.
  */
 public final class MeeTuneEq {
     static final int[] FREQUENCIES = {60, 150, 400, 1000, 2500, 6000, 14000};
@@ -53,7 +53,7 @@ public final class MeeTuneEq {
     /** The curve; null = off. Read on the audio thread, swapped from the UI. */
     @Nullable
     private static volatile Curve sCurve;
-    /** A MeeTune song is playing (set by the music player); MeeTube videos keep their sound. */
+    /** A MeeTune song is playing (set by the music player); YmnTube videos keep their sound. */
     private static volatile boolean sPlaying;
     private static boolean sLoaded;
 
@@ -297,7 +297,7 @@ public final class MeeTuneEq {
 
     /**
      * The bands on 16-bit or float PCM: always active for those, a plain copy while off or while a
-     * MeeTube video plays, so switching needs no new audio track. A change of curve keeps the filters'
+     * YmnTube video plays, so switching needs no new audio track. A change of curve keeps the filters'
      * memory (same band count), so dragging on the pad doesn't click.
      */
     private static final class Processor extends BaseAudioProcessor {

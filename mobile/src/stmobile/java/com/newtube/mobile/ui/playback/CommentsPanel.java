@@ -90,15 +90,15 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
         /** The panel now covers (true) or uncovers the watch page. */
         void onCommentsPanelShown(boolean shown);
 
-        /** MEETUBE(shorts): the panel has started closing; it is gone in {@code durationMs}. */
+        /** YmnTube(shorts): the panel has started closing; it is gone in {@code durationMs}. */
         default void onCommentsPanelClosing(long durationMs) {
         }
 
-        /** MEETUBE(shorts): the sheet moved, {@code gone} of the way off the screen (0 open, 1 gone). */
+        /** YmnTube(shorts): the sheet moved, {@code gone} of the way off the screen (0 open, 1 gone). */
         default void onCommentsPanelMoved(float gone) {
         }
 
-        /** MEETUBE(watch-look): the top comments' first page arrived (the watch page shows them one by one). */
+        /** YmnTube(watch-look): the top comments' first page arrived (the watch page shows them one by one). */
         default void onTopComments(List<CommentItem> comments) {
         }
 
@@ -106,7 +106,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
         default void onCommentsCountChanged(String count) {
         }
 
-        /** MEETUBE(timed): where the video is now, or -1; Timed follows it. */
+        /** YmnTube(timed): where the video is now, or -1; Timed follows it. */
         default long positionMs() {
             return -1;
         }
@@ -136,7 +136,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
         @Nullable
         final String firstKey;
         final boolean replies;
-        /** MEETUBE: the Top order kept to the comments with a timestamp in this video. */
+        /** YmnTube: the Top order kept to the comments with a timestamp in this video. */
         final boolean timed;
         /** Timed: the page the first-page scan asks for next, past pages with no timestamps. */
         @Nullable
@@ -198,7 +198,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
     private final LinearProgressIndicator mProgress;
     private final RecyclerView mList;
     private final RecyclerView mReplies;
-    /** MEETUBE: "Add a comment…" / "Add a reply…", fixed under the lists. */
+    /** YmnTube: "Add a comment…" / "Add a reply…", fixed under the lists. */
     private final View mComposeBar;
     private final TextView mComposeField;
     private final ImageView mComposeAvatar;
@@ -302,7 +302,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
     private boolean mUiTest;
     @Nullable
     private PopupWindow mCommentMenu;
-    /** MEETUBE(issue #139): comments whose translation is on its way (a second tap waits for it). */
+    /** YmnTube(issue #139): comments whose translation is on its way (a second tap waits for it). */
     private final Set<CommentsAdapter.Entry> mTranslating = new HashSet<>();
     private final Set<CommentsAdapter.Entry> mDetecting = new HashSet<>();
 
@@ -633,7 +633,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
     // ---------------------------------------------------------------------------------
 
     /**
-     * MEETUBE: opened from the watch page's comments card, the comment it showed is scrolled to
+     * YmnTube: opened from the watch page's comments card, the comment it showed is scrolled to
      * near the top and lit for a moment. A comment the open order doesn't list (Newest picked)
      * just opens the panel as it stands.
      */
@@ -706,7 +706,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
             bindFeedToList(feed, false);
         }
         if (!mLayout.isOpen()) {
-            // MEETUBE(glass): the sheet is the frosted page under it, as the Description sheet is -
+            // YmnTube(glass): the sheet is the frosted page under it, as the Description sheet is -
             // copied now, before the sheet comes up over it.
             com.newtube.mobile.ui.common.SheetGlass.frostDocked(mLayout.getSheet(), mActivity.getWindow());
         }
@@ -1106,7 +1106,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
     private int mTimedShown;
 
     /**
-     * MEETUBE(timed): as on YouTube, a Timed comment shows up when the video reaches its moment,
+     * YmnTube(timed): as on YouTube, a Timed comment shows up when the video reaches its moment,
      * the latest moment on top; a seek back takes away the ones not reached yet. Sets
      * {@link #mTimedShown} - only rows from here may go in the list while Timed shows.
      */
@@ -1305,7 +1305,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
     }
 
     /**
-     * MEETUBE(glass): a comments popup (Top / Newest, a comment's menu) is frosted glass like the
+     * YmnTube(glass): a comments popup (Top / Newest, a comment's menu) is frosted glass like the
      * panel under it - the page copied as it opens, blurred, inside the menu's 18dp corners.
      */
     private void frostMenu(View content) {
@@ -1344,7 +1344,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
         menu.setAnimationStyle(0);
         menu.setOutsideTouchable(true);
         menu.setElevation(8 * mDensity);
-        com.newtube.mobile.ui.common.Haptics.watch(menu); // MEETUBE(haptics)
+        com.newtube.mobile.ui.common.Haptics.watch(menu); // YmnTube(haptics)
         menu.setOnDismissListener(() -> {
             if (mSortMenu == menu) {
                 mSortMenu = null;
@@ -1974,7 +1974,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
         setComposeRowsHidden(true);
     }
 
-    /** MEETUBE: while the composer is open its bar is the only "Add a comment…" on screen. */
+    /** YmnTube: while the composer is open its bar is the only "Add a comment…" on screen. */
     private void setComposeRowsHidden(boolean hidden) {
         mComposeBar.setVisibility(hidden ? View.INVISIBLE : View.VISIBLE);
     }
@@ -2252,7 +2252,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
         menu.setAnimationStyle(0);
         menu.setOutsideTouchable(true);
         menu.setElevation(8 * mDensity);
-        com.newtube.mobile.ui.common.Haptics.watch(menu); // MEETUBE(haptics)
+        com.newtube.mobile.ui.common.Haptics.watch(menu); // YmnTube(haptics)
         menu.setOnDismissListener(() -> {
             if (mCommentMenu == menu) {
                 mCommentMenu = null;
@@ -2287,7 +2287,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
     }
 
     /**
-     * MEETUBE(issue #139): the comment in the app's language, in place; again, the original. A
+     * YmnTube(issue #139): the comment in the app's language, in place; again, the original. A
      * translation is fetched once per comment and kept on its entry.
      */
     @Override
@@ -2329,7 +2329,7 @@ public final class CommentsPanel implements CommentsAdapter.Listener, CommentsPa
         });
     }
 
-    /** MEETUBE(issue #139): whether a comment gets "Translate to …" under it, asked once per comment, on the device. */
+    /** YmnTube(issue #139): whether a comment gets "Translate to …" under it, asked once per comment, on the device. */
     @Override
     public void onDetectLanguage(CommentsAdapter.Entry entry) {
         String text = entry.item.getMessage();

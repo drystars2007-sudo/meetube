@@ -16,7 +16,7 @@
     <string name="meetune_sleep_running">Sleep timer · %1$s</string>
     <string name="meetune_account">Account and settings</string>
     <string name="meetune_add_account">Add account</string>
-    <string name="meetune_to_meetube">Back to MeeTube</string>
+    <string name="meetune_to_ymntube">Back to YmnTube</string>
     <string name="meetune_show_all">Show all</string>
     <string name="meetune_more">More</string>
     <string name="meetune_play">Play</string>
@@ -32,7 +32,7 @@
     <string name="meetune_widget_pill">MeeTune pill</string>
     <string name="meetune_widget_pill_desc">A slim pill with the song and shuffle</string>
     <string name="meetune_set_widgets">Widgets</string>
-    <string name="meetune_widgets_note">Long-press your home screen, tap Widgets and pick MeeTube to add MeeTune cover or MeeTune pill. With nothing playing they show your last song, paused where you left it.</string>
+    <string name="meetune_widgets_note">Long-press your home screen, tap Widgets and pick YmnTube to add MeeTune cover or MeeTune pill. With nothing playing they show your last song, paused where you left it.</string>
     <string name="meetune_mood">Find Your Mood</string>
     <string name="meetune_error">Could not reach YouTube Music.</string>
     <string name="meetune_retry">Try again</string>
@@ -53,10 +53,10 @@
     <string name="meetune_set_customize">Customization</string>
     <string name="meetune_set_brand_name">MeeTune name beside the logo</string>
     <string name="meetune_set_brand_name_summary">Off, Home\'s corner shows the heart alone</string>
-    <string name="meetune_link_meetube">MeeTube →</string>
+    <string name="meetune_link_ymntube">YmnTube →</string>
     <string name="meetune_link_meetune">MeeTune →</string>
     <string name="meetune_home_hint">Tap the icon to switch to MeeTune</string>
-    <string name="meetune_meetube_hint">Tap the icon to switch to MeeTube</string>
+    <string name="meetune_ymntube_hint">Tap the icon to switch to YmnTube</string>
     <string name="meetune_cached">Cached songs</string>
     <string name="meetune_cached_summary">Play with no network</string>
     <string name="meetune_local">Phone music</string>
@@ -137,7 +137,7 @@
     <string name="meetune_eq">MeeTune Equalizer</string>
     <string name="meetune_eq_sound">Sound</string>
     <string name="meetune_eq_off">Off</string>
-    <string name="meetune_eq_note">Shapes MeeTune\'s songs inside the app, before they reach the phone. MeeTube videos keep their own sound.</string>
+    <string name="meetune_eq_note">Shapes MeeTune\'s songs inside the app, before they reach the phone. YmnTube videos keep their own sound.</string>
     <string name="meetune_eq_dynamic">Dynamic</string>
     <string name="meetune_eq_manual">Manual</string>
     <string name="meetune_eq_tone">Tone</string>
@@ -175,7 +175,7 @@
     <string name="meetune_eq_system_summary">Your phone\'s own panel</string>
     <string name="meetune_eq_system_none">This phone has no equalizer panel</string>
     <string name="meetune_eq_system_note">Runs after MeeTune\'s, on the phone\'s sound. Using both applies both.</string>
-    <!-- The song menu (a song's three dots): YouTube Music's, on MeeTube's frosted glass. -->
+    <!-- The song menu (a song's three dots): YouTube Music's, on YmnTube's frosted glass. -->
     <string name="meetune_dislike">Dislike</string>
     <string name="meetune_liked_done">Added to your liked songs</string>
     <string name="meetune_unliked">Removed from your liked songs</string>
@@ -247,7 +247,7 @@
     <string name="meetune_head_tracking_summary_none">Needs the Spatial audio of this phone: put on earbuds that support it and turn it on in their Bluetooth settings</string>
     <string name="meetune_crossfade">Crossfade</string>
     <string name="meetune_volume">Volume</string>
-    <string name="meetune_volume_note" formatted="false">Songs only; MeeTube keeps its own Player volume. Over 100% boosts quiet songs and quiet phones. Very high levels can distort the sound or damage speakers</string>
+    <string name="meetune_volume_note" formatted="false">Songs only; YmnTube keeps its own Player volume. Over 100% boosts quiet songs and quiet phones. Very high levels can distort the sound or damage speakers</string>
     <string name="meetune_crossfade_off">Off</string>
     <string name="meetune_crossfade_seconds">%1$d s</string>
     <string name="meetune_automix">MeeTuneMix</string>
@@ -275,7 +275,7 @@
     <string name="meetune_smooth_switch_hint">Song changes feel slow? Turn off Smooth song changes in MeeTune settings</string>
     <string name="meetune_speed_dial_summary">Home\'s Listen again as pages of square tiles, nine at a glance</string>
     <string name="meetune_home_shortcut">Add to Home screen</string>
-    <string name="meetune_home_shortcut_summary">A MeeTune icon that opens straight into MeeTune. It is also in the menu when you hold MeeTube\'s icon.</string>
+    <string name="meetune_home_shortcut_summary">A MeeTune icon that opens straight into MeeTune. It is also in the menu when you hold YmnTube\'s icon.</string>
     <string name="meetune_set_playback">Playback</string>
     <string name="meetune_stream_high">High</string>
     <string name="meetune_stream_high_summary">The best sound a song has, up to about 160 kbps</string>

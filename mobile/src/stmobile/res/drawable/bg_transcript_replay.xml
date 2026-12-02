@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(transcript words): Play this line's press, a circle inside the button (a borderless one
+<!-- YmnTube(transcript words): Play this line's press, a circle inside the button (a borderless one
      spread into the row's rounded highlight and was cut off unevenly). -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     android:color="?attr/colorControlHighlight">

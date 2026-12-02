@@ -56,7 +56,7 @@ import okhttp3.Response;
  *
  * <p>Everything here uses its own plain connection, not the app's InnerTube client: its interceptors
  * add YouTube's headers, which have no business going to someone else's server. The music video's
- * bytes come through {@link StreamFetcher} (MeeTube's media client), like a download's.
+ * bytes come through {@link StreamFetcher} (YmnTube's media client), like a download's.
  */
 public final class MeeTuneCanvas {
     /** What the player plays: a link or a file, the whole of it or {@code startMs..endMs} round and round. */

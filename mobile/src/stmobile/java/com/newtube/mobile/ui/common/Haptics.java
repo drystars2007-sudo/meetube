@@ -31,7 +31,7 @@ import java.lang.reflect.Proxy;
  * and on a like, and a firm buzz when press-and-hold turns on 2x speed. Taps, double-tap seeks,
  * swipes and play/pause stay silent there.
  *
- * <p>MEETUBE(haptics): MeeTube answers every tap too - a button, a card, a chip, a switch, a menu
+ * <p>YmnTube(haptics): YmnTube answers every tap too - a button, a card, a chip, a switch, a menu
  * row: {@link #onTouch} gives one click to whatever clickable view a tap lands on, for every
  * screen (MobileActivity) and every sheet, dialog and popup ({@link #watch}). The player's own
  * surface opts out (hapticFeedbackEnabled=false) - its taps are the double-tap seek's, which
@@ -85,13 +85,13 @@ public final class Haptics {
     private Haptics() {
     }
 
-    /** MEETUBE(haptics): Settings > App > Haptics. Every vibration of the app asks this first. */
+    /** YmnTube(haptics): Settings > App > Haptics. Every vibration of the app asks this first. */
     public static boolean isOn(@NonNull Context context) {
-        return context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).getBoolean("haptics", true);
+        return context.getSharedPreferences("ymntube_app", Context.MODE_PRIVATE).getBoolean("haptics", true);
     }
 
     public static void setOn(@NonNull Context context, boolean on) {
-        context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).edit().putBoolean("haptics", on).apply();
+        context.getSharedPreferences("ymntube_app", Context.MODE_PRIVATE).edit().putBoolean("haptics", on).apply();
     }
 
     /** A boundary crossed while dragging (a chapter on the seek bar, a zoom snap). */
@@ -111,7 +111,7 @@ public final class Haptics {
         }
     }
 
-    /** Search results are in (MeeTube and MeeTune): two soft taps. No vibrator: CONFIRM. */
+    /** Search results are in (YmnTube and MeeTune): two soft taps. No vibrator: CONFIRM. */
     public static void loaded(@Nullable View view) {
         if (view == null || !isOn(view.getContext())) {
             return;
@@ -130,7 +130,7 @@ public final class Haptics {
     }
 
     /**
-     * MEETUBE(nav haptics): the bottom bar's buzz, YTXTube's feel: one short one-shot at a set
+     * YmnTube(nav haptics): the bottom bar's buzz, YTXTube's feel: one short one-shot at a set
      * strength (tap 22 ms / 255, drag start 18 / 170, a tab crossed 16 / 170, let go 20 / 190),
      * firmer and crunchier than the platform's click. No vibrator: CLOCK_TICK.
      */
@@ -208,7 +208,7 @@ public final class Haptics {
     }
 
     /**
-     * MEETUBE(haptics): feed a window's touches here; a tap (no drag, no long press) on an enabled
+     * YmnTube(haptics): feed a window's touches here; a tap (no drag, no long press) on an enabled
      * clickable view clicks. The view is found the way the touch is dispatched - topmost visible
      * child first, the deepest clickable one under the finger.
      */
@@ -245,7 +245,7 @@ public final class Haptics {
         }
     }
 
-    /** MEETUBE(haptics): a dialog's or sheet's taps click like the screens' do. Returns the dialog. */
+    /** YmnTube(haptics): a dialog's or sheet's taps click like the screens' do. Returns the dialog. */
     @NonNull
     public static <T extends Dialog> T watch(@NonNull T dialog) {
         Window window = dialog.getWindow();
@@ -259,11 +259,11 @@ public final class Haptics {
                         onTouch(window.peekDecorView(), (MotionEvent) args[0]);
                     } else if ("onAttachedToWindow".equals(method.getName())) {
                         if (dialog instanceof com.google.android.material.bottomsheet.BottomSheetDialog) {
-                            SheetGlass.frost(dialog); // MEETUBE(glass): every sheet passes through here
+                            SheetGlass.frost(dialog); // YmnTube(glass): every sheet passes through here
                         } else if (dialog instanceof androidx.appcompat.app.AlertDialog) {
                             SheetGlass.frostAlert(dialog); // and every alert
                         }
-                        FocusRing.install(window); // MEETUBE(tv): and every dialog
+                        FocusRing.install(window); // YmnTube(tv): and every dialog
                         FocusRing.focusFirstRow(window);
                     }
                     try {
@@ -275,7 +275,7 @@ public final class Haptics {
         return dialog;
     }
 
-    /** MEETUBE(haptics): a popup menu's taps click too. */
+    /** YmnTube(haptics): a popup menu's taps click too. */
     public static void watch(@NonNull PopupWindow popup) {
         popup.setTouchInterceptor((v, event) -> {
             onTouch(v, event);

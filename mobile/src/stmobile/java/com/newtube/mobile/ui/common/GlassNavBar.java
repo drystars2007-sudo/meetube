@@ -16,7 +16,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.NavBloom;
 
 /**
- * MeeTube's docked glass tab bar as one piece, for screens other than the main one:
+ * YmnTube's docked glass tab bar as one piece, for screens other than the main one:
  * the system-inset fix, the glow (NavBloom), the tab-names setting, docking, the liquid
  * lens a switch glides (NavLens) or the nudge without it, and a finger dragged along the bar.
  * Same constants and motion as MobileBrowseActivity's bar.
@@ -80,7 +80,7 @@ public final class GlassNavBar {
         syncLabels();
     }
 
-    /** Settings > Tabs' tab names, as on MeeTube's bar; call from onResume. */
+    /** Settings > Tabs' tab names, as on YmnTube's bar; call from onResume. */
     public void syncLabels() {
         mNav.setLabelVisibilityMode(com.newtube.mobile.ui.browse.NavTabs.showLabels(mActivity)
                 ? BottomNavigationView.LABEL_VISIBILITY_LABELED : BottomNavigationView.LABEL_VISIBILITY_UNLABELED);

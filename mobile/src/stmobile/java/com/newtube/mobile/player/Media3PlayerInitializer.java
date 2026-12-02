@@ -73,7 +73,7 @@ public class Media3PlayerInitializer {
     // tracks the theoretical refill time of the removed 1000ms of media, so it generalizes.
     private static final int START_BUFFER_AFTER_REBUFFER_MS = 1_500;
     /**
-     * MEETUBE(oom): 20 s (was 120 s) - two double-tap seeks back stay instant. Further back reads
+     * YmnTube(oom): 20 s (was 120 s) - two double-tap seeks back stay instant. Further back reads
      * from the 512 MB disk cache. At 1440p60 (~2.5 MB/s) 120 s alone was ~300 MB of Java heap.
      */
     private static final int BACK_BUFFER_MS = 20_000;
@@ -115,7 +115,7 @@ public class Media3PlayerInitializer {
         long deviceRam = DeviceHelpers.getDeviceRam(mContext);
         // Same RAM clamp as the legacy initializer (and its negative-overflow guard).
         long ramCap = deviceRam <= 0 ? 196_000_000 : deviceRam / 18;
-        // MEETUBE(oom): media samples live on the JAVA heap (the allocator's byte[]), and that heap
+        // YmnTube(oom): media samples live on the JAVA heap (the allocator's byte[]), and that heap
         // is the app's limit - 512 MB with largeHeap - not the device's RAM: RAM/18 on a 12 GB
         // phone is 660 MB, which never bound anything, and a 1440p session filled the heap until
         // the next allocation (returning from PiP) crashed. A third of the heap is the budget.
@@ -124,7 +124,7 @@ public class Media3PlayerInitializer {
         alignBufferDefaultOnce();
     }
 
-    /** MEETUBE(oom): what the media buffers may hold - a third of the Java heap the app may grow to. */
+    /** YmnTube(oom): what the media buffers may hold - a third of the Java heap the app may grow to. */
     static long heapBudgetBytes() {
         return Runtime.getRuntime().maxMemory() / 3;
     }
@@ -209,7 +209,7 @@ public class Media3PlayerInitializer {
         // videos topped out at 608x1080, which YouTube calls 480p (VideoRung).
         int ceiling = VideoRung.ceilingSide(1080);
         trackSelector.setParameters(trackSelector.buildUponParameters()
-                // MEETUBE(issue #177): session audio effects require decoded, non-offloaded audio.
+                // YmnTube(issue #177): session audio effects require decoded, non-offloaded audio.
                 .setAudioOffloadPreferences(new AudioOffloadPreferences.Builder()
                         .setAudioOffloadMode(AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_DISABLED)
                         .build())
@@ -220,7 +220,7 @@ public class Media3PlayerInitializer {
                 .clearViewportSizeConstraints()
                 .setExceedVideoConstraintsIfNecessary(true));
 
-        // MEETUBE(dolby): media3 keeps audio to what the output can play (stereo on a phone without
+        // YmnTube(dolby): media3 keeps audio to what the output can play (stereo on a phone without
         // an active spatializer), so YouTube's Dolby 5.1 / Atmos track never won. With the setting
         // on and a Dolby decoder here, prefer it and let the decoder render it for this output.
         if (AudioPreferences.isDolbyEnabled(mContext) && AudioPreferences.decodesDolby()) {
@@ -351,7 +351,7 @@ public class Media3PlayerInitializer {
     }
 
     public ExoPlayer createPlayer(DefaultTrackSelector trackSelector, BandwidthMeter bandwidthMeter) {
-        // MEETUBE(shorts): the preloader always exists - a swiped-to short starts from preloaded
+        // YmnTube(shorts): the preloader always exists - a swiped-to short starts from preloaded
         // samples (Media3PlayerController.prebuildNextSource). Ordinary autoplay-next media stays
         // the debug experiment it was (preloadEveryNextMedia).
         return createPlayer(trackSelector, bandwidthMeter, true);
@@ -526,7 +526,7 @@ public class Media3PlayerInitializer {
 
         private static int sDebugDecoderFailuresLeft = 4;
 
-        /** The stock sink plus MEETUBE(autoeq)'s headphone correction ({@link HeadphoneEq}). */
+        /** The stock sink plus YmnTube(autoeq)'s headphone correction ({@link HeadphoneEq}). */
         @Override
         protected androidx.media3.exoplayer.audio.AudioSink buildAudioSink(Context context,
                 boolean enableFloatOutput, boolean enableAudioOutputPlaybackParams) {
@@ -597,7 +597,7 @@ public class Media3PlayerInitializer {
                 .setUsage(C.USAGE_MEDIA)
                 .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
                 .build(), /* handleAudioFocus= */ false);
-        int session = AudioEffects.tailSessionId(context); // MEETUBE(dolby-session)
+        int session = AudioEffects.tailSessionId(context); // YmnTube(dolby-session)
         if (session > 0) {
             player.setAudioSessionId(session);
         } else {
@@ -640,7 +640,7 @@ public class Media3PlayerInitializer {
         // Pause when headphones unplug / bluetooth drops - standard phone behavior.
         player.setHandleAudioBecomingNoisy(true);
 
-        // MEETUBE(background): a partial wake lock + Wi-Fi lock, held by media3 only while playing.
+        // YmnTube(background): a partial wake lock + Wi-Fi lock, held by media3 only while playing.
         // Without them a screen-off stream lost the CPU/Wi-Fi between chunks, ran dry, and the
         // stalled app was then frozen or killed by the phone's battery manager (realme, 2.9.8).
         player.setWakeMode(C.WAKE_MODE_NETWORK);

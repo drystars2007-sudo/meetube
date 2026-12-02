@@ -63,7 +63,7 @@
         android:importantForAccessibility="no"
         android:visibility="gone" />
 
-    <!-- MEETUBE(settings cards): a row that opens a page. -->
+    <!-- YmnTube(settings cards): a row that opens a page. -->
     <ImageView
         android:id="@+id/settings_row_chevron"
         android:layout_width="20dp"

@@ -12,13 +12,13 @@ import androidx.core.view.WindowInsetsCompat;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * MEETUBE(youtube mode): Settings > Customization > YouTube mode. Video cards lose their rounded
+ * YmnTube(youtube mode): Settings > Customization > YouTube mode. Video cards lose their rounded
  * corners; the bottom bar uses the same full-width, square dock on every mobile screen. The shapes
- * are theme attributes (ThemeOverlay.MeeTube.YouTubeMode); screens with a bar let content reach the
+ * are theme attributes (ThemeOverlay.YmnTube.YouTubeMode); screens with a bar let content reach the
  * bottom edge ({@link MobileActivity#shouldInsetContentForNavigationBar}) and call {@link #dockBar}.
  */
 public final class YouTubeMode {
-    private static final String PREFS = "meetube_youtube_mode";
+    private static final String PREFS = "ymntube_youtube_mode";
 
     private YouTubeMode() {
     }
@@ -35,7 +35,7 @@ public final class YouTubeMode {
 
     static void applyTo(Context context, Resources.Theme theme) {
         if (isOn(context)) {
-            theme.applyStyle(R.style.ThemeOverlay_MeeTube_YouTubeMode, true);
+            theme.applyStyle(R.style.ThemeOverlay_YmnTube_YouTubeMode, true);
         }
     }
 

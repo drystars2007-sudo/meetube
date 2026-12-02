@@ -94,7 +94,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
     private final Map<String, Boolean> mShorts = new HashMap<>();
 
     /**
-     * MEETUBE(shorts): a downloaded short (a finished file, portrait, 3 minutes or less) plays in the
+     * YmnTube(shorts): a downloaded short (a finished file, portrait, 3 minutes or less) plays in the
      * Shorts player. Read from the file: a download never recorded it. Remembered per download.
      */
     public boolean isShort(@Nullable Video card) {

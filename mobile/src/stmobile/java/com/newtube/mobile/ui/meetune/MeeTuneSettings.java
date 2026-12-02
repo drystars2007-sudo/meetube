@@ -48,14 +48,14 @@ import java.util.Locale;
 
 /**
  * MEETUNE: MeeTune's settings and its Equalizer ({@link MeeTuneEq}), as pages of MeeTune's own screen,
- * drawn in MeeTube's settings look: the same row, header and note layouts on the same glass cards.
+ * drawn in YmnTube's settings look: the same row, header and note layouts on the same glass cards.
  * A page is one view that builds itself again when a value changes what it shows.
  */
 final class MeeTuneSettings {
     static final int SETTINGS = 1;
     static final int EQUALIZER = 2;
     static final int CUSTOMIZE = 3;
-    // The top page's sections, each its own page like MeeTube's settings.
+    // The top page's sections, each its own page like YmnTube's settings.
     static final int SOUND = 4;
     static final int STREAMING = 6;
     static final int CANVAS = 7;
@@ -134,7 +134,7 @@ final class MeeTuneSettings {
 
     // ------------------------------------------------------------------------------ pages
 
-    /** The top page, like MeeTube's: a row per section (names only), each opening its own page. */
+    /** The top page, like YmnTube's: a row per section (names only), each opening its own page. */
     private void settings() {
         // Accounts live in Home's corner menu.
         header(R.string.mobile_settings_group_app);
@@ -156,8 +156,8 @@ final class MeeTuneSettings {
         section(card, R.drawable.ic_mobile_car, CAR);
         section(card, R.drawable.ic_meetune_addon, ADD_ONS);
 
-        // The way back to MeeTube, as MeeTube's settings end with "MeeTune →".
-        mRoot.addView(MeeTune.switchLink(mActivity, getString(R.string.meetune_link_meetube),
+        // The way back to YmnTube, as YmnTube's settings end with "MeeTune →".
+        mRoot.addView(MeeTune.switchLink(mActivity, getString(R.string.meetune_link_ymntube),
                 v -> MeeTune.leave(mActivity)));
     }
 
@@ -259,7 +259,7 @@ final class MeeTuneSettings {
                     MeeTuneSpatial.headTracking(mActivity), false,
                     v -> MeeTuneSpatial.setHeadTracking(mActivity, !MeeTuneSpatial.headTracking(mActivity)));
         }
-        // MeeTube's headphone correction (AutoEq): one pick for both, it already runs on songs.
+        // YmnTube's headphone correction (AutoEq): one pick for both, it already runs on songs.
         card.addView(divider());
         String headphone = com.newtube.mobile.player.HeadphoneEq.name(mActivity);
         if (headphone.isEmpty()) {
@@ -271,7 +271,7 @@ final class MeeTuneSettings {
                     v -> com.newtube.mobile.ui.settings.HeadphonePicker.show(mActivity, this::rebuild));
         }
         // No Dolby row (like Prism): YouTube Music songs are stereo only, so the phone's own Dolby engine
-        // does it, on the session AudioEffects announces. MeeTube's Dolby-track switch stays in its video settings.
+        // does it, on the session AudioEffects announces. YmnTube's Dolby-track switch stays in its video settings.
         // Bit-perfect USB DAC output: Android 14+ only, greyed out below.
         card.addView(divider());
         boolean bitPerfect = MeeTuneBitPerfect.supported();
@@ -343,7 +343,7 @@ final class MeeTuneSettings {
         note(R.string.meetune_library_note);
     }
 
-    /** MeeTube's download folder for music and its download qualities; a song's own default. */
+    /** YmnTube's download folder for music and its download qualities; a song's own default. */
     private void downloads() {
         LinearLayout card = card();
         if (com.newtube.mobile.downloads.DownloadFolder.isSupported()) {
@@ -385,7 +385,7 @@ final class MeeTuneSettings {
         }
     }
 
-    /** MEETUBE(android auto, issue #253): how MeeTune plays in the car. */
+    /** YmnTube(android auto, issue #253): how MeeTune plays in the car. */
     private void car() {
         // Sideloaded apps only show in Android Auto once its developer setting "Unknown sources" is on.
         tip(card(), R.drawable.ic_mobile_car, getString(R.string.meetune_car_show),
@@ -467,7 +467,7 @@ final class MeeTuneSettings {
         tip(card, R.drawable.ic_player_queue, getString(R.string.meetune_spotify_import),
                 getString(R.string.meetune_spotify_import_summary), null, true, v -> MeeTuneLibrary.importSpotify(mActivity));
         card.addView(divider());
-        // MEETUNE(discord): the same Settings page as MeeTube's; songs show as "Listening to MeeTune".
+        // MEETUNE(discord): the same Settings page as YmnTube's; songs show as "Listening to MeeTune".
         tip(card, R.drawable.ic_meetune_addon, getString(R.string.discord_status), getString(R.string.discord_show_music_summary),
                 null, true, v -> mActivity.startActivity(com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(mActivity,
                         com.newtube.mobile.ui.settings.SettingsPages.DISCORD)));
@@ -688,7 +688,7 @@ final class MeeTuneSettings {
         }
     }
 
-    /** MeeTube's choice sheet (its settings' radio list in the frosted bottom sheet); a pick rebuilds the page. */
+    /** YmnTube's choice sheet (its settings' radio list in the frosted bottom sheet); a pick rebuilds the page. */
     private void choose(String title, String[] labels, @Nullable String[] notes, int current,
                         java.util.function.IntConsumer onPick) {
         com.google.android.material.bottomsheet.BottomSheetDialog sheet = Haptics.watch(
@@ -740,7 +740,7 @@ final class MeeTuneSettings {
         row(card, R.drawable.ic_settings_font, getString(R.string.mobile_settings_brand_opacity),
                 com.newtube.mobile.ui.common.BrandLabel.opacityName(mActivity, "meetune"), null, true,
                 v -> com.newtube.mobile.ui.common.BrandLabel.askOpacity(mActivity, "meetune", this::rebuild));
-        // MeeTube's own Search glow and Typing glow (Settings > Effects there): the same switches.
+        // YmnTube's own Search glow and Typing glow (Settings > Effects there): the same switches.
         pictured(Tiles.SEARCH_GLOW, row(card, 0, getString(R.string.mobile_settings_search_glow), getString(R.string.mobile_settings_search_glow_summary),
                 com.newtube.mobile.ui.search.SiriGlow.enabled(mActivity), false,
                 v -> com.newtube.mobile.ui.search.SiriGlow.setEnabled(mActivity,
@@ -771,7 +771,7 @@ final class MeeTuneSettings {
         pictured(Tiles.MT_MINI_LIKE, row(card, 0, getString(R.string.meetune_mini_like), getString(R.string.meetune_mini_like_summary),
                 MeeTune.miniLike(mActivity), false, v -> MeeTune.setMiniLike(mActivity, !MeeTune.miniLike(mActivity))),
                 () -> MeeTune.miniLike(mActivity));
-        // MeeTube's High performance mode (one setting for both): the display's top refresh rate.
+        // YmnTube's High performance mode (one setting for both): the display's top refresh rate.
         pictured(Tiles.MT_HIGH_REFRESH, row(card, 0, getString(R.string.mobile_settings_high_refresh),
                 mActivity.getString(R.string.mobile_settings_high_refresh_summary,
                         com.newtube.mobile.ui.common.HighRefresh.topRate(mActivity)),
@@ -786,7 +786,7 @@ final class MeeTuneSettings {
         }
     }
 
-    /** MEETUBE(font): the app's font, MeeTube's setting too (AppFont); it lands after a restart. */
+    /** YmnTube(font): the app's font, YmnTube's setting too (AppFont); it lands after a restart. */
     private void fonts() {
         String[] fonts = {com.newtube.mobile.ui.common.AppFont.SYSTEM,
                 com.newtube.mobile.ui.common.AppFont.GOOGLE_SANS, com.newtube.mobile.ui.common.AppFont.MINECRAFT,
@@ -884,7 +884,7 @@ final class MeeTuneSettings {
 
     // ------------------------------------------------------------------------------ controls
 
-    /** Dynamic | Manual, MeeTube's glass segmented control; the page changes once the pill has slid. */
+    /** Dynamic | Manual, YmnTube's glass segmented control; the page changes once the pill has slid. */
     private void modes() {
         FrameLayout frame = new FrameLayout(mActivity);
         frame.setPadding(dp(14), dp(8), dp(14), dp(8));
@@ -1173,9 +1173,9 @@ final class MeeTuneSettings {
         });
     }
 
-    // ------------------------------------------------------------------------------ MeeTube's settings look
+    // ------------------------------------------------------------------------------ YmnTube's settings look
 
-    /** A run of rows on MeeTube's settings glass card, inset and rounded as its cards are. */
+    /** A run of rows on YmnTube's settings glass card, inset and rounded as its cards are. */
     private LinearLayout card() {
         LinearLayout card = new LinearLayout(mActivity);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -1196,7 +1196,7 @@ final class MeeTuneSettings {
     }
 
     /**
-     * MEETUNE(customize): a switch row with a little picture of what it does in front, as MeeTube's
+     * MEETUNE(customize): a switch row with a little picture of what it does in front, as YmnTube's
      * Customization (Tiles): in colour when on, grey when off, and it flips with the switch.
      */
     private void pictured(int picture, View row, java.util.function.BooleanSupplier on) {
@@ -1302,7 +1302,7 @@ final class MeeTuneSettings {
     }
 
     /**
-     * A round glass knob, drawn as MeeTube's sliders draw theirs: white with a soft shadow at rest;
+     * A round glass knob, drawn as YmnTube's sliders draw theirs: white with a soft shadow at rest;
      * held ({@code lift} 1), a clear lens with a bright rim and a glint, what's under it showing through.
      */
     private static void glassKnob(Canvas canvas, Paint paint, Paint shadow, RectF oval, float cx, float cy,
@@ -1659,7 +1659,7 @@ final class MeeTuneSettings {
             mDp = context.getResources().getDisplayMetrics().density;
             mInk = ContextCompat.getColor(context, R.color.mobile_color_on_surface);
             TypedValue accent = new TypedValue();
-            mAccent = context.getTheme().resolveAttribute(R.attr.meetubeAccent, accent, true) ? accent.data : mInk;
+            mAccent = context.getTheme().resolveAttribute(R.attr.ymntubeAccent, accent, true) ? accent.data : mInk;
             mMotion = ValueAnimator.areAnimatorsEnabled() && !NavLens.lowEnd(context);
             mPaint.setStrokeCap(Paint.Cap.ROUND);
             mSpring = new SpringAnimation(mShare);

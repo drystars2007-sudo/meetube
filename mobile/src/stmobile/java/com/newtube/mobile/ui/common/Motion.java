@@ -50,7 +50,7 @@ public final class Motion {
     }
 
     /**
-     * MEETUBE(frost): {@code view} arrives out of frosted glass - it fades in while its blur clears,
+     * YmnTube(frost): {@code view} arrives out of frosted glass - it fades in while its blur clears,
      * on the GPU (RenderEffect, Android 12+; older ones get the fade alone). The blur is cleared at
      * the end, so scrolling and the glass that samples the page pay nothing afterwards. A new call
      * on the same view takes over from the running one.
@@ -86,7 +86,7 @@ public final class Motion {
     }
 
     /**
-     * MEETUBE(issue #273): a few small views (the mini card's buttons) clear together on ONE
+     * YmnTube(issue #273): a few small views (the mini card's buttons) clear together on ONE
      * animator, started after the next frame so it does not share its first frames with the screen
      * coming back to front (that made the per-view version stutter). The blur is lighter than a
      * page's: an icon sharpens instead of smearing across its own bounds.
@@ -140,7 +140,7 @@ public final class Motion {
         });
     }
 
-    /** MEETUBE(frost): stop a running frost on {@code view}; its blur clears, its alpha stays. */
+    /** YmnTube(frost): stop a running frost on {@code view}; its blur clears, its alpha stays. */
     public static void stopFrost(android.view.View view) {
         Object running = view.getTag(com.liskovsoft.smartyoutubetv2.tv.R.id.mobile_frost_animator);
         view.setTag(com.liskovsoft.smartyoutubetv2.tv.R.id.mobile_frost_animator, null);
@@ -149,7 +149,7 @@ public final class Motion {
         }
     }
 
-    /** MEETUBE(motion): the same pop, barely there - for a whole bar acknowledging a change. */
+    /** YmnTube(motion): the same pop, barely there - for a whole bar acknowledging a change. */
     public static void nudge(android.view.View view) {
         pop(view, 0.965f, 1.015f);
     }

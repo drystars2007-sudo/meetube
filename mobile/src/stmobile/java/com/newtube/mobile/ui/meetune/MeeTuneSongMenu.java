@@ -22,8 +22,8 @@ import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 
 /**
- * A song's menu on MeeTube's frosted glass, in YouTube Music's order: Like, Dislike and Share across
- * the top, then its rows. Each action is MeeTube's own where it has one. MeeTune's lists open it from
+ * A song's menu on YmnTube's frosted glass, in YouTube Music's order: Like, Dislike and Share across
+ * the top, then its rows. Each action is YmnTube's own where it has one. MeeTune's lists open it from
  * a song's More; the music player opens it from its More, with its own rows added.
  */
 public final class MeeTuneSongMenu {
@@ -392,7 +392,7 @@ public final class MeeTuneSongMenu {
         place(a, popup, null, true);
     }
 
-    /** A frosted popup like MeeTube's: the page copied as it opens, blurred inside its corners; scrolls when taller than the screen. */
+    /** A frosted popup like YmnTube's: the page copied as it opens, blurred inside its corners; scrolls when taller than the screen. */
     static PopupWindow glassPopup(Activity a, LinearLayout content, int widthDp, int cornerDp) {
         content.setOrientation(LinearLayout.VERTICAL);
         int pad = MeeTuneAdapter.dp(a, 6);

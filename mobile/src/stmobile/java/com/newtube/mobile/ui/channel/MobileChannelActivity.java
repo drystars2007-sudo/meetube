@@ -80,7 +80,7 @@ public class MobileChannelActivity extends MobileActivity
          * for the next page, so a tab whose cards were all Shorts can still continue.
          */
         VideoGroup group;
-        /** MEETUBE(shorts): the channel's Shorts tab - its shorts stay, as tall cards. */
+        /** YmnTube(shorts): the channel's Shorts tab - its shorts stay, as tall cards. */
         boolean shorts;
         /** Issue #50: where the tab was left; picking it again goes back there. */
         @Nullable
@@ -110,14 +110,14 @@ public class MobileChannelActivity extends MobileActivity
     /** The header holds a real channel name (from the card, or from the loaded videos). */
     private boolean mTitleFromCard;
     private ImageButton mBackButton;
-    /** MEETUBE(channel sort, issue #5): ChannelPresenter's sorted page arrives as this group id. */
+    /** YmnTube(channel sort, issue #5): ChannelPresenter's sorted page arrives as this group id. */
     private static final int SORTED_GROUP_ID = 144;
     /** The tab the sort was asked from: the sorted videos replace its contents. */
     private int mSortTargetId = -1;
     private View mSearchBox;
     private android.widget.EditText mSearchField;
     private boolean mSearchOpen;
-    /** MEETUBE(channel search): the searched tab as it was, put back when the search closes. */
+    /** YmnTube(channel search): the searched tab as it was, put back when the search closes. */
     @Nullable
     private Section mSearchBackup;
     private MobileMiniPlayerController mMiniPlayer;
@@ -196,7 +196,7 @@ public class MobileChannelActivity extends MobileActivity
         mPresenter.onViewInitialized();
     }
 
-    /** MEETUBE(channel header, issue #10): the channel's UC id the header shows, once asked for. */
+    /** YmnTube(channel header, issue #10): the channel's UC id the header shows, once asked for. */
     @Nullable
     private String mHeaderChannelId;
     /** A link-opened channel's "@handle" and, once resolved, its UC id. */
@@ -249,7 +249,7 @@ public class MobileChannelActivity extends MobileActivity
         setTextOrGone(R.id.mobile_channel_handle, info.handle);
         setTextOrGone(R.id.mobile_channel_stats, info.stats);
         TextView description = setTextOrGone(R.id.mobile_channel_description, info.description);
-        // MEETUBE(issue #310): its links, other channels included, open like the video description's.
+        // YmnTube(issue #310): its links, other channels included, open like the video description's.
         if (!android.text.TextUtils.isEmpty(info.description)) {
             android.text.SpannableString linked = new android.text.SpannableString(info.description);
             android.text.util.Linkify.addLinks(linked, android.text.util.Linkify.WEB_URLS);
@@ -270,7 +270,7 @@ public class MobileChannelActivity extends MobileActivity
             com.newtube.mobile.ui.common.ChannelAvatars.put(this, channelId, info.title, info.avatarUrl);
             glide.load(info.avatarUrl).circleCrop().placeholder(avatar.getDrawable()).transition(fade).into(avatar);
         }
-        // MEETUBE(issue #73): live now - YouTube's red ring and badge; a tap on the avatar watches the stream.
+        // YmnTube(issue #73): live now - YouTube's red ring and badge; a tap on the avatar watches the stream.
         boolean live = info.liveVideoId != null;
         if (live) {
             com.newtube.mobile.ui.common.LiveRingView.markLive(channelId);
@@ -303,7 +303,7 @@ public class MobileChannelActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(channel subscribe): the channel whose subscribed state was asked for, once. */
+    /** YmnTube(channel subscribe): the channel whose subscribed state was asked for, once. */
     @Nullable
     private String mSubscribeStateFor;
     @Nullable
@@ -370,7 +370,7 @@ public class MobileChannelActivity extends MobileActivity
         showBell(on);
     }
 
-    /** MEETUBE(issue #239): the new-uploads bell, beside Subscribed only. */
+    /** YmnTube(issue #239): the new-uploads bell, beside Subscribed only. */
     private void showBell(boolean subscribed) {
         String id = mHeaderChannelId;
         if (!subscribed || id == null) {
@@ -378,7 +378,7 @@ public class MobileChannelActivity extends MobileActivity
             return;
         }
         boolean on = com.newtube.mobile.notify.NewUploadsWorker.isBellOn(this, id);
-        mBell.setImageResource(on ? R.drawable.ic_meetube_bell_on : R.drawable.ic_meetube_bell_off);
+        mBell.setImageResource(on ? R.drawable.ic_ymntube_bell_on : R.drawable.ic_ymntube_bell_off);
         mBell.setContentDescription(getString(on ? R.string.mobile_channel_bell_on : R.string.mobile_channel_bell_off));
         if (mBell.getVisibility() != View.VISIBLE) {
             mBell.setAlpha(0f);
@@ -489,7 +489,7 @@ public class MobileChannelActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(channel search): the bar's magnifier pill grows into a search field (the title and
+     * YmnTube(channel search): the bar's magnifier pill grows into a search field (the title and
      * pills fade out). YouTube's own search inside this channel fills the open tab like a sort;
      * closing it (X or back) puts the tab back as it was.
      */
@@ -926,7 +926,7 @@ public class MobileChannelActivity extends MobileActivity
         });
     }
 
-    /** MEETUBE(channel nav): Browse's docked tab bar over the channel, as Search has it. None without a Browse. */
+    /** YmnTube(channel nav): Browse's docked tab bar over the channel, as Search has it. None without a Browse. */
     private void setupNavPill() {
         View pill = findViewById(R.id.mobile_nav_glass);
         com.google.android.material.bottomnavigation.BottomNavigationView bar = findViewById(R.id.mobile_bottom_nav);
@@ -946,7 +946,7 @@ public class MobileChannelActivity extends MobileActivity
             com.newtube.mobile.ui.common.YouTubeMode.marginBottom(findViewById(R.id.mobile_mini_player), height + gap);
         });
         com.newtube.mobile.ui.common.NavHider navHider = new com.newtube.mobile.ui.common.NavHider(pill);
-        navHider.setOnSlide(navY -> { // MEETUBE(issue #125): the mini card rides the nav bar, as on Home
+        navHider.setOnSlide(navY -> { // YmnTube(issue #125): the mini card rides the nav bar, as on Home
             if (mMiniPlayer != null) { // null-safe, as Search's (whose pill comes first)
                 mMiniPlayer.followNav(navY);
             }
@@ -963,7 +963,7 @@ public class MobileChannelActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(glass): the top bar and the tabs frost the page scrolling under them. The tabs float
+     * YmnTube(glass): the top bar and the tabs frost the page scrolling under them. The tabs float
      * outside the page (a GlassSource can't hold its own glass), so they follow their place in the
      * app bar; the header fades over its last stretch under the top bar, or its bottom strip would
      * stay there, blurred, over the cards going by.
@@ -1105,7 +1105,7 @@ public class MobileChannelActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(shorts): the channel's Shorts tab - its shorts open the Shorts player, as YouTube's
+     * YmnTube(shorts): the channel's Shorts tab - its shorts open the Shorts player, as YouTube's
      * tab does (a tile that only opens a Shorts list still goes).
      */
     private static List<Video> shortsOf(@Nullable List<Video> videos) {
@@ -1121,7 +1121,7 @@ public class MobileChannelActivity extends MobileActivity
         return shorts;
     }
 
-    /** MEETUBE(shorts): the Shorts tab's view counts by video id, for {@link #mShortsViewsFor}. */
+    /** YmnTube(shorts): the Shorts tab's view counts by video id, for {@link #mShortsViewsFor}. */
     private final Map<String, String> mShortsViews = new HashMap<>();
     @Nullable
     private String mShortsViewsFor;
@@ -1158,7 +1158,7 @@ public class MobileChannelActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(shorts): every video column is this many spans wide, so the Shorts tab's tiles sit
+     * YmnTube(shorts): every video column is this many spans wide, so the Shorts tab's tiles sit
      * that many to a column: three, or two from four columns on (issue #254: three per column
      * made a sideways tablet's row twelve tiny tiles).
      */
@@ -1314,7 +1314,7 @@ public class MobileChannelActivity extends MobileActivity
         // pill and it jumped up on landing.
         View card = findViewById(R.id.mobile_mini_player);
         int margin = ((android.view.ViewGroup.MarginLayoutParams) card.getLayoutParams()).bottomMargin;
-        // MEETUBE(issue #125): lower by the card's home offset while a scroll has the nav away.
+        // YmnTube(issue #125): lower by the card's home offset while a scroll has the nav away.
         float homeY = mMiniPlayer != null ? mMiniPlayer.homeY() : 0f;
         return Math.max(0, margin - Math.round(12 * getResources().getDisplayMetrics().density + homeY));
     }
@@ -1385,7 +1385,7 @@ public class MobileChannelActivity extends MobileActivity
             int id = group.getId();
             if (id == SORTED_GROUP_ID && group.getAction() != VideoGroup.ACTION_REPLACE
                     && mSections.containsKey(mSortTargetId)) {
-                id = mSortTargetId; // MEETUBE(channel sort): the sorted list's next pages
+                id = mSortTargetId; // YmnTube(channel sort): the sorted list's next pages
             }
             Section section = mSections.get(id);
             boolean isNewSection = section == null;
@@ -1419,7 +1419,7 @@ public class MobileChannelActivity extends MobileActivity
             int shortsDropped = (group.getVideos() != null ? group.getVideos().size() : 0)
                     - (shown != null ? shown.size() : 0);
             mShortsEmptied |= content && shortsDropped > 0;
-            // The channel's Shorts section keeps its shorts (MEETUBE: the Shorts tab), unless the
+            // The channel's Shorts section keeps its shorts (YmnTube: the Shorts tab), unless the
             // service already emptied it under a stored "Hide shorts from a channel". Any other
             // section keeps its tab while it has more to load, even if this page was all Shorts
             // (its last Short is the next page's anchor); one with nothing now and nothing more to

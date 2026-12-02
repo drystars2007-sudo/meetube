@@ -17,12 +17,12 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 /**
- * MEETUBE(subtitles): a download can bring one subtitle track with it, the language picked in its
+ * YmnTube(subtitles): a download can bring one subtitle track with it, the language picked in its
  * dialog (remembered for the next one). Saved as {@code subtitles/<videoId>.<lang>.<ext>} in the
  * app's files; a downloaded video's playback merges it in (Media3PlayerController.openUrlList).
  */
 public final class DownloadSubtitles {
-    private static final String PREFS = "meetube_downloads";
+    private static final String PREFS = "ymntube_downloads";
     private static final String KEY_LANG = "subtitle_lang"; // "" = off
 
     private DownloadSubtitles() {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  MEETUBE(description): YouTube's Description panel, opened from the watch page's title. A title +
+  YmnTube(description): YouTube's Description panel, opened from the watch page's title. A title +
   close header, then the video title, a Likes / Views / date row (DescriptionSheet fills it) and the
   description. Title and description are selectable: long-press to copy; links still open on a tap.
   The frame is the frosted sheet glass; its height is capped from code so it stops under the video.

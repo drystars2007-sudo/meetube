@@ -34,7 +34,7 @@ import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 
 /**
- * MEETUBE(home autoplay): the muted preview that plays on the centred Home card, as YouTube's does.
+ * YmnTube(home autoplay): the muted preview that plays on the centred Home card, as YouTube's does.
  * One small ExoPlayer on a TextureView: it resolves the video's /player answer, builds the same DASH
  * source the main player would (same transports and media cache), and plays it capped to 480p.
  * Muted by default; captions off by default, drawn by the caller from {@link Callback#onCues}.
@@ -126,7 +126,7 @@ public final class HomePreviewPlayer {
                 ExoPlayer player = player();
                 player.setMediaSource(result);
                 player.setVolume(mMuted ? 0f : 1f);
-                if (!mMuted) com.newtube.mobile.ui.meetune.MeeTubeSongPill.quiet(); // MEETUNE(song pill): the preview's sound wins
+                if (!mMuted) com.newtube.mobile.ui.meetune.YmnTubeSongPill.quiet(); // MEETUNE(song pill): the preview's sound wins
                 player.prepare();
                 player.setPlayWhenReady(true);
                 NetPath.log("home-preview play video=" + mVideoId);
@@ -145,7 +145,7 @@ public final class HomePreviewPlayer {
     public void setMuted(boolean muted) {
         mMuted = muted;
         if (mPlayer != null) {
-            if (!muted) com.newtube.mobile.ui.meetune.MeeTubeSongPill.quiet(); // MEETUNE(song pill): turned up, the song pauses
+            if (!muted) com.newtube.mobile.ui.meetune.YmnTubeSongPill.quiet(); // MEETUNE(song pill): turned up, the song pauses
             mPlayer.setVolume(muted ? 0f : 1f);
         }
     }

@@ -310,7 +310,7 @@ public class MobileAppDialogActivity extends MobileActivity implements AppDialog
     }
 
     /**
-     * MEETUBE(sheet-landscape): over the fullscreen video a picker is the gear sheet's twin
+     * YmnTube(sheet-landscape): over the fullscreen video a picker is the gear sheet's twin
      * (MobilePlaybackActivity.showPlayerSheet): it stops short of the top, the video in sight above
      * it, and when its list does not fit the last row shows cut about in half, fading out. The 72%
      * cap let a sheet with a title run into the top edge, its handle cut off.
@@ -320,7 +320,7 @@ public class MobileAppDialogActivity extends MobileActivity implements AppDialog
                 || getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE) {
             return;
         }
-        // MEETUBE(issue #258): fitted from where the rows sit, so a refit while the list scrolls
+        // YmnTube(issue #258): fitted from where the rows sit, so a refit while the list scrolls
         // gave another height each layout and the sheet jumped under the finger. Like PeekFit, the
         // sheet keeps its height once the list is dragged.
         if (!mListDragged || mFittedListHeight <= 0) {
@@ -449,7 +449,7 @@ public class MobileAppDialogActivity extends MobileActivity implements AppDialog
         mScrim.setVisibility(View.VISIBLE);
         mHandle.setVisibility(View.VISIBLE);
         mContent.setBackgroundResource(R.drawable.bg_glass_sheet);
-        // MEETUBE(glass): frosted with the screen under this one, once laid out.
+        // YmnTube(glass): frosted with the screen under this one, once laid out.
         mContent.post(() -> {
             android.app.Activity page = com.newtube.mobile.ui.common.SheetGlass.backdrop();
             com.newtube.mobile.ui.common.SheetGlass.frost(mContent, page);
@@ -628,7 +628,7 @@ public class MobileAppDialogActivity extends MobileActivity implements AppDialog
     private VelocityTracker mDragVelocity;
 
     /**
-     * MEETUBE(sheet drag): the sheet follows a finger dragged down, from its handle and title or from
+     * YmnTube(sheet drag): the sheet follows a finger dragged down, from its handle and title or from
      * the list once it is at its top, and on release closes or springs back. Without this the
      * header's touches fell through to the scrim, whose click closed the sheet at once on any drag.
      */

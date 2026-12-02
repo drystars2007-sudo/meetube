@@ -65,7 +65,7 @@ final class WatchButtonsEditor extends RecyclerView.Adapter<RecyclerView.ViewHol
             list.setAdapter(editor);
             editor.mTouchHelper.attachToRecyclerView(list);
             android.content.SharedPreferences prefs =
-                    parent.getContext().getSharedPreferences("meetube_ui", Context.MODE_PRIVATE); // WatchLook's
+                    parent.getContext().getSharedPreferences("ymntube_ui", Context.MODE_PRIVATE); // WatchLook's
             list.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
                 @Override
                 public void onViewAttachedToWindow(@NonNull View v) {

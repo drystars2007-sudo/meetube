@@ -14,7 +14,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- MEETUBE(glass): the page is a GlassSource; the top bar and the tabs float over it as frosted
+    <!-- YmnTube(glass): the page is a GlassSource; the top bar and the tabs float over it as frosted
          glass (Glass.blur), so the header and the cards scroll under them. -->
     <com.newtube.mobile.ui.common.GlassSource
         android:id="@+id/mobile_channel_glass_source"
@@ -22,7 +22,7 @@
         android:layout_height="match_parent"
         android:background="@color/mobile_color_background">
 
-    <!-- MEETUBE(channel header, issue #10): the header scrolls away with the cards; the tabs stay.
+    <!-- YmnTube(channel header, issue #10): the header scrolls away with the cards; the tabs stay.
          The page starts under the top bar (padding, not clipped) and the cards run up under the
          bar and the tabs: -104dp = bar 56dp + tabs 48dp, given back as the grids' top padding, so
          the first card still starts right under the tabs. -->
@@ -77,7 +77,7 @@
         <include layout="@layout/mobile_page_load_state" />
 
         <ProgressBar
-            style="@style/Widget.MeeTube.GlassSpinner"
+            style="@style/Widget.YmnTube.GlassSpinner"
             android:id="@+id/mobile_channel_progress"
             android:layout_gravity="center"
             android:visibility="gone" />
@@ -117,7 +117,7 @@
         android:layout_height="@dimen/mobile_title_bar_height"
         app:glassCornerRadius="0dp"
         app:glassLiquid="false"
-        app:glassTint="@color/meetube_glass_tint">
+        app:glassTint="@color/ymntube_glass_tint">
 
     <LinearLayout
         android:id="@+id/mobile_channel_toolbar"
@@ -150,7 +150,7 @@
             android:textStyle="bold"
             tools:text="Some Channel" />
 
-        <!-- MEETUBE(channel search): a magnifier pill; a tap grows it into a search field across
+        <!-- YmnTube(channel search): a magnifier pill; a tap grows it into a search field across
              the bar (title and pills fade out), searching this channel's videos by name. -->
         <LinearLayout
             android:id="@+id/mobile_channel_search_box"
@@ -188,7 +188,7 @@
                 android:padding="0dp"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textColorHint="@color/mobile_color_on_surface_secondary"
-                android:textCursorDrawable="@drawable/meetube_search_cursor"
+                android:textCursorDrawable="@drawable/ymntube_search_cursor"
                 android:textSize="14sp"
                 android:visibility="gone" />
 
@@ -219,7 +219,7 @@
             android:textColor="@color/mobile_color_on_surface"
             android:textSize="13sp" />
 
-        <!-- MEETUBE(channel sort, issues #5, #295): Latest / Popular / Oldest for the open tab.
+        <!-- YmnTube(channel sort, issues #5, #295): Latest / Popular / Oldest for the open tab.
              A labeled pill (the old tune icon went unnoticed); it shows the tab's picked order. -->
         <TextView
             android:id="@+id/mobile_channel_sort"
@@ -252,7 +252,7 @@
         android:layout_marginTop="@dimen/mobile_title_bar_height"
         app:glassCornerRadius="0dp"
         app:glassLiquid="false"
-        app:glassTint="@color/meetube_glass_tint">
+        app:glassTint="@color/ymntube_glass_tint">
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/mobile_channel_tabs"
@@ -269,22 +269,22 @@
 
     </com.newtube.mobile.ui.common.GlassView>
 
-    <!-- MEETUBE(channel nav): Browse's full-width docked nav over the channel, its source tab lit
+    <!-- YmnTube(channel nav): Browse's full-width docked nav over the channel, its source tab lit
          (MobileBrowseActivity.copyNavTabs); slides away as the page scrolls down. -->
     <com.newtube.mobile.ui.common.GlassView
         android:id="@+id/mobile_nav_glass"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginHorizontal="?attr/meetubeNavSideMargin"
-        android:layout_marginBottom="?attr/meetubeNavBottomMargin"
+        android:layout_marginHorizontal="?attr/ymntubeNavSideMargin"
+        android:layout_marginBottom="?attr/ymntubeNavBottomMargin"
         android:elevation="6dp"
         android:padding="6dp"
         android:visibility="gone"
-        app:glassCornerRadius="?attr/meetubeNavCorner"
-        app:glassMaxWidth="?attr/meetubeNavMaxWidth"
-        app:glassLiquid="?attr/meetubeNavLiquid"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassCornerRadius="?attr/ymntubeNavCorner"
+        app:glassMaxWidth="?attr/ymntubeNavMaxWidth"
+        app:glassLiquid="?attr/ymntubeNavLiquid"
+        app:glassTint="?attr/ymntubeNavTint">
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/mobile_bottom_nav"
@@ -292,7 +292,7 @@
             android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             app:elevation="0dp"
-            app:itemBackground="?attr/meetubeNavItemBackground"
+            app:itemBackground="?attr/ymntubeNavItemBackground"
             app:itemIconSize="24dp"
             app:itemIconTint="@color/mobile_bottom_nav_item"
             app:itemRippleColor="@android:color/transparent"

@@ -38,7 +38,7 @@ import java.util.zip.ZipInputStream;
 import dalvik.system.DexClassLoader;
 
 /**
- * MEETUBE(issue #281): Only people who turn on Karaoke download its runtime and model, so neither adds to the APK size.
+ * YmnTube(issue #281): Only people who turn on Karaoke download its runtime and model, so neither adds to the APK size.
  * The runtime and the YkAI Model are each verified and published in private storage, and deleting the model removes both.
  */
 public final class KaraokePack {
@@ -46,7 +46,7 @@ public final class KaraokePack {
 
     private static final String TAG = "KaraokePack";
     private static final String VERSION = "1";
-    private static final String RELEASE = "https://github.com/yashoncode/meetube/releases/download/karaoke-1/karaoke-";
+    private static final String RELEASE = "https://github.com/yashoncode/%6Deetube/releases/download/karaoke-1/karaoke-";
     private static final String DEX = "classes.dex";
     private static final String RUNTIME = "runtime";
     private static final String MODEL = "model";

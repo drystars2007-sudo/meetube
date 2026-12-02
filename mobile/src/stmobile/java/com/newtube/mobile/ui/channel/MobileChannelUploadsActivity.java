@@ -104,7 +104,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
     private PageLoadState mLoadState;
 
     private final List<Video> mVideos = new ArrayList<>();
-    /** MEETUBE(playlist page): all entries in server order, including cards hidden by ShortsFilter. */
+    /** YmnTube(playlist page): all entries in server order, including cards hidden by ShortsFilter. */
     private final List<Video> mPlaylistVideos = new ArrayList<>();
     private static final int BULK_NONE = 0;
     private static final int BULK_SORT = 1;
@@ -132,7 +132,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
     private boolean mShortsEmptied;
     /** NEWTUBE(shorts): onDestroy has begun - the presenter's teardown must not page on. */
     private boolean mTornDown;
-    /** MEETUBE(#65): the playlist found to be the user's own (its cards swipe out of it), and its name. */
+    /** YmnTube(#65): the playlist found to be the user's own (its cards swipe out of it), and its name. */
     @Nullable private String mOwnPlaylistId;
     @Nullable private String mOwnPlaylistTitle;
     /** The playlist already asked about, so each one is checked once. */
@@ -251,14 +251,14 @@ public class MobileChannelUploadsActivity extends MobileActivity
         mProgressBar = findViewById(R.id.mobile_channel_uploads_progress);
         mTitleView = findViewById(R.id.mobile_channel_uploads_title);
         mBackButton = findViewById(R.id.mobile_channel_uploads_back);
-        // MEETUBE(glass): the top bar frosts the cover and cards scrolling under it, like Settings'.
+        // YmnTube(glass): the top bar frosts the cover and cards scrolling under it, like Settings'.
         com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_channel_uploads_bar),
                 findViewById(R.id.mobile_channel_uploads_glass));
         mBackdrop = new PlaylistBackdrop(findViewById(R.id.mobile_channel_uploads_ambient),
                 findViewById(R.id.mobile_channel_uploads_backdrop));
         mPlayAllButton = findViewById(R.id.mobile_channel_uploads_play_all);
         mSwipe = findViewById(R.id.mobile_channel_uploads_swipe);
-        // MEETUBE(playlist page): the list runs under the toolbar now; the refresh spinner starts below it.
+        // YmnTube(playlist page): the list runs under the toolbar now; the refresh spinner starts below it.
         int bar = getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
         float dp = getResources().getDisplayMetrics().density;
         mSwipe.setProgressViewOffset(false, bar - Math.round(40 * dp), bar + Math.round(24 * dp));
@@ -349,11 +349,11 @@ public class MobileChannelUploadsActivity extends MobileActivity
                 applyToolbarTitleAlpha(dy);
             }
         });
-        // MEETUBE(#65): in the user's own playlist a card swiped sideways leaves it (Undo on the snackbar).
+        // YmnTube(#65): in the user's own playlist a card swiped sideways leaves it (Undo on the snackbar).
         new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.START | ItemTouchHelper.END) {
             @Override
             public int getDragDirs(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder holder) {
-                // MEETUBE(playlist page): any ordering gesture belongs to Manual, outside a full-playlist load.
+                // YmnTube(playlist page): any ordering gesture belongs to Manual, outside a full-playlist load.
                 return mSort == PlaylistSort.MANUAL && !playlistBusy()
                         ? super.getDragDirs(recyclerView, holder) : 0;
             }
@@ -383,17 +383,17 @@ public class MobileChannelUploadsActivity extends MobileActivity
         return opener != null ? opener.getPlaylistId() : null;
     }
 
-    /** MEETUBE(playlist page): + is for Watch later and your own playlists (Liked videos fills by liking). */
+    /** YmnTube(playlist page): + is for Watch later and your own playlists (Liked videos fills by liking). */
     private void updateCanAdd() {
         String id = openerPlaylistId();
         mHeaderAdapter.setCanAdd(id != null && !"LL".equals(id) && ("WL".equals(id) || isOwnPlaylistShown()));
-        // MEETUBE(issue #242): Save on every playlist but the account's own ones and its Watch later
+        // YmnTube(issue #242): Save on every playlist but the account's own ones and its Watch later
         // and Liked videos; radio mixes are endless, so they aren't kept either.
         mHeaderAdapter.setSaveState(id != null && id.length() > 4 && !id.startsWith("RD") && !isOwnPlaylistShown(),
                 savedPin(id) != null);
     }
 
-    /** MEETUBE(issue #242): this playlist's entry among the items saved (pinned) to You, if any. */
+    /** YmnTube(issue #242): this playlist's entry among the items saved (pinned) to You, if any. */
     @Nullable
     private Video savedPin(@Nullable String playlistId) {
         if (playlistId == null) {
@@ -409,7 +409,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #242): Save keeps the playlist on this phone, in You's Saved playlists, signed in
+     * YmnTube(issue #242): Save keeps the playlist on this phone, in You's Saved playlists, signed in
      * or not. Signed in, it is also saved to the account's library, as YouTube's own Save does.
      * Removing only takes it out of You: removing from the account goes through YouTube's delete
      * call, which deletes the playlist outright when it is the user's own.
@@ -449,7 +449,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
         return mOwnPlaylistId != null && mOwnPlaylistId.equals(openerPlaylistId());
     }
 
-    /** MEETUBE(#65): once per playlist, with its first video: the menu's own-playlist test. */
+    /** YmnTube(#65): once per playlist, with its first video: the menu's own-playlist test. */
     private void checkOwnPlaylist() {
         String playlistId = openerPlaylistId();
         if (playlistId == null || playlistId.equals(mOwnCheckedFor)) {
@@ -556,7 +556,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(playlist page): playlist items (Liked videos, Watch later) never say they are Shorts,
+     * YmnTube(playlist page): playlist items (Liked videos, Watch later) never say they are Shorts,
      * but YouTube serves a Short's thumbnail as a vertical-crop sddefault with this sqp, which a
      * regular video's never carries. Up to 3 minutes, as a Short can run. Checked on a real
      * Liked videos list: every Short had it, no long video did.
@@ -581,7 +581,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(playlist page): a Short opens the Shorts player with the list's Shorts as its queue, in
+     * YmnTube(playlist page): a Short opens the Shorts player with the list's Shorts as its queue, in
      * the order shown. Marked copies, so the cards here keep their look.
      */
     private Video queueShorts(Video tapped) {
@@ -782,9 +782,9 @@ public class MobileChannelUploadsActivity extends MobileActivity
         return true;
     }
 
-    /** MEETUBE(playlist page): keep the server order as the source for Manual and pagination. */
+    /** YmnTube(playlist page): keep the server order as the source for Manual and pagination. */
     private void submitVideos() {
-        // MEETUBE(playlist page): All | Videos | Shorts, then the sort, over the kept entries.
+        // YmnTube(playlist page): All | Videos | Shorts, then the sort, over the kept entries.
         boolean hasShorts = false;
         List<Video> filtered = new ArrayList<>();
         for (Video video : mVideos) {
@@ -886,7 +886,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(playlist page): Download loads every page, then opens the selection with every shown
+     * YmnTube(playlist page): Download loads every page, then opens the selection with every shown
      * video ticked, so the whole list is one tap away and any video can be left out first.
      */
     private void downloadAll() {
@@ -981,7 +981,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
                 failPlaylistLoad();
                 return;
             }
-            // MEETUBE(playlist page): use the presenter's continuation, anchored in server order.
+            // YmnTube(playlist page): use the presenter's continuation, anchored in server order.
             mPresenter.onScrollEnd(anchor);
             return;
         }
@@ -1052,7 +1052,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
         if (mPresenter != null) {
             mPresenter.onViewResumed();
         }
-        // MEETUBE(playlist page): back from + search with videos added: show them.
+        // YmnTube(playlist page): back from + search with videos added: show them.
         String playlistId = openerPlaylistId();
         if (playlistId != null && com.newtube.mobile.ui.search.MobileSearchActivity.consumeAdded(playlistId)
                 && mPresenter != null && !playlistBusy()) {
@@ -1254,7 +1254,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
     public void showProgressBar(boolean show) {
         runOnUiThread(() -> {
             mPageLoading = show;
-            // MEETUBE(playlist page): bulk paging uses the chip spinner and continues after Rx completes.
+            // YmnTube(playlist page): bulk paging uses the chip spinner and continues after Rx completes.
             if (mBulkAction != BULK_NONE) {
                 mProgressBar.setVisibility(View.GONE);
                 if (!show) {

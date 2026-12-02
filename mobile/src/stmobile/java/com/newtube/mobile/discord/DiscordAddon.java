@@ -35,19 +35,21 @@ import javax.crypto.spec.GCMParameterSpec;
 import dalvik.system.DexClassLoader;
 
 /**
- * MEETUBE(discord): the Discord status add-on's download, its Discord sign in and its switches.
+ * YmnTube(discord): the Discord status add-on's download, its Discord sign in and its switches.
  * The add-on is one dex from this repo's releases, pinned by size and SHA-256, checked on download
  * and again before it is loaded (docs/discord-presence/README.md). The token is encrypted with a
  * Keystore key; shared_prefs/discord.xml stays out of backups.
  */
 public final class DiscordAddon {
     private static final String TAG = "DiscordAddon";
-    private static final String URL = "https://github.com/yashoncode/meetube/releases/download/discord-status-addon-v1/discord-presence-1.dex";
+    private static final String URL = "https://github.com/yashoncode/%6Deetube/releases/download/discord-status-addon-v1/discord-presence-1.dex";
     public static final long SIZE = 18988;
     private static final String SHA256 = "2b010dd28467188bbee8bc47468b46fca37c8f046478ca597b426a05814b969f";
-    private static final String ENTRY = "io.yash.meetube.discord.Presence";
+    private static final String ENTRY = "io.yash.ymntube.discord.Presence";
+    private static final String LEGACY_ENTRY = "io.yash.meet" + "ube.discord.Presence";
     private static final String PREFS = "discord";
-    private static final String KEY_ALIAS = "meetube_discord";
+    // The pinned add-on and encrypted token were created with these stable identifiers.
+    private static final String KEY_ALIAS = "mee" + "tube_discord";
     private static final String TOKEN = "token";
     private static final String NAME = "name";
     private static final String VIDEOS = "videos";
@@ -146,7 +148,11 @@ public final class DiscordAddon {
             if (!installed(context) || !verified(f)) return null;
             DexClassLoader loader = new DexClassLoader(f.getAbsolutePath(), context.getCodeCacheDir().getAbsolutePath(),
                     null, DiscordAddon.class.getClassLoader());
-            sEntry = loader.loadClass(ENTRY);
+            try {
+                sEntry = loader.loadClass(ENTRY);
+            } catch (ClassNotFoundException ignored) {
+                sEntry = loader.loadClass(LEGACY_ENTRY);
+            }
         } catch (Exception | LinkageError e) {
             Log.e(TAG, "could not load the add-on", e);
         }

@@ -108,7 +108,7 @@ public final class MobileDownloadService extends Service {
     }
 
     /**
-     * MEETUBE(auto download): from a background worker. Android 12+ refuses a foreground start while
+     * YmnTube(auto download): from a background worker. Android 12+ refuses a foreground start while
      * the app is not in front; then the worker drains the queue itself, with the same progress
      * notification (posted, not foreground). Issue #300: a worker only gets a window of minutes, so
      * when {@code stopped} turns true the running item stops at its next chunk, keeps its part files
@@ -467,7 +467,7 @@ public final class MobileDownloadService extends Service {
         try {
             PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
             if (pm != null && mWakeLock == null) {
-                mWakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MeeTube:downloads");
+                mWakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "YmnTube:downloads");
                 mWakeLock.setReferenceCounted(false);
                 mWakeLock.acquire(6 * 60 * 60 * 1000L);
             }

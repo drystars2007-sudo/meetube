@@ -138,7 +138,7 @@ is a stopgap for the other.
 - **Reference implementations:** protocol doc = thibauts/node-castv2; Java senders =
   vitalidze/chromecast-java-api-v2 and DigitalMediaServer/Cast-API (Apache-2.0, OK to
   build from). Grayjay's `StateCasting.kt` is the architecture reference but is
-  FUTO Source-First licensed — **read, never copy** (its non-commercial terms clash with MeeTube's GPLv3).
+  FUTO Source-First licensed — **read, never copy** (its non-commercial terms clash with YmnTube's GPLv3).
 - **Range requests:** pass `Range` headers through untouched. Do NOT mirror ranges
   into query params — see the `GOOGLEVIDEO_RANGE_QUERY` post-mortem in HANDOFF.
 
@@ -163,7 +163,7 @@ is a stopgap for the other.
   receiver — fixes propagate through the fork. Mark the route "best-effort" in UI.
 
 SmartTube does not advertise itself through same-Wi-Fi discovery. Open SmartTube on
-the TV, then use SmartTube Settings → Remote control and MeeTube's "Link with TV
+the TV, then use SmartTube Settings → Remote control and YmnTube's "Link with TV
 code" row. The resulting Lounge screen is saved like a YouTube pairing; playback is
 ad-free because SmartTube is the receiver.
 

@@ -84,7 +84,7 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
         } else if (mLookingUp) {
             getView().showProgressBar(true);
         } else {
-            // MEETUBE: a second page instance (the system or a cloner app made a new one instead of
+            // YmnTube: a second page instance (the system or a cloner app made a new one instead of
             // reusing it on minimize) asks again. A channel opened from search has no mChannelId
             // (its rows were handed in once), and the new page stayed blank under its header.
             reload(false);
@@ -173,7 +173,7 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
     }
 
     /**
-     * MEETUBE(channel open): a feed card knows its video, not its channel, and naming the channel
+     * YmnTube(channel open): a feed card knows its video, not its channel, and naming the channel
      * takes a /next of that video (~1 s). The page used to open only after it; now it opens at once
      * (the card's channel name, a spinner) and fills when the channel is known. The watch data is
      * kept on the card ({@link Video#sync}, as the card menu does), so the page's Subscribe reads
@@ -547,9 +547,9 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
         onSearchSettingsClicked(getChannelId());
     }
 
-    /** MEETUBE(channel sort): {@code channelId} = the UC id (a link-opened channel only knows its @handle). */
+    /** YmnTube(channel sort): {@code channelId} = the UC id (a link-opened channel only knows its @handle). */
     public void onSearchSettingsClicked(String channelId) {
-        // MEETUBE(channel sort): it used to fail silently (no options, a network error, a tap
+        // YmnTube(channel sort): it used to fail silently (no options, a network error, a tap
         // before the channel id was known), so a tap sometimes did nothing. Now a spinner shows,
         // a second tap while it loads is ignored, and a failure says so.
         if (RxHelper.isAnyActionRunning(mSortAction) || channelId == null) {
@@ -570,7 +570,7 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
                     for (MediaGroup group : items) {
                         final int tempIdx = idx;
                         options.add(UiOptionItem.from(group.getTitle(), item -> {
-                            dialogPresenter.closeDialog(); // MEETUBE(channel sort): one tap picks
+                            dialogPresenter.closeDialog(); // YmnTube(channel sort): one tap picks
                             LoadingManager.showLoading(getContext(), true);
                             boolean[] sorted = {false};
                             RxHelper.disposeActions(mSortAction);
@@ -583,7 +583,7 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
 
                                 VideoGroup replace = VideoGroup.from(mediaGroup);
                                 replace.setId(144);
-                                replace.setTitle(group.getTitle()); // MEETUBE(#295): the phone's sort pill shows it
+                                replace.setTitle(group.getTitle()); // YmnTube(#295): the phone's sort pill shows it
                                 replace.setPosition(0);
                                 replace.setAction(VideoGroup.ACTION_REPLACE);
                                 getView().update(replace);
@@ -617,7 +617,7 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
         }
     }
 
-    /** MEETUBE(channel search): a search still loading never lands once the phone closed it. */
+    /** YmnTube(channel search): a search still loading never lands once the phone closed it. */
     public void cancelSearch() {
         if (RxHelper.isAnyActionRunning(mSearchAction)) {
             RxHelper.disposeActions(mSearchAction);
@@ -630,7 +630,7 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
     }
 
     /**
-     * MEETUBE(channel search): the phone's search, by UC id; the results come as group {@code groupId}
+     * YmnTube(channel search): the phone's search, by UC id; the results come as group {@code groupId}
      * titled {@code title} (the phone passes its sort group's id, so the pill and paging just work).
      */
     public boolean onSearchSubmit(String channelId, String query, int groupId, String title) {

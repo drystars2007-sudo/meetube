@@ -5,12 +5,12 @@ import android.content.SharedPreferences;
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;
 
-/** MEETUBE(issue #177): phone-only audio settings, separate from the shared player prefs. */
+/** YmnTube(issue #177): phone-only audio settings, separate from the shared player prefs. */
 public final class AudioPreferences {
     public static final int CUSTOM = -1;
-    /** MEETUBE(issue #377): MeeTube's own Bass boost, for phones whose presets have none. */
+    /** YmnTube(issue #377): YmnTube's own Bass boost, for phones whose presets have none. */
     public static final int BASS_BOOST = -2;
-    private static final String PREFS = "meetube_audio";
+    private static final String PREFS = "ymntube_audio";
 
     private AudioPreferences() {
     }
@@ -27,9 +27,9 @@ public final class AudioPreferences {
         prefs(context).edit().putBoolean("stable_volume", enabled).apply();
     }
 
-    /** MEETUBE(issue #256): a dubbed video starts on its original track (the default). */
+    /** YmnTube(issue #256): a dubbed video starts on its original track (the default). */
     public static final int LANGUAGE_ORIGINAL = 0;
-    /** ... on a dub in the app's language (MeeTube's Language setting, else Android's list). */
+    /** ... on a dub in the app's language (YmnTube's Language setting, else Android's list). */
     public static final int LANGUAGE_APP = 1;
     /** ... on a dub in the first of Android's preferred languages it has. */
     public static final int LANGUAGE_SYSTEM = 2;
@@ -42,7 +42,7 @@ public final class AudioPreferences {
         prefs(context).edit().putInt("audio_language", mode).apply();
     }
 
-    /** MEETUBE(issue #256): YouTube's AI dubs ("dubbed-auto") count as a language's track. Off by default. */
+    /** YmnTube(issue #256): YouTube's AI dubs ("dubbed-auto") count as a language's track. Off by default. */
     public static boolean isAutoDubAllowed(Context context) {
         return prefs(context).getBoolean("audio_auto_dubs", false);
     }
@@ -52,7 +52,7 @@ public final class AudioPreferences {
     }
 
     /**
-     * MEETUBE(issue #256): the languages a dubbed video should start in, most wanted first, as
+     * YmnTube(issue #256): the languages a dubbed video should start in, most wanted first, as
      * language tags ("pt-BR"); empty for {@link #LANGUAGE_ORIGINAL}.
      */
     public static java.util.List<String> preferredAudioLanguages(Context context) {
@@ -76,7 +76,7 @@ public final class AudioPreferences {
     }
 
     /**
-     * MEETUBE(dolby): prefer YouTube's Dolby track (E-AC-3 / AC-3, itags 328 and 380, 5.1, Atmos
+     * YmnTube(dolby): prefer YouTube's Dolby track (E-AC-3 / AC-3, itags 328 and 380, 5.1, Atmos
      * when JOC) where a video has one. On by default; only takes effect where this phone has a
      * Dolby decoder ({@link #decodesDolby}). Applies to the next video opened.
      */

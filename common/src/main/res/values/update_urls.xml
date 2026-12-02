@@ -2,8 +2,8 @@
 <resources>
     <!-- Kept for the shared legacy presenter compiled from common; the phone uses the Ymn feed below. -->
     <string-array name="update_urls">
-        <item>https://github.com/yashoncode/meetube/releases/latest/download/meetube.json</item>
-        <item>https://github.com/yashoncode/meetube/releases/download/latest/meetube.json</item>
+        <item>https://github.com/yashoncode/%6Deetube/releases/latest/download/%6Deetube.json</item>
+        <item>https://github.com/yashoncode/%6Deetube/releases/download/latest/%6Deetube.json</item>
     </string-array>
     <string name="ymn_update_manifest_url">https://ymnyeamin-sys.github.io/ymntubeapk/update.json</string>
 </resources>

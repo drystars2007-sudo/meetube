@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  MEETUBE(ask): Ask about this video, like YouTube's: suggested prompts, then a chat whose answers
+  YmnTube(ask): Ask about this video, like YouTube's: suggested prompts, then a chat whose answers
   cite times that seek the video (AskSheet). Answers come from Gemini with the person's own key.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -111,7 +111,7 @@
         android:layout_marginBottom="12dp"
         app:glassCornerRadius="22dp"
         app:glassOnGlass="true"
-        app:glassTint="@color/meetube_glass_pill_tint">
+        app:glassTint="@color/ymntube_glass_pill_tint">
 
         <TextView
             android:id="@+id/ask_sheet_input"

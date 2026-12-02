@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(glass press): a channel card's glass, lit on a press. -->
+<!-- YmnTube(glass press): a channel card's glass, lit on a press. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/meetube_glass_fill"/>
-            <stroke android:width="1dp" android:color="@color/meetube_glass_stroke"/>
+            <solid android:color="@color/ymntube_glass_fill"/>
+            <stroke android:width="1dp" android:color="@color/ymntube_glass_stroke"/>
             <corners android:radius="20dp"/>
         </shape>
     </item>

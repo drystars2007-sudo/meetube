@@ -47,9 +47,9 @@ public final class DownloadPicker {
     private static final long REWORD_WINDOW_MS = 6_000;
 
     @Nullable private static Disposable sFetch;
-    /** MEETUBE(subtitles): the tracks of the video the dialog is for (one dialog at a time, like sFetch). */
+    /** YmnTube(subtitles): the tracks of the video the dialog is for (one dialog at a time, like sFetch). */
     @Nullable private static List<com.liskovsoft.mediaserviceinterfaces.data.MediaSubtitle> sSubtitles;
-    /** MEETUBE(issue #371): that video's description, saved when a download starts. */
+    /** YmnTube(issue #371): that video's description, saved when a download starts. */
     @Nullable private static String sDescription;
 
     private DownloadPicker() {
@@ -118,7 +118,7 @@ public final class DownloadPicker {
         String thumb = cardImage != null && cardImage.startsWith("http") ? cardImage
                 : "https://i.ytimg.com/vi/" + video.videoId + "/hqdefault.jpg";
 
-        // MEETUBE(download quality): Settings > Downloads can set one, then a tap downloads at once.
+        // YmnTube(download quality): Settings > Downloads can set one, then a tap downloads at once.
         DownloadOption preset = quality == AutoDownload.ASK ? null
                 : quality == AUDIO_LOW ? DownloadOptions.lowAudio(info.getAdaptiveFormats())
                 : AutoDownload.pick(options, quality);
@@ -165,7 +165,7 @@ public final class DownloadPicker {
         }
 
         List<com.liskovsoft.mediaserviceinterfaces.data.MediaSubtitle> tracks = DownloadSubtitles.tracks(sSubtitles);
-        if (!clip && !tracks.isEmpty()) { // MEETUBE(subtitles): which language comes with it, or none
+        if (!clip && !tracks.isEmpty()) { // YmnTube(subtitles): which language comes with it, or none
             com.liskovsoft.mediaserviceinterfaces.data.MediaSubtitle picked = DownloadSubtitles.pick(context, sSubtitles);
             dialog.appendSingleButton(UiOptionItem.from(context.getString(R.string.mobile_download_subtitles),
                     picked != null ? picked.getName() : context.getString(R.string.mobile_download_subtitles_off),

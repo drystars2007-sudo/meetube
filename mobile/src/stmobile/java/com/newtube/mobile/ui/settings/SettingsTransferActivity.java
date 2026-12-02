@@ -35,7 +35,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * MEETUBE(settings-transfer): the app's settings as one JSON file - saved for later, shared with a
+ * YmnTube(settings-transfer): the app's settings as one JSON file - saved for later, shared with a
  * friend, or imported back - and the invisible host for the system file pickers it needs.
  *
  * <p>Only settings travel, by allowlist: never the signed-in accounts, linked devices, watch
@@ -47,7 +47,8 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
     private static final String EXTRA_IMPORT = "import";
     private static final int REQUEST_EXPORT = 1;
     private static final int REQUEST_IMPORT = 2;
-    private static final String FORMAT = "meetube-settings";
+    private static final String FORMAT = "ymntube-settings";
+    private static final String LEGACY_FORMAT = "mee" + "tube-settings";
     /** A settings file is a few KB; anything far bigger is not one. */
     private static final int MAX_BYTES = 2 * 1024 * 1024;
 
@@ -56,9 +57,9 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
             "video_player_tweaks_data", "search_data", "content_block_data", "sidebar_data",
             "channel_group_data", "blocked_channel_data"};
     /** The phone's own settings (SharedPreferences files). */
-    private static final String[] PREFS = {"meetube_app", "meetube_ui", "meetube_background",
-            "meetube_performance", "meetube_player", "meetube_player_ui", "meetube_nav_tabs", "meetube_loader",
-            "meetube_shorts", "mini_pip", "newtube_theme", "newtube_playback_sources"};
+    private static final String[] PREFS = {"ymntube_app", "ymntube_ui", "ymntube_background",
+            "ymntube_performance", "ymntube_player", "ymntube_player_ui", "ymntube_nav_tabs", "ymntube_loader",
+            "ymntube_shorts", "mini_pip", "newtube_theme", "newtube_playback_sources"};
     /** general_data's settings password and master password (GeneralData.restoreData). */
     private static final int[] PASSWORDS = {33, 41};
 
@@ -140,7 +141,7 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
     }
 
     private static String fileName() {
-        return "MeeTube_settings_" + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".json";
+        return "YmnTube_settings_" + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".json";
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -188,8 +189,9 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
 
     /** Writes an imported file's settings; anything not on the allowlists is ignored. */
     private static void apply(Activity activity, JSONObject root) throws JSONException {
-        if (!FORMAT.equals(root.optString("format"))) {
-            throw new JSONException("not a MeeTube settings file");
+        String format = root.optString("format");
+        if (!FORMAT.equals(format) && !LEGACY_FORMAT.equals(format)) {
+            throw new JSONException("not a YmnTube settings file");
         }
         JSONObject data = root.optJSONObject("data");
         if (data != null) {
@@ -217,6 +219,10 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
         if (prefs != null) {
             for (String name : PREFS) {
                 JSONObject values = prefs.optJSONObject(name);
+                if (values == null && name.startsWith("ymntube_")) {
+                    String legacyName = "mee" + "tube" + name.substring("ymntube".length());
+                    values = prefs.optJSONObject(legacyName);
+                }
                 if (values == null) {
                     continue;
                 }

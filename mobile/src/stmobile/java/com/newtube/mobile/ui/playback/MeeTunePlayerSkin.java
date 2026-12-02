@@ -304,7 +304,7 @@ public final class MeeTunePlayerSkin {
         });
 
         handle.setOnClickListener(v -> mControls.minimize());
-        // MEETUBE(issue #380): a double tap on the cover's left or right side seeks back or forward,
+        // YmnTube(issue #380): a double tap on the cover's left or right side seeks back or forward,
         // as on a video. The page takes every touch (clickable), so it sees the taps the buttons don't;
         // the swipe down still minimizes (the container intercepts drags).
         android.view.GestureDetector taps = new android.view.GestureDetector(mRoot.getContext(),
@@ -702,7 +702,7 @@ public final class MeeTunePlayerSkin {
         frame.recycle(); // ambient drew its own copy
     }
 
-    /** Back to the cover, and the picture back to the video player (a song, or a MeeTube video). */
+    /** Back to the cover, and the picture back to the video player (a song, or a YmnTube video). */
     void dropVideo() {
         if (!mVideoSong) return;
         mVideoSong = false;
@@ -2622,7 +2622,7 @@ public final class MeeTunePlayerSkin {
         out.set(x, y, x + view.getWidth(), y + view.getHeight());
     }
 
-    /** MEETUBE(issue #391): what the song's comments slide up over. */
+    /** YmnTube(issue #391): what the song's comments slide up over. */
     ViewGroup root() {
         return (ViewGroup) mRoot;
     }
@@ -2752,7 +2752,7 @@ public final class MeeTunePlayerSkin {
         if (isShown()) return;
         mRoot.setTranslationY(0f);
         mRoot.setVisibility(View.VISIBLE);
-        com.newtube.mobile.ui.common.Motion.frostIn(mRoot); // out of blur, as MeeTube's pages come in
+        com.newtube.mobile.ui.common.Motion.frostIn(mRoot); // out of blur, as YmnTube's pages come in
         mRoot.removeCallbacks(mTick);
         mRoot.post(mTick);
         if (mCanvasClip != null) startCanvas(mCanvasClip);
@@ -2763,7 +2763,7 @@ public final class MeeTunePlayerSkin {
         mRoot.removeCallbacks(mTick);
         mPulse.setRunning(false);
         sweep(false); // unseen: no animation; the tick starts it again when shown
-        // Unseen: the clip lets its video decoder go (phones have few; MeeTube's player may need one).
+        // Unseen: the clip lets its video decoder go (phones have few; YmnTube's player may need one).
         if (!mVideoSong && mCanvasPlayer != null && mCanvas.getVisibility() == View.VISIBLE) {
             com.newtube.mobile.ui.meetune.MeeTuneCanvas.Clip clip = mCanvasClip;
             stopCanvas();
@@ -2823,7 +2823,7 @@ public final class MeeTunePlayerSkin {
         mRoot.setAlpha(Math.max(0f, 1f - 1.4f * g));
     }
 
-    /** The heart is YouTube Music's like (MeeTube's video like never takes for a song). */
+    /** The heart is YouTube Music's like (YmnTube's video like never takes for a song). */
     private void like() {
         if (mVideo != null && mRoot.getContext() instanceof android.app.Activity) {
             com.newtube.mobile.ui.meetune.MeeTune.toggleLike((android.app.Activity) mRoot.getContext(), mVideo.videoId, this::update);
@@ -3167,7 +3167,7 @@ public final class MeeTunePlayerSkin {
 
     /**
      * The song's bar, glowing: a soft light along the played part (API 28+, where the blur draws
-     * on the GPU) and MeeTube's progress glow at its head. Settings > Customization > Progress glow
+     * on the GPU) and YmnTube's progress glow at its head. Settings > Customization > Progress glow
      * turns both off, as it does every other bar's.
      */
     public static final class GlowSeek extends SeekBar {

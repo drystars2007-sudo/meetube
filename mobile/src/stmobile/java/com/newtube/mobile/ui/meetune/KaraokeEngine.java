@@ -218,7 +218,7 @@ public final class KaraokeEngine {
     }
 
     /**
-     * MEETUBE(issue #314): a retry one second ahead never landed on a phone that needs longer than that
+     * YmnTube(issue #314): a retry one second ahead never landed on a phone that needs longer than that
      * per chunk, so after one miss every chunk was thrown away: vocals came back and the CPU ran hot for
      * nothing. Start the retry twice the last chunk's time ahead (1 to 10 s; the input buffer holds 20).
      */

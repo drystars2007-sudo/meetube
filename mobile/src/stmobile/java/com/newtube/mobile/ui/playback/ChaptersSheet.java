@@ -64,7 +64,7 @@ final class ChaptersSheet {
     }
 
     /**
-     * MEETUBE(issue #238): upright, the list in the panel under the video (as the transcript), so
+     * YmnTube(issue #238): upright, the list in the panel under the video (as the transcript), so
      * the video above takes taps and its seek dot draws over the edge. Returns what clears the rows.
      */
     static Runnable bindPanel(@NonNull CommentsPanelLayout panel, @NonNull List<Video> chapters, int currentIndex,

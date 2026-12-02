@@ -56,7 +56,7 @@ final class ParallelFetch {
     private static final Semaphore CONNECTIONS = new Semaphore(8);
     /** Chunk workers, the audio stream of a job, thumbnails. */
     static final ExecutorService POOL = Executors.newCachedThreadPool(r -> {
-        Thread t = new Thread(r, "meetube-download-io");
+        Thread t = new Thread(r, "ymntube-download-io");
         t.setDaemon(true);
         return t;
     });

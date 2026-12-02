@@ -17,7 +17,7 @@ import os
 import subprocess
 import sys
 
-CHAT = os.environ.get("TELEGRAM_CHAT", "@meetubebeta")
+CHAT = os.environ.get("TELEGRAM_CHAT", "@ymntubebeta")
 APK_DIR = "mobile/build/outputs/renamed_apks/stmobileRelease"
 ABIS = ("arm64-v8a", "armeabi-v7a")  # universal is ~48 MB, right at the Bot API's 50 MB cap
 
@@ -62,13 +62,13 @@ def main():
         subprocess.run([gradlew, ":mobile:assembleStmobileRelease", f"-PbetaVersion={version}"],
                        check=True, shell=os.name == "nt")
 
-    apks = [f"{APK_DIR}/MeeTube_{version}_{abi}.apk" for abi in ABIS]
+    apks = [f"{APK_DIR}/YmnTube_{version}_{abi}.apk" for abi in ABIS]
     missing = [a for a in apks if not os.path.exists(a)]
     if missing:
         sys.exit(f"Missing {missing}")
 
     notes = open(args.notes_file, encoding="utf-8").read().strip() if args.notes_file else ""
-    telegram(token, "sendMessage", {"chat_id": CHAT, "text": f"MeeTube {version} beta\n\n{notes}".strip()})
+    telegram(token, "sendMessage", {"chat_id": CHAT, "text": f"YmnTube {version} beta\n\n{notes}".strip()})
     for apk in apks:
         telegram(token, "sendDocument", {"chat_id": CHAT, "caption": os.path.basename(apk)}, apk)
         print("posted", os.path.basename(apk))

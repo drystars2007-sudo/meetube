@@ -4,7 +4,7 @@ Built 2026-10-02 on `feat/gestures`. The player's one-finger swipes, what each o
 why. YouTube 21.18 numbers were measured on the reference emulator (stock app, `ytref2_api35`
 clone of `ytref_api35`); the conventions for brightness, volume and seek swipes come from
 reading the source of ReVanced's swipe controls, NewPipe, VLC, LibreTube, mpv-android and Just
-Player (behaviour only: no code was taken from any of them. Since MeeTube became GPLv3 on
+Player (behaviour only: no code was taken from any of them. Since YmnTube became GPLv3 on
 2026-11-25, the GPL ones are copyable too, with their notices kept).
 
 ## What each swipe does

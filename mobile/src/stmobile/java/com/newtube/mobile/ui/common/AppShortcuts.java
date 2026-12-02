@@ -21,7 +21,7 @@ import java.util.Arrays;
 import java.util.concurrent.Executors;
 
 /**
- * MEETUBE(issue #378): the app icon's menu (hold the icon): Shorts, Search, Subscriptions and MeeTune,
+ * YmnTube(issue #378): the app icon's menu (hold the icon): Shorts, Search, Subscriptions and MeeTune,
  * each one draggable onto the home screen. Every one goes through Splash, so a cold start runs its
  * set-up (prefs, master password) as the icon does; Home then hands over ({@link #take}).
  */
@@ -90,7 +90,7 @@ public final class AppShortcuts {
     private static Intent intent(Context context, String target) {
         // CLEAR_TOP: when an earlier shortcut or widget tap started the app's task, the same intent
         // is the task's base intent and Android only brought the task forward (whatever screen was
-        // last open, MeeTube's), never delivering the target. With it, Splash is added on top.
+        // last open, YmnTube's), never delivering the target. With it, Splash is added on top.
         return new Intent(ACTION).setClassName(context, SPLASH).putExtra(EXTRA_TARGET, target)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
     }

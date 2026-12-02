@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * MEETUBE(select): pick rows of a list (a playlist's videos, MeeTune's songs or downloads). A tap ticks or
+ * YmnTube(select): pick rows of a list (a playlist's videos, MeeTune's songs or downloads). A tap ticks or
  * unticks a row (a check circle in its corner) instead of opening it; a glass bar at the bottom counts
  * them and runs its actions (Download, Pause, Cancel) on the ticked ones. Back or the bar's X leaves.
  */
@@ -74,7 +74,7 @@ public final class ListSelection<T> extends RecyclerView.ItemDecoration {
         mCheck = ContextCompat.getDrawable(context, R.drawable.ic_mobile_check).mutate();
         mCheck.setTint(Color.BLACK);
 
-        // MEETUBE(glass): a frosted liquid-glass pill over the page, like the nav bar.
+        // YmnTube(glass): a frosted liquid-glass pill over the page, like the nav bar.
         mBar = (GlassView) LayoutInflater.from(context).inflate(R.layout.mobile_playlist_select_bar, root, false);
         Glass.blur(mBar, blurSource);
         mBar.setVisibility(View.GONE);

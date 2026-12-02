@@ -28,9 +28,9 @@ import com.newtube.mobile.ui.common.MobileSheets;
 import java.text.DecimalFormat;
 import java.util.Locale;
 
-/** MEETUBE(issue #177): the phone's device equalizer, applied live to the playing session. */
+/** YmnTube(issue #177): the phone's device equalizer, applied live to the playing session. */
 public final class EqualizerSheet {
-    /** MEETUBE(eq bands): the bands stand upright side by side, as on a mixing desk; else rows. */
+    /** YmnTube(eq bands): the bands stand upright side by side, as on a mixing desk; else rows. */
     private static final String KEY_VERTICAL = "equalizer_vertical";
     private final Context mContext;
     private final LayoutInflater mInflater;
@@ -100,9 +100,9 @@ public final class EqualizerSheet {
         sheet.show();
     }
 
-    /** MEETUBE(issue #236): the same sheet from the player's gear menu; the caller shows it. */
+    /** YmnTube(issue #236): the same sheet from the player's gear menu; the caller shows it. */
     public static BottomSheetDialog create(Context context) {
-        BottomSheetDialog sheet = com.newtube.mobile.ui.common.Haptics.watch(new BottomSheetDialog(context)); // MEETUBE(glass): frosted
+        BottomSheetDialog sheet = com.newtube.mobile.ui.common.Haptics.watch(new BottomSheetDialog(context)); // YmnTube(glass): frosted
         View content = LayoutInflater.from(sheet.getContext()).inflate(R.layout.sheet_mobile_equalizer, null);
         new EqualizerSheet(sheet.getContext(), content);
         sheet.setContentView(content);
@@ -165,7 +165,7 @@ public final class EqualizerSheet {
     }
 
     private static android.content.SharedPreferences prefs(Context context) {
-        return context.getSharedPreferences("meetube_audio", Context.MODE_PRIVATE);
+        return context.getSharedPreferences("ymntube_audio", Context.MODE_PRIVATE);
     }
 
     private static boolean isVertical(Context context) {

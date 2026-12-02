@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(about): the top of About - who makes MeeTube, on a glass card: the GitHub photo in a
+<!-- YmnTube(about): the top of About - who makes YmnTube, on a glass card: the GitHub photo in a
      glass bead, the name and the GitHub handle (a tap opens the profile), the coffee pill, and Star,
      Share and Send log as glass buttons. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

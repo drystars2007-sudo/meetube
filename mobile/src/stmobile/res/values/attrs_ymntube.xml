@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- YmnTube(font): the picked font (ui.common.AppFont) for regular, medium and black text; the
+     system's sans-serif families in Theme.NewTube, a font resource in ThemeOverlay.YmnTube.Font.*. -->
+    <attr name="appFontRegular" format="reference|string" />
+    <attr name="appFontMedium" format="reference|string" />
+    <attr name="appFontBlack" format="reference|string" />
+    <!-- YmnTube(loader): the picked loader drawable (Widget.YmnTube.GlassSpinner, Widget.YmnTube.Loader). -->
+    <attr name="ymntubeLoader" format="reference" />
+    <!-- YmnTube(accent): the picked accent (ui.common.Accent), bright and a deeper one for a light page. -->
+    <attr name="ymntubeAccent" format="color" />
+    <attr name="ymntubeAccentDeep" format="color" />
+    <!-- YmnTube(youtube mode): video card corners and the bottom bar's shape; all 0 in
+         ThemeOverlay.YmnTube.YouTubeMode (ui.common.YouTubeMode). -->
+    <attr name="ymntubeCardCorner" format="dimension" />
+    <attr name="ymntubeRowCorner" format="dimension" />
+    <attr name="ymntubeRelatedCorner" format="dimension" />
+    <attr name="ymntubeNavCorner" format="dimension" />
+    <attr name="ymntubeNavSideMargin" format="dimension" />
+    <attr name="ymntubeNavBottomMargin" format="dimension" />
+    <attr name="ymntubeNavMaxWidth" format="dimension" />
+    <attr name="ymntubeNavTint" format="color" />
+    <attr name="ymntubeNavItemBackground" format="reference" />
+    <attr name="ymntubeNavLiquid" format="boolean" />
+    <!-- YmnTube(glass): GlassView's shape and tint. -->
+    <declare-styleable name="GlassView">
+        <attr name="glassCornerRadius" format="dimension" />
+        <attr name="glassTint" format="color" />
+        <attr name="glassLiquid" format="boolean" />
+        <!-- On a surface that is already glass (a frosted sheet): no backdrop of its own, and the
+             tint stays see-through instead of the near-opaque no-backdrop fallback. -->
+        <attr name="glassOnGlass" format="boolean" />
+        <!-- YmnTube(issue #118): the widest it grows; centre it with its layout gravity. -->
+        <attr name="glassMaxWidth" format="dimension" />
+        <!-- A flat bar's frost thins out to nothing over this much of its bottom (Settings' top bar). -->
+        <attr name="glassFadeBottom" format="dimension" />
+    </declare-styleable>
+</resources>

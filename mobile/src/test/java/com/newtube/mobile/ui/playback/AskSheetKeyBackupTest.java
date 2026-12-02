@@ -16,7 +16,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 
-/** MEETUBE(ask): the Gemini key is isolated from Android backup and device transfer. */
+/** YmnTube(ask): the Gemini key is isolated from Android backup and device transfer. */
 @RunWith(RobolectricTestRunner.class)
 public class AskSheetKeyBackupTest {
     private static final String KEY = "gemini_api_key";

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUNE: MeeTube's music side. One list shows the page (Home, Explore, Library, Search, or an
-     album/playlist/artist/mood opened from one); MeeTube's floating glass bar, with Home / Explore /
-     Library / Search, switches them. Home's label goes back to MeeTube; its corner has Settings. -->
+<!-- MEETUNE: YmnTube's music side. One list shows the page (Home, Explore, Library, Search, or an
+     album/playlist/artist/mood opened from one); YmnTube's floating glass bar, with Home / Explore /
+     Library / Search, switches them. Home's label goes back to YmnTube; its corner has Settings. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/meetune_root"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -35,7 +35,7 @@
 
         </com.newtube.mobile.ui.common.GlassSource>
 
-        <!-- Home's pull to refresh: a new Home from YouTube Music (MeeTube's own refresh, its haptics). -->
+        <!-- Home's pull to refresh: a new Home from YouTube Music (YmnTube's own refresh, its haptics). -->
         <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
             android:id="@+id/meetune_swipe"
             android:layout_width="match_parent"
@@ -53,7 +53,7 @@
 
         <ProgressBar
             android:id="@+id/meetune_progress"
-            style="@style/Widget.MeeTube.GlassSpinner"
+            style="@style/Widget.YmnTube.GlassSpinner"
             android:layout_gravity="center"
             android:visibility="gone" />
 
@@ -87,7 +87,7 @@
 
         </LinearLayout>
 
-        <!-- Search's suggestions while the field is typed in, over the results: MeeTube Search's rows. -->
+        <!-- Search's suggestions while the field is typed in, over the results: YmnTube Search's rows. -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/meetune_suggestions"
             android:layout_width="match_parent"
@@ -102,7 +102,7 @@
     </com.newtube.mobile.ui.common.GlassSource>
 
     <!-- The top row's frost: comes in as the page scrolls under it, thinning out to nothing at its
-         bottom edge, as MeeTube's Settings bar. -->
+         bottom edge, as YmnTube's Settings bar. -->
     <com.newtube.mobile.ui.common.GlassView
         android:id="@+id/meetune_top_frost"
         android:layout_width="match_parent"
@@ -111,8 +111,8 @@
         app:glassCornerRadius="0dp"
         app:glassFadeBottom="40dp"
         app:glassLiquid="false"
-        app:glassTint="@color/meetube_glass_tint" />
-    <!-- The top row: Back on a pushed page, the search field on Search, Settings and MeeTube on Home. -->
+        app:glassTint="@color/ymntube_glass_tint" />
+    <!-- The top row: Back on a pushed page, the search field on Search, Settings and YmnTube on Home. -->
     <LinearLayout
         android:id="@+id/meetune_top"
         android:layout_width="match_parent"
@@ -132,7 +132,7 @@
             android:visibility="gone"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/ymntube_glass_tint">
 
             <ImageView
                 android:layout_width="22dp"
@@ -152,7 +152,7 @@
             android:visibility="gone"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/ymntube_glass_tint">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -177,7 +177,7 @@
                 android:paddingHorizontal="16dp"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textColorHint="@color/mobile_color_on_surface_secondary"
-                android:textCursorDrawable="@drawable/meetube_search_cursor"
+                android:textCursorDrawable="@drawable/ymntube_search_cursor"
                 android:textSize="16sp" />
 
             <ImageButton
@@ -195,13 +195,13 @@
 
         </com.newtube.mobile.ui.common.GlassView>
 
-        <!-- Home's transparent YmnTube logo; a tap goes back to MeeTube. -->
+        <!-- Home's transparent YmnTube logo; a tap goes back to YmnTube. -->
         <com.newtube.mobile.ui.common.GlassView
             android:id="@+id/meetune_brand"
             android:layout_width="136dp"
             android:layout_height="44dp"
             android:clickable="true"
-            android:contentDescription="@string/meetune_to_meetube"
+            android:contentDescription="@string/meetune_to_ymntube"
             android:elevation="0dp"
             android:focusable="true"
             app:glassCornerRadius="0dp"
@@ -254,7 +254,7 @@
             android:layout_weight="1"
             android:visibility="gone"
             app:glassCornerRadius="22dp"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/ymntube_glass_tint">
 
             <EditText
                 android:id="@+id/meetune_library_search_field"
@@ -272,7 +272,7 @@
                 android:paddingHorizontal="14dp"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textColorHint="@color/mobile_color_on_surface_secondary"
-                android:textCursorDrawable="@drawable/meetube_search_cursor"
+                android:textCursorDrawable="@drawable/ymntube_search_cursor"
                 android:textSize="15sp" />
 
         </com.newtube.mobile.ui.common.GlassView>
@@ -294,7 +294,7 @@
             android:visibility="gone"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/ymntube_glass_tint">
 
             <ImageView
                 android:layout_width="22dp"
@@ -316,7 +316,7 @@
             android:focusable="true"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/ymntube_glass_tint">
 
             <!-- The web (Google) account's avatar; its popup lists the accounts and Settings. -->
             <ImageView
@@ -330,7 +330,7 @@
 
     </LinearLayout>
 
-    <!-- Home's chips (All, Podcasts, Relax...), pinned under the top row as MeeTube Home's tabs:
+    <!-- Home's chips (All, Podcasts, Relax...), pinned under the top row as YmnTube Home's tabs:
          the shelves scroll under them. Placed and shown by MeeTuneActivity.syncTopChips. -->
     <FrameLayout
         android:id="@+id/meetune_top_chips"
@@ -339,10 +339,10 @@
         android:layout_marginTop="64dp"
         android:visibility="gone" />
 
-    <!-- "Tap the icon to switch to MeeTube" under Home's brand pill, MeeTube Home's twin
+    <!-- "Tap the icon to switch to YmnTube" under Home's brand pill, YmnTube Home's twin
          (mobile_meetune_hint); placed by MeeTune.showSwitchHint. -->
     <com.newtube.mobile.ui.common.GlassView
-        android:id="@+id/meetune_meetube_hint"
+        android:id="@+id/meetune_ymntube_hint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:clickable="true"
@@ -350,7 +350,7 @@
         android:focusable="true"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
-        app:glassTint="@color/meetube_glass_tint">
+        app:glassTint="@color/ymntube_glass_tint">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -365,19 +365,19 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_meetube_mark_default" />
+                android:src="@drawable/ic_ymntube_mark_default" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:maxLines="1"
-                android:text="@string/meetune_meetube_hint"
+                android:text="@string/meetune_ymntube_hint"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textSize="15sp" />
 
             <ImageView
-                android:id="@+id/meetune_meetube_hint_close"
+                android:id="@+id/meetune_ymntube_hint_close"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_marginStart="4dp"
@@ -398,8 +398,8 @@
         android:elevation="6dp"
         android:padding="6dp"
         app:glassCornerRadius="0dp"
-        app:glassLiquid="?attr/meetubeNavLiquid"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassLiquid="?attr/ymntubeNavLiquid"
+        app:glassTint="?attr/ymntubeNavTint">
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/meetune_nav"
@@ -407,7 +407,7 @@
             android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             app:elevation="0dp"
-            app:itemBackground="?attr/meetubeNavItemBackground"
+            app:itemBackground="?attr/ymntubeNavItemBackground"
             app:itemIconSize="24dp"
             app:itemIconTint="@color/mobile_bottom_nav_item"
             app:itemRippleColor="@android:color/transparent"
@@ -432,7 +432,7 @@
         android:elevation="6dp"
         android:visibility="gone"
         app:glassCornerRadius="28dp"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassTint="?attr/ymntubeNavTint">
 
         <ImageView
             android:id="@+id/meetune_mini_tab_icon"
@@ -455,7 +455,7 @@
         android:elevation="6dp"
         android:visibility="gone"
         app:glassCornerRadius="28dp"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassTint="?attr/ymntubeNavTint">
 
         <ImageView
             android:id="@+id/meetune_mini_search_icon"
@@ -477,7 +477,7 @@
         android:elevation="6dp"
         android:visibility="gone"
         app:glassCornerRadius="28dp"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassTint="?attr/ymntubeNavTint">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -562,7 +562,7 @@
 
     </com.newtube.mobile.ui.common.GlassView>
 
-    <!-- MeeTube's tab-switch lens (NavLens), driven by GlassNavBar as on MeeTube's bar. -->
+    <!-- YmnTube's tab-switch lens (NavLens), driven by GlassNavBar as on YmnTube's bar. -->
     <com.newtube.mobile.ui.common.NavLens
         android:id="@+id/meetune_nav_lens"
         android:layout_width="1dp"

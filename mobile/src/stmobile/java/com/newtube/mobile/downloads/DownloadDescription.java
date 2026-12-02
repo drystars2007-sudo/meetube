@@ -10,7 +10,7 @@ import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 
 /**
- * MEETUBE(issue #371): a download keeps its video's description, so the watch page shows it
+ * YmnTube(issue #371): a download keeps its video's description, so the watch page shows it
  * offline too. Saved as {@code descriptions/<videoId>.txt} in the app's files, outside the
  * registry's JSON (rewritten on every progress tick).
  */

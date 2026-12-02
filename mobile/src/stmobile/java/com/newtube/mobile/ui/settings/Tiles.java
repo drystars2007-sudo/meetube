@@ -41,7 +41,7 @@ import com.newtube.mobile.ui.common.Motion;
 import java.util.Locale;
 
 /**
- * MEETUBE(customize): Customization's pickers drawn on the page instead of behind a sheet: a choice
+ * YmnTube(customize): Customization's pickers drawn on the page instead of behind a sheet: a choice
  * becomes a strip of tiles, each a little picture of what it does (a phone in that theme, Home as a
  * feed or as rows, the app icon itself), and a tap picks it with a bounce. Interface size is a
  * slider with a live preview. The row keeps its choice's title and options, so search still finds
@@ -91,7 +91,7 @@ public final class Tiles {
     static final int BUTTONS_MINIMAL = 33;
     /** The top bar's brand pill: the icon, then the app's name. */
     static final int FX_BRAND_NAME = 34;
-    // MEETUBE(issue #188): the mini player types, and the chip styles.
+    // YmnTube(issue #188): the mini player types, and the chip styles.
     static final int MINI_DEFAULT = 35;
     static final int MINI_MINIMAL = 36;
     static final int MINI_MINIMAL2 = 37;
@@ -107,9 +107,9 @@ public final class Tiles {
     // The You page's top: its corner light in the accent, or in shifting colours.
     static final int YOU_GLOW_ACCENT = 47;
     static final int YOU_GLOW_RGB = 48;
-    // MEETUBE(youtube mode): a screen with a square-cornered video and the bar docked flat at its foot.
+    // YmnTube(youtube mode): a screen with a square-cornered video and the bar docked flat at its foot.
     static final int YOUTUBE_MODE = 49;
-    /** MEETUBE(launch): the option's own launch animation on the app's background; plays on show and on a tap. */
+    /** YmnTube(launch): the option's own launch animation on the app's background; plays on show and on a tap. */
     static final int SPLASH = 50;
     // MEETUNE(customize): MeeTune's switches, drawn in the same hand (MeeTuneSettings).
     public static final int MT_MINI_LIKE = 51;
@@ -118,7 +118,7 @@ public final class Tiles {
     public static final int MT_COMMENTS = 54;
     public static final int MT_SPEED_DIAL = 55;
     public static final int MT_HIGH_REFRESH = 56;
-    // MeeTube's own pictures MeeTune's same switches show.
+    // YmnTube's own pictures MeeTune's same switches show.
     public static final int SEARCH_GLOW = FX_SEARCH;
     public static final int TYPING_GLOW = FX_TYPING;
     public static final int BRAND_NAME = FX_BRAND_NAME;
@@ -414,7 +414,7 @@ public final class Tiles {
         SettingsHint.bind((ImageView) summary.getTag(), summary, description, true, String.valueOf(row.title));
     }
 
-    /** MEETUBE(press): the row tracks touch for its picture; tiles scale around their own pop. */
+    /** YmnTube(press): the row tracks touch for its picture; tiles scale around their own pop. */
     private static void pressScale(View target, View picture) {
         target.setOnTouchListener((v, event) -> {
             switch (event.getActionMasked()) {
@@ -615,7 +615,7 @@ public final class Tiles {
             setLitFraction(lit ? 1f : 0f);
         }
 
-        /** MEETUBE(toggle): saturation and opacity share a fade, independent of the scale pop. */
+        /** YmnTube(toggle): saturation and opacity share a fade, independent of the scale pop. */
         void animateLit(boolean lit, View picture) {
             if (mLitAnimator != null) {
                 mLitAnimator.cancel();
@@ -988,7 +988,7 @@ public final class Tiles {
                         pic = new RectF(bar.left + bh * 0.3f, bar.top + in, bar.left + bh * 0.3f + vw, bar.bottom - in);
                         textLeft = pic.right + in;
                         textRight = bar.right - bh * 1.5f;
-                    } else { // MEETUBE(issue #226): the bar is the video, the title over it
+                    } else { // YmnTube(issue #226): the bar is the video, the title over it
                         pic = new RectF(bar);
                         textLeft = bar.left + in * 2;
                         textRight = bar.right - bh * 1.5f;

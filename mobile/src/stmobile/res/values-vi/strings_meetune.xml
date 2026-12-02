@@ -15,7 +15,7 @@
     <string name="meetune_sleep_running">Hẹn giờ tắt · %1$s</string>
     <string name="meetune_account">Tài khoản và cài đặt</string>
     <string name="meetune_add_account">Thêm tài khoản</string>
-    <string name="meetune_to_meetube">Quay lại MeeTube</string>
+    <string name="meetune_to_ymntube">Quay lại YmnTube</string>
     <string name="meetune_show_all">Hiện tất cả</string>
     <string name="meetune_more">Thêm</string>
     <string name="meetune_play">Phát</string>
@@ -46,10 +46,10 @@
     <string name="meetune_set_customize">Tùy biến</string>
     <string name="meetune_set_brand_name">Hiện tên MeeTune cạnh logo</string>
     <string name="meetune_set_brand_name_summary">Khi tắt, góc Trang chủ chỉ hiện biểu tượng trái tim</string>
-    <string name="meetune_link_meetube">MeeTube →</string>
+    <string name="meetune_link_ymntube">YmnTube →</string>
     <string name="meetune_link_meetune">MeeTune →</string>
     <string name="meetune_home_hint">Chạm vào biểu tượng để mở MeeTune</string>
-    <string name="meetune_meetube_hint">Chạm vào biểu tượng để mở MeeTube</string>
+    <string name="meetune_ymntube_hint">Chạm vào biểu tượng để mở YmnTube</string>
     <string name="meetune_cached">Bài hát đã lưu đệm</string>
     <string name="meetune_cached_summary">Nghe không cần mạng</string>
     <string name="meetune_storage_songs">Bài hát MeeTune (trong bộ nhớ đệm)</string>
@@ -87,7 +87,7 @@
     <string name="meetune_eq">Bộ chỉnh âm MeeTune</string>
     <string name="meetune_eq_sound">Âm thanh</string>
     <string name="meetune_eq_off">Tắt</string>
-    <string name="meetune_eq_note">Tinh chỉnh chất âm các bài hát của MeeTune ngay trong ứng dụng trước khi phát ra loa điện thoại. Video trên MeeTube vẫn giữ âm thanh gốc.</string>
+    <string name="meetune_eq_note">Tinh chỉnh chất âm các bài hát của MeeTune ngay trong ứng dụng trước khi phát ra loa điện thoại. Video trên YmnTube vẫn giữ âm thanh gốc.</string>
     <string name="meetune_eq_dynamic">Sống động</string>
     <string name="meetune_eq_manual">Thủ công</string>
     <string name="meetune_eq_tone">Âm sắc</string>
@@ -125,7 +125,7 @@
     <string name="meetune_eq_system_summary">Bảng chỉnh âm mặc định của điện thoại</string>
     <string name="meetune_eq_system_none">Điện thoại này không có bảng chỉnh âm hệ thống</string>
     <string name="meetune_eq_system_note">Chạy sau bộ chỉnh âm của MeeTune, trực tiếp trên âm thanh hệ thống. Bật cả hai sẽ áp dụng hiệu ứng của cả hai.</string>
-    <!-- The song menu (a song's three dots): YouTube Music's, on MeeTube's frosted glass. -->
+    <!-- The song menu (a song's three dots): YouTube Music's, on YmnTube's frosted glass. -->
     <string name="meetune_dislike">Không thích</string>
     <string name="meetune_liked_done">Đã thêm vào danh sách nhạc đã thích</string>
     <string name="meetune_unliked">Đã xóa khỏi danh sách nhạc đã thích</string>
@@ -187,7 +187,7 @@
     <string name="meetune_head_tracking_summary_none">Cần Âm thanh không gian của điện thoại: hãy đeo tai nghe có hỗ trợ và bật tính năng này trong phần cài đặt Bluetooth của tai nghe</string>
     <string name="meetune_crossfade">Crossfade (Chuyển bài mượt)</string>
     <string name="meetune_volume">Âm lượng</string>
-    <string name="meetune_volume_note" formatted="false">Chỉ áp dụng cho bài hát; MeeTube giữ riêng mức Âm lượng trình phát. Mức trên 100% giúp tăng âm lượng cho các bài hát nhỏ hoặc điện thoại loa nhỏ. Mức quá cao có thể làm méo tiếng hoặc hỏng loa</string>
+    <string name="meetune_volume_note" formatted="false">Chỉ áp dụng cho bài hát; YmnTube giữ riêng mức Âm lượng trình phát. Mức trên 100% giúp tăng âm lượng cho các bài hát nhỏ hoặc điện thoại loa nhỏ. Mức quá cao có thể làm méo tiếng hoặc hỏng loa</string>
     <string name="meetune_crossfade_off">Tắt</string>
     <string name="meetune_crossfade_seconds">%1$d giây</string>
     <string name="meetune_automix">MeeTuneMix</string>

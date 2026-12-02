@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(glass press): the watch page action pills (Share, Download, Save) as tall as they look (34-36dp), touchable 6dp above and below, lit like glass on a press. -->
+<!-- YmnTube(glass press): the watch page action pills (Share, Download, Save) as tall as they look (34-36dp), touchable 6dp above and below, lit like glass on a press. -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetTop="6dp" android:insetBottom="6dp">
     <layer-list>
         <item android:drawable="@drawable/mobile_watch_pill_bg"/>

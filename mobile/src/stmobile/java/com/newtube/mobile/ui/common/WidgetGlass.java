@@ -7,7 +7,7 @@ import android.widget.RemoteViews;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
-/** MEETUBE(widget): how solid both home screen widgets' glass is, 0 (clear) to 100 (solid). */
+/** YmnTube(widget): how solid both home screen widgets' glass is, 0 (clear) to 100 (solid). */
 public final class WidgetGlass {
     private static final String PREF = "widget_glass_opacity";
     /** The look the widgets shipped with. */

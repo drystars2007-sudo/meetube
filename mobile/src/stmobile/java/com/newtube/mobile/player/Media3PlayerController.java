@@ -117,7 +117,7 @@ public class Media3PlayerController implements Player.Listener {
     /** Whether the active SABR source is the automatic fallback rather than the opt-in preference. */
     private boolean mSabrWasFallback;
     /**
-     * MEETUBE(issue #109): the video whose preferred SABR source failed; its reloads play DASH.
+     * YmnTube(issue #109): the video whose preferred SABR source failed; its reloads play DASH.
      * One slot: only another SABR failure overwrites it, and that video is then the one to spare.
      */
     @Nullable private String mSabrDeclinedVideoId;
@@ -428,7 +428,7 @@ public class Media3PlayerController implements Player.Listener {
                         () -> mSourceStash.offerIfAbsent(stashKey, result));
                 // Manager/player interactions belong to main. Recorded live/OTF keeps only the
                 // existing XML prebuild; its normalized manifest must not start speculative loads.
-                // MEETUBE(shorts): media itself only for a swiped-to short (or with the debug prop);
+                // YmnTube(shorts): media itself only for a swiped-to short (or with the debug prop);
                 // ordinary autoplay keeps NewTube's source-only stash.
                 if ((preloadMedia || Media3PlayerInitializer.preloadEveryNextMedia())
                         && !formatInfo.isLiveContent() && !formatInfo.isUnplayable()) {
@@ -454,7 +454,7 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * MEETUBE(shorts peek): a fresh DASH source for {@code formatInfo}, built on the prebuild
+     * YmnTube(shorts peek): a fresh DASH source for {@code formatInfo}, built on the prebuild
      * executor like {@link #prebuildNextSource}, handed to {@code onMain} on main (null when SABR
      * would play it instead, or the build failed). Not stashed: the caller owns it.
      */
@@ -508,7 +508,7 @@ public class Media3PlayerController implements Player.Listener {
         mSourceStash.clear();
     }
 
-    /** MEETUBE(issue #177): a preload made under the old audio setting cannot serve the next open. */
+    /** YmnTube(issue #177): a preload made under the old audio setting cannot serve the next open. */
     private static String sourceStashKey(@Nullable String videoId, boolean stableVolume) {
         return videoId != null ? videoId + ":stable=" + stableVolume : null;
     }
@@ -546,7 +546,7 @@ public class Media3PlayerController implements Player.Listener {
 
     public void openUrlList(List<String> urlList) {
         mReadinessAnswer = null;
-        // MEETUBE(subtitles): a downloaded video's saved track rides along, shown from the start.
+        // YmnTube(subtitles): a downloaded video's saved track rides along, shown from the start.
         java.io.File subtitle = urlList != null && urlList.size() == 1 && !urlList.get(0).startsWith("http")
                 ? com.newtube.mobile.downloads.DownloadSubtitles.find(mContext, getVideoId()) : null;
         if (subtitle != null) {
@@ -656,7 +656,7 @@ public class Media3PlayerController implements Player.Listener {
 
         if (mTrackAdapter != null) {
             mTrackAdapter.onSourceChanged();
-            // MEETUBE(issue #256): read per video, so a Settings change applies to the next one.
+            // YmnTube(issue #256): read per video, so a Settings change applies to the next one.
             mTrackAdapter.setPreferredAudioLanguages(AudioPreferences.preferredAudioLanguages(mContext),
                     AudioPreferences.isAutoDubAllowed(mContext));
         }
@@ -740,7 +740,7 @@ public class Media3PlayerController implements Player.Listener {
                 || !session.videoId.equals(formatInfo.getVideoId())) {
             return false;
         }
-        // MEETUBE(issue #177): recovery keeps this open's audio policy even if Settings changed.
+        // YmnTube(issue #177): recovery keeps this open's audio policy even if Settings changed.
         boolean stableVolume = mReadinessAnswer instanceof PlaybackAudioFormats
                 && ((PlaybackAudioFormats) mReadinessAnswer).stableVolume;
         MediaItemFormatInfo playbackInfo = PlaybackAudioFormats.select(formatInfo, stableVolume);
@@ -1007,7 +1007,7 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * MEETUBE(live seek bar): where a live stream's playing target is right now, in the window's own
+     * YmnTube(live seek bar): where a live stream's playing target is right now, in the window's own
      * time, or -1. The window's duration grows only at each manifest refresh (5 s), so a seek bar
      * measured against it crept forward and snapped back every refresh; the clock moves on between.
      */
@@ -1197,7 +1197,7 @@ public class Media3PlayerController implements Player.Listener {
         player.addAnalyticsListener(mResumeListener);
         player.addAnalyticsListener(mFirstFrameListener);
         player.addAnalyticsListener(mLoudnessListener);
-        // MEETUBE(issue #177): the main session owns its effects; preloading has no effects owner.
+        // YmnTube(issue #177): the main session owns its effects; preloading has no effects owner.
         if (mAudioEffects != null) {
             mAudioEffects.release();
         }
@@ -1255,7 +1255,7 @@ public class Media3PlayerController implements Player.Listener {
         mPendingOpen = null;
         if (mPlayer != null) {
             if (mPlayer.isPlaying()) {
-                UsageStats.playing(false, MeeTune.isMusic(getVideo())); // MEETUBE(stats): listener is removed before stop
+                UsageStats.playing(false, MeeTune.isMusic(getVideo())); // YmnTube(stats): listener is removed before stop
             }
             mPlayer.removeListener(this);
             mPlayer.removeAnalyticsListener(mOpenPhaseLog);
@@ -1273,7 +1273,7 @@ public class Media3PlayerController implements Player.Listener {
             mPlayer = null;
             if (sCurrent == this) sCurrent = null;
         }
-        DiscordPresence.update(mContext, this); // MEETUBE(discord): released, the card goes
+        DiscordPresence.update(mContext, this); // YmnTube(discord): released, the card goes
         mHoldBase = null;
         mTempoTrim = 1f;
     }
@@ -1366,12 +1366,12 @@ public class Media3PlayerController implements Player.Listener {
         return mTrackAdapter != null ? mTrackAdapter.getFormats(TrackSelectorManager.RENDERER_INDEX_VIDEO) : null;
     }
 
-    /** MEETUBE(issue #85): the video rungs the decoder reports beyond it (Media3TrackAdapter). */
+    /** YmnTube(issue #85): the video rungs the decoder reports beyond it (Media3TrackAdapter). */
     public List<FormatItem> getVideoFormatsBeyondDecoder() {
         return mTrackAdapter != null ? mTrackAdapter.getVideoFormatsBeyondDecoder() : null;
     }
 
-    /** MEETUBE(issue #85): lets the next {@link #selectFormat} of {@code item} pin a rung beyond the decoder. */
+    /** YmnTube(issue #85): lets the next {@link #selectFormat} of {@code item} pin a rung beyond the decoder. */
     public void allowBeyondDecoder(FormatItem item) {
         Media3TrackAdapter.allowBeyondDecoder(item);
     }
@@ -1384,7 +1384,7 @@ public class Media3PlayerController implements Player.Listener {
         return mTrackAdapter != null ? mTrackAdapter.getFormats(TrackSelectorManager.RENDERER_INDEX_SUBTITLE) : null;
     }
 
-    /** MEETUBE(issue #388): Wi-Fi <-> mobile data mid-video; on main, from MeteredNetworkMonitor. */
+    /** YmnTube(issue #388): Wi-Fi <-> mobile data mid-video; on main, from MeteredNetworkMonitor. */
     static void onNetworkKindChanged() {
         Media3PlayerController current = sCurrent;
         if (current == null || current.mPlayer == null) {
@@ -1420,7 +1420,7 @@ public class Media3PlayerController implements Player.Listener {
      * playback (see {@link Media3TrackAdapter#setVideoTrackDisabled}). Routed through the adapter
      * so the track selector has a single owner for its parameters.
      */
-    /** MEETUNE: MeeTune's Streaming quality on a song; a MeeTube video plays with no cap. */
+    /** MEETUNE: MeeTune's Streaming quality on a song; a YmnTube video plays with no cap. */
     public void setMaxAudioBitrate(int bitsPerSecond) {
         if (mTrackAdapter != null) {
             mTrackAdapter.setMaxAudioBitrate(bitsPerSecond);
@@ -1473,7 +1473,7 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * MEETUBE(issue #35): the HDR setting, on a screen that can show HDR, puts YouTube's HDR streams
+     * YmnTube(issue #35): the HDR setting, on a screen that can show HDR, puts YouTube's HDR streams
      * in the manifest (YouTubeMPDBuilder). Applies from the next video opened.
      */
     public static void applyHdrSetting(android.content.Context context) {
@@ -1638,7 +1638,7 @@ public class Media3PlayerController implements Player.Listener {
     public void setVolume(float volume) {
         if (mPlayer != null && volume >= 0 && !Float.isInfinite(volume)) {
             mUserVolume = volume;
-            // MEETUBE(issue #177): media3 stays at <= 1; the session effect supplies the boost.
+            // YmnTube(issue #177): media3 stays at <= 1; the session effect supplies the boost.
             mPlayer.setVolume(Math.min(volume, 1f) * mLoudnessGain * mFadeGain);
             if (mAudioEffects != null) {
                 mAudioEffects.setVolume(volume);
@@ -1726,8 +1726,8 @@ public class Media3PlayerController implements Player.Listener {
             mOnSourceChanged = false;
 
             mEventListener.onVideoLoaded(getVideo());
-            UsageStats.videoOpened(MeeTune.isMusic(getVideo())); // MEETUBE(stats)
-            DiscordPresence.update(mContext, this); // MEETUBE(discord): next song or video
+            UsageStats.videoOpened(MeeTune.isMusic(getVideo())); // YmnTube(stats)
+            DiscordPresence.update(mContext, this); // YmnTube(discord): next song or video
 
             if (mOnVideoLoaded != null) {
                 mOnVideoLoaded.run();
@@ -1765,13 +1765,13 @@ public class Media3PlayerController implements Player.Listener {
             mFadeInArmed = false;
             ramp(true, mFadeInMs, null);
         }
-        UsageStats.playing(isPlaying, MeeTune.isMusic(getVideo())); // MEETUBE(stats): watch or listen time
-        DiscordPresence.update(mContext, this); // MEETUBE(discord): play shows the card, pause takes it down
+        UsageStats.playing(isPlaying, MeeTune.isMusic(getVideo())); // YmnTube(stats): watch or listen time
+        DiscordPresence.update(mContext, this); // YmnTube(discord): play shows the card, pause takes it down
     }
 
     @Override
     public void onPlaybackParametersChanged(androidx.media3.common.PlaybackParameters parameters) {
-        DiscordPresence.update(mContext, this); // MEETUBE(discord): speed is divided out of the card's times
+        DiscordPresence.update(mContext, this); // YmnTube(discord): speed is divided out of the card's times
     }
 
     @Override
@@ -1780,7 +1780,7 @@ public class Media3PlayerController implements Player.Listener {
             mNextPreloader.update();
         }
         if (!playWhenReady) {
-            // MEETUBE(issue #278): every pause names its reason and, for a call from the app, its caller,
+            // YmnTube(issue #278): every pause names its reason and, for a call from the app, its caller,
             // so a diagnostics log tells a tap from the focus, a headset or a setting.
             String by = pauseCaller();
             if ("-".equals(by) && mPauseBy != null) by = mPauseBy;
@@ -1862,7 +1862,7 @@ public class Media3PlayerController implements Player.Listener {
                 mNextPreloader.onSeek();
             }
             mEventListener.onSeekEnd();
-            DiscordPresence.update(mContext, this); // MEETUBE(discord): new times for the card's bar
+            DiscordPresence.update(mContext, this); // YmnTube(discord): new times for the card's bar
             // SmartTube 6331ce5: seek completion resets the buffering watchdog. Media3 may
             // already have emitted BUFFERING, with no further state transition until data arrives.
             // Re-arm only an actively playing seek; paused or already-ready seeks must stay idle.
@@ -1935,7 +1935,7 @@ public class Media3PlayerController implements Player.Listener {
         }
         if (mSabrSourceActive) {
             if (!mSabrWasFallback) {
-                // MEETUBE(issue #109): the opt-in preference failing used to stop the video ("SABR
+                // YmnTube(issue #109): the opt-in preference failing used to stop the video ("SABR
                 // playback stopped"). Now the reload below plays this video over DASH (openDash
                 // skips SABR for it), from where it was.
                 mSabrDeclinedVideoId = getVideoId();

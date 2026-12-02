@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(notifications): the empty state's icon on the Notifications pages, a bell in a frosted
+<!-- YmnTube(notifications): the empty state's icon on the Notifications pages, a bell in a frosted
      glass bubble (the You page's icon glass), in place of mobile_page_load_state's plain icon. -->
 <com.newtube.mobile.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -7,7 +7,7 @@
     android:layout_height="96dp"
     android:layout_marginBottom="16dp"
     app:glassCornerRadius="48dp"
-    app:glassTint="@color/meetube_glass_button">
+    app:glassTint="@color/ymntube_glass_button">
 
     <ImageView
         android:id="@+id/mobile_notif_state_glyph"
@@ -16,6 +16,6 @@
         android:layout_gravity="center"
         android:contentDescription="@null"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_meetube_bell_off"
+        android:src="@drawable/ic_ymntube_bell_off"
         android:tint="@color/mobile_color_on_surface" />
 </com.newtube.mobile.ui.common.GlassView>

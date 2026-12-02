@@ -17,7 +17,7 @@ import androidx.core.graphics.ColorUtils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * MEETUBE(issue #272): a speaker beside a volume slider, its three sound waves lighting up with the
+ * YmnTube(issue #272): a speaker beside a volume slider, its three sound waves lighting up with the
  * level (each fills in over a third of 0..100%). Past 100% (the boost) the waves warm into the
  * accent and thicken, and while the finger drags there, accent rings ripple out of the speaker,
  * faster the higher the boost. Every step of the slider thumps the speaker cone.
@@ -54,7 +54,7 @@ public final class VolumeFace extends View {
         mDp = context.getResources().getDisplayMetrics().density;
         mInk = ContextCompat.getColor(context, R.color.mobile_color_on_surface);
         TypedValue accent = new TypedValue();
-        mAccent = context.getTheme().resolveAttribute(R.attr.meetubeAccent, accent, true) ? accent.data : mInk;
+        mAccent = context.getTheme().resolveAttribute(R.attr.ymntubeAccent, accent, true) ? accent.data : mInk;
         mMotion = ValueAnimator.areAnimatorsEnabled() && !NavLens.lowEnd(context);
         mPaint.setStrokeCap(Paint.Cap.ROUND);
         mRound = new android.graphics.CornerPathEffect(1.6f * mDp);

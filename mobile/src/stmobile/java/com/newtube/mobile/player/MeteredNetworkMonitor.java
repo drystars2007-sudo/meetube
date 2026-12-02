@@ -220,7 +220,7 @@ final class MeteredNetworkMonitor {
         if (previous != metered || first) {
             publish(event);
         }
-        // MEETUBE(issue #388): the Wi-Fi and mobile-data qualities are read when a video opens, so
+        // YmnTube(issue #388): the Wi-Fi and mobile-data qualities are read when a video opens, so
         // moving between the two mid-video kept the old one (back on Wi-Fi it stayed at the mobile
         // quality). Compared with the last network a quality was picked for, not with sMetered: a
         // handover can pass through "lost" (reads unmetered) on its way from cell to Wi-Fi.

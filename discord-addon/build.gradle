@@ -1,4 +1,4 @@
-// MEETUBE(discord): the Discord status add-on. Never a dependency of :mobile; it is built to one dex,
+// YmnTube(discord): the Discord status add-on. Never a dependency of :mobile; it is built to one dex,
 // published as a release asset and loaded at runtime (docs/discord-presence/README.md). OkHttp and
 // the Android framework come from the app, so both are compile-only and nothing is bundled.
 apply plugin: 'java-library'

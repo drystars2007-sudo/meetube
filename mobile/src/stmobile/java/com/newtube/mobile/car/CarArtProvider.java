@@ -32,7 +32,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * MEETUBE(android auto, issue #253): cover art for the car. Android Auto and Android Automotive
+ * YmnTube(android auto, issue #253): cover art for the car. Android Auto and Android Automotive
  * never fetch a web link themselves; they read a content URI from the app. This serves a YouTube
  * image (and only those hosts: the provider is exported for the car) from a file in the cache,
  * with rounded corners (the car draws covers square), and draws the tiles of the car's own folders.

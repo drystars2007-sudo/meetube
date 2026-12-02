@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * MEETUBE(launch): the launch animation (one of the avd_splash_* drawables, picked in Settings >
+ * YmnTube(launch): the launch animation (one of the avd_splash_* drawables, picked in Settings >
  * Customize theme > Launch animation), played over Home's first frame once per process. Not the
  * system splash's animated icon: vivo's launcher shows its own starting window and never plays it
  * (YouTube animates in-app the same way).
