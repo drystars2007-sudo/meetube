@@ -63,7 +63,6 @@ final class BrowseTopBar {
         ViewGroup.LayoutParams logoParams = mLogo.getLayoutParams();
         if (horizontalLogo) {
             mLogo.setImageResource(R.drawable.ymntube_logo);
-            mLogo.setBackgroundResource(R.drawable.mobile_brand_logo_surface);
             mLogo.setContentDescription(context.getString(R.string.mobile_brand_logo_description));
             logoParams.width = dp(context, 136);
             logoParams.height = dp(context, 28);
