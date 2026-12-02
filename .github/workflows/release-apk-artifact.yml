@@ -67,6 +67,32 @@ jobs:
           New-Item -ItemType Directory -Path '.\artifact' -Force | Out-Null
           Copy-Item -Path $apks.FullName -Destination '.\artifact'
 
+      - name: Verify APK signatures
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdkRoot = $env:ANDROID_HOME
+          if ([string]::IsNullOrWhiteSpace($sdkRoot)) {
+            $sdkRoot = $env:ANDROID_SDK_ROOT
+          }
+          if ([string]::IsNullOrWhiteSpace($sdkRoot)) {
+            throw 'Android SDK path is not configured on the runner.'
+          }
+          $buildTools = Get-ChildItem -LiteralPath (Join-Path $sdkRoot 'build-tools') -Directory | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (-not $buildTools) {
+            throw 'No Android build-tools installation was found on the runner.'
+          }
+          $apksigner = Join-Path $buildTools.FullName 'apksigner.bat'
+          if (-not (Test-Path -LiteralPath $apksigner -PathType Leaf)) {
+            throw 'apksigner.bat was not found in the selected Android build-tools installation.'
+          }
+          foreach ($apk in Get-ChildItem -LiteralPath '.\artifact' -Filter '*.apk' -File) {
+            & $apksigner verify --verbose $apk.FullName
+            if ($LASTEXITCODE -ne 0) {
+              throw "APK signature verification failed: $($apk.Name)"
+            }
+          }
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
