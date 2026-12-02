@@ -50,7 +50,23 @@ jobs:
       - name: Verify signature
         run: |
           mkdir dist
-          cp mobile/build/outputs/renamed_apks/stmobileRelease/*.apk dist/
+          shopt -s nullglob
+          apks=(mobile/build/outputs/renamed_apks/stmobileRelease/*.apk)
+          if [ ${#apks[@]} -eq 0 ]; then
+            echo "::error::No release APKs were produced"
+            exit 1
+          fi
+          for f in "${apks[@]}"; do
+            filename=${f##*/}
+            if [[ "$filename" =~ ^MeeTube_([^_]+)_(.+)\.apk$ ]]; then
+              version=${BASH_REMATCH[1]}
+              type=${BASH_REMATCH[2]}
+              cp "$f" "dist/YmnTube_${type}_${version}_release.apk"
+            else
+              echo "::error::Unexpected release APK filename: $filename"
+              exit 1
+            fi
+          done
           ls -l dist
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
           for f in dist/*.apk; do
