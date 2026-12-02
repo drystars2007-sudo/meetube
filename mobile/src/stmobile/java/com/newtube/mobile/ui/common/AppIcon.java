@@ -140,12 +140,12 @@ public final class AppIcon {
     }
 
     /**
-     * The picked icon's mark, no background, as a notification's small icon. Stock Android draws its
-     * outline in one colour; phones that draw small icons in colour show the mark itself.
+     * The logo's white silhouette, no background, as a notification's small icon. The coloured mark is a
+     * filled square, which stock Android would draw as a blank block in one colour.
      */
     public static androidx.core.graphics.drawable.IconCompat notificationIcon(Context context) {
         return androidx.core.graphics.drawable.IconCompat.createWithBitmap(android.graphics.BitmapFactory
-                .decodeResource(context.getApplicationContext().getResources(), mark(context)));
+                .decodeResource(context.getApplicationContext().getResources(), R.drawable.ic_meetube_notification));
     }
 
     /** Puts the picked icon in {@code view}: its mark ({@code mark}, the brand pill) or the launcher icon. */
