@@ -198,7 +198,7 @@
         <!-- Home's transparent YmnTube logo; a tap goes back to MeeTube. -->
         <com.newtube.mobile.ui.common.GlassView
             android:id="@+id/meetune_brand"
-            android:layout_width="44dp"
+            android:layout_width="136dp"
             android:layout_height="44dp"
             android:clickable="true"
             android:contentDescription="@string/meetune_to_meetube"
@@ -210,7 +210,8 @@
 
             <ImageView
                 android:id="@+id/meetune_brand_logo"
-                android:layout_width="28dp"
+                android:layout_width="136dp"
+                android:background="@drawable/mobile_brand_logo_surface"
                 android:layout_height="28dp"
                 android:layout_gravity="center"
                 android:importantForAccessibility="no"

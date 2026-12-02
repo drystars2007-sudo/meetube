@@ -453,7 +453,7 @@
 
                 <ImageView
                     android:id="@+id/mobile_brand_logo"
-                    android:layout_width="28dp"
+                    android:layout_width="136dp"
                     android:layout_height="28dp"
                     android:contentDescription="@string/mobile_brand_logo_description"
                     android:scaleType="fitCenter"

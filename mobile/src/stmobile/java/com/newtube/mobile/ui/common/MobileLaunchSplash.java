@@ -64,7 +64,7 @@ public final class MobileLaunchSplash {
         logo.setAlpha(0f);
         logo.setScaleX(0.82f);
         logo.setScaleY(0.82f);
-        content.addView(logo, new LinearLayout.LayoutParams(dp(activity, 196), dp(activity, 196)));
+        content.addView(logo, new LinearLayout.LayoutParams(dp(activity, 280), dp(activity, 58)));
 
         TextView version = new TextView(activity);
         version.setText(activity.getString(R.string.mobile_splash_version, BuildConfig.VERSION_NAME));
