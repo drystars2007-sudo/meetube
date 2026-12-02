@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Write meetube.json, the manifest the in-app updater reads (Settings -> About -> Check for updates).
+"""Write meetube.json, the legacy appupdatechecker2 manifest for earlier MeeTube installations.
+
+The current phone build reads the YmnTube static update feed instead; this artifact remains on
+MeeTube releases so already-installed versions can still find updates.
 
 Format (SharedModules appupdatechecker2, UpdateManifest): a "package" object with the download
 links, one list per ABI ("downloadUrlList_<Build.SUPPORTED_ABIS[0]>") plus "downloadUrlList" for any
@@ -96,7 +99,7 @@ def translate(lines, target):
     return re.sub(r"__(\d+)__", lambda m: names[int(m.group(1))], joined).split("\n")
 
 
-def version_code(name):
+def derived_version_code(name):
     major, minor, patch = (int(p) for p in name.split("."))
     return major * 10000 + minor * 100 + patch
 
@@ -168,8 +171,10 @@ def main():
     # The versionCode closest above that versionName: comments and the betas' ternary sit between them.
     named = re.search(r'versionName\b[^\n]*"' + re.escape(name) + '( [^"]+)?"', gradle)
     codes = re.findall(r'^\s*versionCode\s+(\d+)', gradle[:named.start()], re.M) if named else []
-    if not codes or int(codes[-1]) != version_code(name):
-        sys.exit(f"build.gradle has no versionCode {version_code(name)} for versionName {name}")
+    if not codes:
+        sys.exit(f"build.gradle has no versionCode for versionName {name}")
+    # Use the explicit Gradle code for this release; older entries keep their historical derived codes.
+    current_version_code = int(codes[-1])
 
     dist = pathlib.Path(args.dist)
     base = f"https://github.com/{REPO}/releases/download/{args.tag}"
@@ -187,7 +192,8 @@ def main():
 
     manifest = {"package": package}
     for version in list(english)[:args.versions]:
-        entry = {"versionCode": version_code(version),
+        release_version_code = current_version_code if version == name else derived_version_code(version)
+        entry = {"versionCode": release_version_code,
                  "changelog": english[version][:MAX_LINES_PER_VERSION]}
         for key, target in app_languages().items():
             lines = (written.get(key) or {}).get(version) or translate(entry["changelog"], target)

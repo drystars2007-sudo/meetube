@@ -188,18 +188,20 @@ public class UpdateDownloadService extends Service implements AppUpdates.Listene
         PendingIntent open = PendingIntent.getActivity(this, PROGRESS_NOTIFICATION_ID,
                 MobileUpdateActivity.showIntent(this), flags);
 
-        return new NotificationCompat.Builder(this, CHANNEL_ID)
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_mobile_update)
                 .setContentTitle(getString(R.string.mobile_update_downloading_title))
                 .setContentText(percent >= 0 ? getString(R.string.mobile_update_row_downloading_percent, version, percent)
                         : getString(R.string.mobile_update_app_version, version))
                 .setProgress(100, Math.max(0, percent), percent < 0)
                 .setContentIntent(open)
-                .addAction(0, getString(R.string.mobile_update_cancel), cancelIntent)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .setSilent(true)
-                .build();
+                .setSilent(true);
+        if (!mUpdates.isForcedUpdate()) {
+            builder.addAction(0, getString(R.string.mobile_update_cancel), cancelIntent);
+        }
+        return builder.build();
     }
 
     private static void createChannel(Context context, @Nullable NotificationManager notifications) {

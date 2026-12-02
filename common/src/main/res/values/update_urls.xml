@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Kept for the shared legacy presenter compiled from common; the phone uses the Ymn feed below. -->
     <string-array name="update_urls">
-        <!-- NEWTUBE(phone-only): updates come from our own repo, not upstream SmartTube TV. -->
-        <!-- The latest published release's manifest (release.yml attaches it to every tag build). -->
         <item>https://github.com/yashoncode/meetube/releases/latest/download/meetube.json</item>
-        <!-- The "latest" pre-release feed that 1.10.3 and older read; update-feed.yml keeps it in step. -->
         <item>https://github.com/yashoncode/meetube/releases/download/latest/meetube.json</item>
     </string-array>
+    <string name="ymn_update_manifest_url">https://ymnyeamin-sys.github.io/ymntubeapk/update.json</string>
 </resources>

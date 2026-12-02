@@ -354,7 +354,7 @@ public class MobileUpdateActivity extends MobileActivity implements AppUpdates.L
         }
 
         mAskingPermission = false;
-        mInstallerMissing = !mUpdates.install(this);
+        mInstallerMissing = !mUpdates.install(this) && mUpdates.getPhase() == AppUpdates.Phase.READY;
         render();
     }
 
@@ -390,6 +390,9 @@ public class MobileUpdateActivity extends MobileActivity implements AppUpdates.L
             return;
         }
 
+        boolean forced = mUpdates.isForcedUpdate();
+        mSheet.setCancelable(!forced);
+        mSheet.setCanceledOnTouchOutside(!forced);
         UpdateInfo info = mUpdates.getInfo();
         String newVersion = info != null ? info.versionName : "";
 
@@ -397,7 +400,7 @@ public class MobileUpdateActivity extends MobileActivity implements AppUpdates.L
             show(getString(R.string.mobile_update_permission_title), getString(R.string.mobile_update_app_version, newVersion),
                     getString(R.string.mobile_update_permission_body), null);
             hideProgress();
-            setButtons(R.string.mobile_update_not_now, v -> {
+            setButtons(forced ? 0 : R.string.mobile_update_not_now, forced ? null : v -> {
                 mAskingPermission = false;
                 render();
             }, R.string.mobile_update_open_settings, v -> openInstallPermissionSettings());
@@ -438,17 +441,20 @@ public class MobileUpdateActivity extends MobileActivity implements AppUpdates.L
                 show(getString(R.string.mobile_update_available_title), versionAndSize(info),
                         mUpdates.isOnMeteredNetwork() ? getString(R.string.mobile_update_metered) : null, info.newReleases);
                 hideProgress();
-                setButtons(R.string.mobile_update_later, v -> dismiss(), R.string.mobile_update_update, v -> {
+                setButtons(forced ? 0 : R.string.mobile_update_later, forced ? null : v -> dismiss(),
+                        R.string.mobile_update_update, v -> {
                     mInstallWhenReady = true;
                     mUpdates.download();
                 });
-                mDontAsk.setVisibility(getIntent().getBooleanExtra(EXTRA_PROMPT, false) ? View.VISIBLE : View.GONE);
+                mDontAsk.setVisibility(!forced && getIntent().getBooleanExtra(EXTRA_PROMPT, false)
+                        ? View.VISIBLE : View.GONE);
                 break;
             case DOWNLOADING:
                 show(getString(R.string.mobile_update_downloading_title), getString(R.string.mobile_update_app_version, newVersion),
                         null, info.newReleases);
                 renderDownloadProgress();
-                setButtons(R.string.mobile_update_cancel, v -> mUpdates.cancelDownload(), 0, null);
+                setButtons(forced ? 0 : R.string.mobile_update_cancel,
+                        forced ? null : v -> mUpdates.cancelDownload(), 0, null);
                 mSecondary.setEnabled(!mUpdates.isCancelling());
                 break;
             case DOWNLOAD_FAILED:
@@ -464,7 +470,8 @@ public class MobileUpdateActivity extends MobileActivity implements AppUpdates.L
                 show(getString(R.string.mobile_update_ready_title), getString(R.string.mobile_update_app_version, newVersion),
                         null, info.newReleases);
                 hideProgress();
-                setButtons(R.string.mobile_update_later, v -> dismiss(), R.string.mobile_update_install, v -> install());
+                setButtons(forced ? 0 : R.string.mobile_update_later, forced ? null : v -> dismiss(),
+                        R.string.mobile_update_install, v -> install());
                 break;
         }
     }

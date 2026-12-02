@@ -2106,16 +2106,30 @@ said it had happened.
   (`tools/update_manifest.py`); the sheet shows the size when present. Every top-level key but
   `package` is read as a version by 1.10.3 and older, so new fields must stay inside `package`.
 
+**Current phone update backend:** the stmobile app reads the YmnTube manifest at
+`https://ymnyeamin-sys.github.io/ymntubeapk/update.json` (flat fields: `packageName`,
+`versionName`, `versionCode`, `mode`, `downloadUrl`, `sha256`, `releaseNotes`). The package must
+match and `versionCode` must be strictly higher than the installed app; the HTTPS APK's SHA-256,
+package, and version are verified before it is marked ready and again before install. `mode` may
+be `optional` or `force`; the latter removes defer/cancel controls. Android's installer enforces
+signing-certificate compatibility; the APK checksum is a separate integrity check. The app is
+version 1.2.6/code126, while the live Ymn feed is 1.2.2/code24, so it is correctly ignored; future
+feed releases for this app need a code above 126. `tools/update_manifest.py` still emits the
+legacy MeeTube manifest for older installations.
+
 **Test recipe (no release needed):** build the new code twice from a scratch edit of the stmobile
-`versionCode`/`versionName` (e.g. 11003 and 11005; debug is release-signed when `keystore.properties`
-is present, so one replaces the other), serve a manifest plus the higher APK from the host, and point
-the lower build at it: `adb shell setprop debug.arc.update_manifest http://10.0.2.2:8765/newtube.json`,
+`versionCode`/`versionName` (e.g. 126 and 127; debug is release-signed when `keystore.properties`
+is present, so one replaces the other), serve a Ymn-format manifest plus the higher APK from the host,
+and point the lower build at it: `adb shell setprop debug.arc.update_manifest http://10.0.2.2:8765/update.json`,
 then force-stop. x86_64 AVDs cannot install the real release APKs (no x86_64 libs in the universal
 one): the system installer answers "App not installed as app isn't compatible with your phone".
-Verified on the API 35 AVD: every sheet state, cancel, a download cut by the server, Home during the
-download (finished in the background, notification -> installer), permission round trip, installer
-Cancel returning to "Ready to install", install -> "App installed / Open" -> "Updated to" snackbar ->
-What's new.
+The API 35 AVD and Pixel verification below was for the legacy backend before the Ymn feed switch;
+it does not verify the current manifest parser or checksum path.
+
+On the API 35 AVD, the legacy backend verified every sheet state, cancel, a download cut by the
+server, Home during the download (finished in the background, notification -> installer), permission
+round trip, installer Cancel returning to "Ready to install", install -> "App installed / Open" ->
+"Updated to" snackbar -> What's new.
 
 On a real phone (Pixel 9, 2026-09-29, 1.10.5 -> 1.10.6 on the owner's signed-in app, `adb reverse
 tcp:8765 tcp:8765` and `http://127.0.0.1:8765/newtube.json`): every step worked, but the install

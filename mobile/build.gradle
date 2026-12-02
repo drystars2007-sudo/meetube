@@ -318,12 +318,12 @@ android {
             applicationId "ymn.ymntube.studio"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
-            // This artifact is requested with versionCode 24; it cannot upgrade installs with
-            // a higher code from previous YmnTube releases.
+            // Keep the phone's update code above earlier YmnTube installs; future feed codes
+            // must be greater than this value to be offered as an update.
             // APK filenames and the update manifest use the numeric version only.
-            versionCode 24
+            versionCode 126
             // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion for a Beta versionName.
-            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "1.2.3"
+            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "1.2.6"
         }
     }
 }

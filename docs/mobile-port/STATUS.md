@@ -155,6 +155,10 @@ the same release, verified end to end on the Pixel.
 
 ## In-app updates: one sheet from check to install (2026-09-28, emulator)
 
+The phone now reads the YmnTube `update.json` feed at
+`https://ymnyeamin-sys.github.io/ymntubeapk/update.json`; the 2026-09-28
+section below records the original UI flow and legacy manifest backend.
+
 Settings -> About -> Check for updates and the launch check now lead to one update sheet: the
 release notes per version and the size first, the download only when the user taps Update (with
 progress and Cancel), then Android's installer on its own - also after the one-time "Install

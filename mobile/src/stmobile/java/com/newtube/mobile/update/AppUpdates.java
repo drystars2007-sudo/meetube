@@ -13,13 +13,14 @@ import android.content.pm.ResolveInfo;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
 
 import androidx.annotation.Nullable;
 
 import com.liskovsoft.appupdatechecker2.AppUpdateChecker;
-import com.liskovsoft.appupdatechecker2.AppUpdateCheckerListener;
 import com.liskovsoft.appupdatechecker2.ReleaseNotes;
 import com.liskovsoft.appupdatechecker2.UpdateInfo;
 import com.liskovsoft.appupdatechecker2.other.downloadmanager.DownloadManager;
@@ -35,9 +36,25 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import okhttp3.Call;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 /**
  * NEWTUBE(update-flow): the phone's in-app update, one process-wide state that the update sheet
@@ -48,11 +65,16 @@ import java.util.List;
  * downloaded ~65 MB in silence, with no feedback, even when the user asked); the release notes are
  * shown per version before the download; and after the update the app says it happened.</p>
  *
- * <p>Main thread only - the checker answers on it.</p>
+ * <p>State changes are delivered on the main thread; network work runs in the background.</p>
  */
-public final class AppUpdates implements AppUpdateCheckerListener {
+public final class AppUpdates {
     private static final String TAG = "AppUpdates";
     private static final String PREFS = "newtube_app_updates";
+    private static final String KEY_READY_MANIFEST = "ready_manifest";
+    private static final String KEY_READY_APK_PATH = "ready_apk_path";
+    private static final int MAX_MANIFEST_BYTES = 1_000_000;
+    private static final long MAX_APK_BYTES = 512L * 1024 * 1024;
+    private static final long DOWNLOAD_TIMEOUT_MINUTES = 10;
     /** A newer version a check found, so the You tab keeps offering it across launches. */
     private static final String KEY_KNOWN_CODE = "known_version_code";
     private static final String KEY_KNOWN_NAME = "known_version_name";
@@ -63,17 +85,14 @@ public final class AppUpdates implements AppUpdateCheckerListener {
     private static final String KEY_INSTALLING_NOTES = "installing_notes";
     /** The notes of the update that was installed, for "What's new". */
     private static final String KEY_WHATS_NEW_NOTES = "whats_new_notes";
-    /** The notes of the downloaded (not yet installed) update, for a sheet reopened after a restart. */
-    private static final String KEY_READY_NOTES = "ready_notes";
     /** A result younger than this is shown as is when the update sheet opens; older ones re-check. */
     private static final long FRESH_MS = 10 * 60 * 1_000L;
     /** When the last check that reached the manifest (automatic or asked for) got its answer. */
     private static final String KEY_CHECKED_AT = "checked_at_ms";
     /**
      * How old that answer may be before the app checks again by itself, at launch and whenever Home
-     * comes back to the front. The manifest is ~2 KB. The shared checker's own interval (12 h) and a
-     * launch-only check meant a release could go unnoticed for a day, or for as long as Android
-     * kept the app in memory: only Check for updates found it.
+     * comes back to the front. The manifest is small; hourly checks avoid leaving a release unseen
+     * for a day or for as long as Android kept the app in memory.
      */
     private static final long AUTO_CHECK_MS = 60 * 60 * 1_000L;
     /**
@@ -104,15 +123,25 @@ public final class AppUpdates implements AppUpdateCheckerListener {
     private static AppUpdates sInstance;
 
     private final Context mContext;
+    /** Retained for the existing user's automatic-check preference. */
     private final AppUpdateChecker mChecker;
-    private final String[] mManifestUrls;
+    private final String mManifestUrl;
     private final SharedPreferences mPrefs;
     private final int mInstalledCode;
     private final String mInstalledName;
     private final List<Listener> mListeners = new ArrayList<>();
+    private final OkHttpClient mHttpClient = new OkHttpClient.Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(45, TimeUnit.SECONDS)
+            .callTimeout(DOWNLOAD_TIMEOUT_MINUTES, TimeUnit.MINUTES)
+            .build();
+    private final ExecutorService mNetwork = Executors.newSingleThreadExecutor();
+    private final Handler mMain = new Handler(Looper.getMainLooper());
 
     private Phase mPhase = Phase.IDLE;
     @Nullable private UpdateInfo mInfo;
+    @Nullable private YmnUpdateManifest mManifest;
+    @Nullable private volatile Call mActiveCall;
     private long mInfoAtMs;
     /** The check in flight was asked for by the user (a failure is shown, not swallowed). */
     private boolean mUserCheck;
@@ -122,7 +151,7 @@ public final class AppUpdates implements AppUpdateCheckerListener {
     private boolean mJustUpdated;
     /** elapsedRealtime of the last automatic check this run; 0 = none. */
     private long mAutoCheckAtMs;
-    /** That check hasn't answered yet (the shared checker takes its answer as the current one). */
+    /** That check hasn't answered yet. */
     private boolean mAutoCheckInFlight;
 
     public static AppUpdates instance(Context context) {
@@ -136,27 +165,26 @@ public final class AppUpdates implements AppUpdateCheckerListener {
     private AppUpdates(Context context) {
         mContext = context;
         mPrefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        mChecker = new AppUpdateChecker(context, this);
-        mChecker.setDownloadOnCheck(false);
-        mManifestUrls = manifestUrls(context);
+        mChecker = new AppUpdateChecker(context, null);
+        mManifestUrl = manifestUrl(context);
         mInstalledCode = installedVersionCode(context);
         mInstalledName = installedVersionName(context);
         settleInstall();
     }
 
     /**
-     * Debug builds can point the updater at a test manifest - an update-flow check needs a newer
-     * version to be offered: {@code adb shell setprop debug.arc.update_manifest http://10.0.2.2:8000/newtube.json}
+     * Debug builds can point the updater at a Ymn-format test manifest using
+     * {@code adb shell setprop debug.arc.update_manifest http://10.0.2.2:8000/update.json}.
      */
-    private static String[] manifestUrls(Context context) {
+    private static String manifestUrl(Context context) {
         String override = BuildConfig.DEBUG ? MobileMainApplication.getDebugSystemProperty("debug.arc.update_manifest") : "";
 
         if (!override.isEmpty()) {
             Log.w(TAG, "update manifest overridden (debug): " + override);
-            return new String[] {override};
+            return override;
         }
 
-        return context.getResources().getStringArray(R.array.update_urls);
+        return context.getString(R.string.ymn_update_manifest_url);
     }
 
     /** First run after an update we handed to the installer: remember to say so, once. */
@@ -170,10 +198,19 @@ public final class AppUpdates implements AppUpdateCheckerListener {
                     .remove(KEY_INSTALLING_CODE)
                     .remove(KEY_INSTALLING_NOTES)
                     .apply();
+            String readyPath = mPrefs.getString(KEY_READY_APK_PATH, null);
+            if (readyPath != null) {
+                deleteCachedUpdate(new File(readyPath), installing);
+            }
+            clearReadyMetadata();
         }
 
         if (mPrefs.getInt(KEY_KNOWN_CODE, 0) <= mInstalledCode) {
             mPrefs.edit().remove(KEY_KNOWN_CODE).remove(KEY_KNOWN_NAME).apply();
+        }
+
+        if (installing == 0 || mInstalledCode < installing) {
+            restoreDownloaded();
         }
     }
 
@@ -197,9 +234,7 @@ public final class AppUpdates implements AppUpdateCheckerListener {
             return false; // store build (-Pfdroid): the store delivers updates, nothing is checked
         }
 
-        // Only while nothing is on offer: with an update found (the You row already shows it) a
-        // re-check could answer with another version while the user downloads the first, and the
-        // shared checker would then validate the download against the wrong version.
+        // Only while nothing is on offer: don't replace the manifest version while its APK downloads.
         if ((mPhase != Phase.IDLE && mPhase != Phase.UP_TO_DATE) || !mChecker.isUpdateCheckEnabled()
                 || !isOnline()) {
             return false; // offline: the shared checker would toast "Internet connection not available!"
@@ -216,11 +251,7 @@ public final class AppUpdates implements AppUpdateCheckerListener {
         mAutoCheckInFlight = true;
         Log.d(TAG, "auto check reason=" + reason + " last-answer-min="
                 + (lastAnswerAt > 0 ? (System.currentTimeMillis() - lastAnswerAt) / 60_000 : -1));
-        // "force" skips the shared checker's own 12 h interval; the time rule above replaces it. Its
-        // user-asked mark only matters to a check that downloads the APK, which the phone's never
-        // do (setDownloadOnCheck(false)). Answers through the listener; a failure stays quiet
-        // (onUpdateError ignores it outside CHECKING).
-        mChecker.forceCheckForUpdates(mManifestUrls);
+        requestManifest();
         return true;
     }
 
@@ -266,7 +297,7 @@ public final class AppUpdates implements AppUpdateCheckerListener {
             return;
         }
 
-        restoreDownloaded(); // so a failed check can still fall back to it
+        restoreDownloaded(); // so a failed check can still fall back to a verified download
 
         mUserCheck = true;
         setPhase(Phase.CHECKING);
@@ -275,10 +306,15 @@ public final class AppUpdates implements AppUpdateCheckerListener {
             return; // the automatic check's answer is this one's: one request, one answer
         }
 
-        mChecker.forceCheckForUpdates(mManifestUrls);
+        if (!isOnline()) {
+            onCheckError(null, new IOException("Internet connection not available"));
+            return;
+        }
+
+        requestManifest();
     }
 
-    /** The same test as the shared checker's offline toast (DownloadManager.isNetworkAvailable). */
+    /** Avoid starting an automatic or user-requested manifest read while offline. */
     @SuppressWarnings("deprecation")
     private boolean isOnline() {
         ConnectivityManager cm = (ConnectivityManager) mContext.getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -300,7 +336,30 @@ public final class AppUpdates implements AppUpdateCheckerListener {
         mTotal = mInfo.downloadSize;
         mCancelling = false;
         setPhase(Phase.DOWNLOADING);
-        mChecker.downloadUpdate();
+        YmnUpdateManifest manifest = mManifest;
+        if (manifest == null) {
+            Log.e(TAG, "cannot download update without its manifest");
+            setPhase(Phase.DOWNLOAD_FAILED);
+            return;
+        }
+
+        File directory = new File(mContext.getCacheDir(), "updates");
+        if (!directory.exists() && !directory.mkdirs()) {
+            Log.e(TAG, "cannot create update cache directory");
+            setPhase(Phase.DOWNLOAD_FAILED);
+            return;
+        }
+        File apk = apkFile(manifest.versionCode);
+        File partial = partialApkFile(manifest.versionCode);
+        if (partial.exists() && !partial.delete()) {
+            Log.e(TAG, "cannot remove incomplete update APK");
+            setPhase(Phase.DOWNLOAD_FAILED);
+            return;
+        }
+
+        Call call = mHttpClient.newCall(new Request.Builder().url(manifest.downloadUrl).get().build());
+        mActiveCall = call;
+        mNetwork.execute(() -> downloadApk(call, manifest, partial, apk));
 
         if (mPhase == Phase.DOWNLOADING) {
             // Keeps the transfer alive if the user leaves the app (Android cuts a background app's network)
@@ -318,29 +377,50 @@ public final class AppUpdates implements AppUpdateCheckerListener {
             return false;
         }
 
-        UpdateInfo downloaded = mChecker.getDownloadedUpdate();
-
-        if (downloaded == null) {
+        String manifestJson = mPrefs.getString(KEY_READY_MANIFEST, null);
+        String path = mPrefs.getString(KEY_READY_APK_PATH, null);
+        if (manifestJson == null || path == null) {
             return false;
         }
 
-        List<ReleaseNotes> notes = fromJson(mPrefs.getString(KEY_READY_NOTES, null));
-        mInfo = new UpdateInfo(downloaded.versionName, downloaded.versionCode, notes, null, -1, downloaded.apkPath);
+        File apk = new File(path);
+        try {
+            YmnUpdateManifest manifest = YmnUpdateManifest.parse(manifestJson, mContext.getPackageName());
+            if (!manifest.isNewerThan(mInstalledCode) || !verifyApk(apk, manifest)) {
+                Log.w(TAG, "discarding invalid or installed cached update");
+                deleteCachedUpdate(apk, manifest.versionCode);
+                clearReadyMetadata();
+                return false;
+            }
+
+            mManifest = manifest;
+            mInfo = updateInfo(manifest, apk.getAbsolutePath());
+        } catch (JSONException | IOException e) {
+            Log.w(TAG, "cached update could not be verified: " + e);
+            if (apk.exists() && !apk.delete()) {
+                Log.w(TAG, "could not delete unverifiable cached update: " + apk);
+            }
+            clearReadyMetadata();
+            return false;
+        }
         mInfoAtMs = SystemClock.elapsedRealtime();
-        Log.d(TAG, "downloaded update restored: " + downloaded.versionName);
+        Log.d(TAG, "verified update restored: " + mInfo.versionName);
         setPhase(Phase.READY);
         return true;
     }
 
     /** Ends when the download reports back (at once: the transfer is aborted, not left to time out). */
     public void cancelDownload() {
-        if (mPhase != Phase.DOWNLOADING || mCancelling) {
+        if (mPhase != Phase.DOWNLOADING || mCancelling || isForcedUpdate()) {
             return;
         }
 
         mCancelling = true;
         notifyListeners();
-        mChecker.cancelDownload();
+        Call call = mActiveCall;
+        if (call != null) {
+            call.cancel();
+        }
     }
 
     /**
@@ -350,6 +430,28 @@ public final class AppUpdates implements AppUpdateCheckerListener {
      */
     public boolean install(Activity activity) {
         String path = mInfo != null ? mInfo.apkPath : null;
+        if (path == null || mManifest == null) {
+            return false;
+        }
+
+        try {
+            if (!verifyApk(new File(path), mManifest)) {
+                Log.e(TAG, "cached update failed verification before install");
+                deleteCachedUpdate(new File(path), mManifest.versionCode);
+                clearReadyMetadata();
+                mInfo = updateInfo(mManifest, null);
+                setPhase(Phase.DOWNLOAD_FAILED);
+                return false;
+            }
+        } catch (IOException e) {
+            Log.e(TAG, "could not verify update before install", e);
+            deleteCachedUpdate(new File(path), mManifest.versionCode);
+            clearReadyMetadata();
+            mInfo = updateInfo(mManifest, null);
+            setPhase(Phase.DOWNLOAD_FAILED);
+            return false;
+        }
+
         Uri uri = path != null ? FileHelpers.getFileUri(activity, path) : null;
 
         if (uri == null) {
@@ -478,7 +580,13 @@ public final class AppUpdates implements AppUpdateCheckerListener {
 
     /** MEETUBE(update pop-up): a freshly found update the user hasn't been asked about lately. */
     public boolean shouldPrompt() {
-        if (!BuildConfig.IN_APP_UPDATES || isPromptOff() || mPhase != Phase.AVAILABLE || !hasUpdate()) {
+        if (!BuildConfig.IN_APP_UPDATES || mPhase != Phase.AVAILABLE || !hasUpdate()) {
+            return false;
+        }
+        if (isForcedUpdate()) {
+            return true;
+        }
+        if (isPromptOff()) {
             return false;
         }
         long since = System.currentTimeMillis() - mPrefs.getLong(KEY_PROMPTED_AT, 0);
@@ -492,6 +600,11 @@ public final class AppUpdates implements AppUpdateCheckerListener {
 
     public boolean isPromptOff() {
         return mPrefs.getBoolean(KEY_PROMPT_OFF, false);
+    }
+
+    public boolean isForcedUpdate() {
+        return mManifest != null && mManifest.mode == YmnUpdateManifest.Mode.FORCE
+                && hasUpdate();
     }
 
     public void setPromptOff(boolean off) {
@@ -545,6 +658,9 @@ public final class AppUpdates implements AppUpdateCheckerListener {
     }
 
     public String getReleasePageUrl(String versionName) {
+        if (mManifest != null && mManifest.versionName.equals(versionName) && !mManifest.releaseUrl.isEmpty()) {
+            return mManifest.releaseUrl;
+        }
         return mContext.getString(R.string.about_source_code_url) + "/releases/tag/v" + versionName;
     }
 
@@ -574,88 +690,227 @@ public final class AppUpdates implements AppUpdateCheckerListener {
     }
 
     // ---------------------------------------------------------------------------------
-    // AppUpdateCheckerListener
+    // Ymn update feed
     // ---------------------------------------------------------------------------------
 
-    @Override
-    public void onUpdateAvailable(UpdateInfo info) {
+    private void requestManifest() {
+        final Call call;
+        try {
+            Request request = new Request.Builder()
+                    .url(mManifestUrl)
+                    .header("Cache-Control", "no-cache")
+                    .get()
+                    .build();
+            if (!BuildConfig.DEBUG && !request.url().isHttps()) {
+                throw new IllegalArgumentException("The update manifest URL must use HTTPS");
+            }
+            call = mHttpClient.newCall(request);
+        } catch (IllegalArgumentException e) {
+            onCheckError(null, e);
+            return;
+        }
+
+        mActiveCall = call;
+        mNetwork.execute(() -> {
+            try (Response response = call.execute()) {
+                if (!response.isSuccessful()) {
+                    throw new IOException("Update manifest request failed (" + response.code() + ")");
+                }
+                if (!BuildConfig.DEBUG && !response.request().url().isHttps()) {
+                    throw new IOException("Update manifest redirected to a non-HTTPS URL");
+                }
+
+                ResponseBody body = response.body();
+                if (body == null || body.contentLength() > MAX_MANIFEST_BYTES) {
+                    throw new IOException("Update manifest is empty or too large");
+                }
+                String json = new String(readLimited(body.byteStream(), MAX_MANIFEST_BYTES), StandardCharsets.UTF_8);
+                YmnUpdateManifest manifest = YmnUpdateManifest.parse(json, mContext.getPackageName());
+                mMain.post(() -> handleManifestResponse(call, manifest));
+            } catch (Exception e) {
+                mMain.post(() -> onCheckError(call, e));
+            }
+        });
+    }
+
+    private static byte[] readLimited(InputStream input, int maxBytes) throws IOException {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8 * 1024];
+        int count;
+        while ((count = input.read(buffer)) != -1) {
+            if (output.size() + count > maxBytes) {
+                throw new IOException("Update manifest is too large");
+            }
+            output.write(buffer, 0, count);
+        }
+        return output.toByteArray();
+    }
+
+    private void handleManifestResponse(Call call, YmnUpdateManifest manifest) {
+        if (mActiveCall != call) {
+            return;
+        }
+        mActiveCall = null;
         mUserCheck = false;
         mAutoCheckInFlight = false;
 
         if (mPhase == Phase.DOWNLOADING) {
-            return; // a check that overlapped the download; the download's answer decides
+            return;
         }
 
-        mInfo = info;
+        String cachedPath = mInfo != null ? mInfo.apkPath : null;
+        boolean reuseCachedApk = false;
+        if (cachedPath != null && mInfo != null && manifest.isNewerThan(mInstalledCode)
+                && mInfo.versionCode == manifest.versionCode) {
+            try {
+                reuseCachedApk = verifyApk(new File(cachedPath), manifest);
+            } catch (IOException e) {
+                Log.w(TAG, "cached update failed revalidation: " + e);
+            }
+        }
+        if (cachedPath != null && !reuseCachedApk) {
+            deleteCachedUpdate(new File(cachedPath), mInfo != null ? mInfo.versionCode : manifest.versionCode);
+            clearReadyMetadata();
+        }
+
+        mManifest = manifest;
         mInfoAtMs = SystemClock.elapsedRealtime();
-        mPrefs.edit()
-                .putInt(KEY_KNOWN_CODE, info.versionCode)
-                .putString(KEY_KNOWN_NAME, info.versionName)
-                .putLong(KEY_CHECKED_AT, System.currentTimeMillis())
-                .apply();
-        Log.d(TAG, "update available: " + info.versionName + (info.apkPath != null ? " (downloaded)" : ""));
-        setPhase(info.apkPath != null ? Phase.READY : Phase.AVAILABLE);
+        mPrefs.edit().putLong(KEY_CHECKED_AT, System.currentTimeMillis()).apply();
+        if (manifest.isNewerThan(mInstalledCode)) {
+            mInfo = updateInfo(manifest, reuseCachedApk ? cachedPath : null);
+            mPrefs.edit()
+                    .putInt(KEY_KNOWN_CODE, manifest.versionCode)
+                    .putString(KEY_KNOWN_NAME, manifest.versionName)
+                    .apply();
+            if (reuseCachedApk) {
+                mPrefs.edit()
+                        .putString(KEY_READY_MANIFEST, manifest.json)
+                        .putString(KEY_READY_APK_PATH, cachedPath)
+                        .apply();
+            }
+            Log.d(TAG, "update available: " + manifest.versionName + " (code " + manifest.versionCode
+                    + ", mode=" + manifest.mode.name().toLowerCase(Locale.ROOT) + ")");
+            setPhase(reuseCachedApk ? Phase.READY : Phase.AVAILABLE);
+        } else {
+            mInfo = new UpdateInfo(mInstalledName, mInstalledCode, Collections.emptyList(), null, -1, null);
+            mPrefs.edit().remove(KEY_KNOWN_CODE).remove(KEY_KNOWN_NAME).apply();
+            Log.d(TAG, "no update: manifest code " + manifest.versionCode + ", installed code " + mInstalledCode);
+            setPhase(Phase.UP_TO_DATE);
+        }
     }
 
-    @Override
-    public void onUpToDate(UpdateInfo info) {
-        mUserCheck = false;
-        mAutoCheckInFlight = false;
-        mInfo = info;
-        mInfoAtMs = SystemClock.elapsedRealtime();
-        mPrefs.edit().remove(KEY_KNOWN_CODE).remove(KEY_KNOWN_NAME)
-                .putLong(KEY_CHECKED_AT, System.currentTimeMillis()).apply();
-        setPhase(Phase.UP_TO_DATE);
-    }
-
-    @Override
-    public void onUpdateError(Exception error) {
+    private void onCheckError(@Nullable Call call, Exception error) {
+        if (call != null && mActiveCall != call) {
+            return;
+        }
+        mActiveCall = null;
         boolean userCheck = mUserCheck;
         mUserCheck = false;
         mAutoCheckInFlight = false;
 
         if (mPhase != Phase.CHECKING) {
-            // the launch check: disabled, not due yet, or offline - nothing to say; the listeners
-            // still hear that it ended (UpdateNotifyWorker waits on it)
+            Log.w(TAG, "automatic update check failed: " + error);
             notifyListeners();
             return;
         }
 
         Log.e(TAG, "update check failed: " + error);
-
         if (mInfo != null && mInfo.apkPath != null && mInfo.versionCode > mInstalledCode) {
-            setPhase(Phase.READY); // offline re-check: the downloaded update is still there to install
+            setPhase(Phase.READY);
         } else {
             setPhase(userCheck ? Phase.CHECK_FAILED : Phase.IDLE);
         }
     }
 
-    @Override
-    public void onDownloadProgress(long bytes, long total) {
-        if (mPhase != Phase.DOWNLOADING) {
-            return;
-        }
+    private void downloadApk(Call call, YmnUpdateManifest manifest, File partial, File apk) {
+        try (Response response = call.execute()) {
+            if (!response.isSuccessful()) {
+                throw new IOException("APK download failed (" + response.code() + ")");
+            }
+            if (!response.request().url().isHttps()) {
+                throw new IOException("APK download redirected to a non-HTTPS URL");
+            }
 
-        mBytes = bytes;
-        mTotal = total;
-        notifyListeners();
+            ResponseBody body = response.body();
+            if (body == null) {
+                throw new IOException("APK download returned an empty body");
+            }
+            long total = manifest.apkSize > 0 ? manifest.apkSize : body.contentLength();
+            long downloaded = 0;
+            long lastProgressAt = 0;
+            byte[] buffer = new byte[32 * 1024];
+            try (InputStream input = body.byteStream(); FileOutputStream output = new FileOutputStream(partial)) {
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    if (call.isCanceled()) {
+                        throw new IOException("APK download cancelled");
+                    }
+                    if (downloaded + count > MAX_APK_BYTES
+                            || manifest.apkSize > 0 && downloaded + count > manifest.apkSize) {
+                        throw new IOException("APK download exceeded the expected size");
+                    }
+                    output.write(buffer, 0, count);
+                    downloaded += count;
+                    long now = SystemClock.elapsedRealtime();
+                    if (now - lastProgressAt >= 150) {
+                        lastProgressAt = now;
+                        postDownloadProgress(call, downloaded, total);
+                    }
+                }
+                output.getFD().sync();
+            }
+
+            if (manifest.apkSize > 0 && downloaded != manifest.apkSize) {
+                throw new IOException("APK size does not match the update manifest");
+            }
+            if (!verifyApk(partial, manifest)) {
+                throw new IOException("APK SHA-256, package name, or versionCode verification failed");
+            }
+            if (call.isCanceled()) {
+                throw new IOException("APK download cancelled");
+            }
+
+            if (apk.exists() && !apk.delete()) {
+                throw new IOException("Cannot replace the cached update APK");
+            }
+            if (!partial.renameTo(apk)) {
+                throw new IOException("Cannot finalize the downloaded update APK");
+            }
+            mMain.post(() -> handleDownloadedApk(call, manifest, apk));
+        } catch (Exception e) {
+            if (partial.exists() && !partial.delete()) {
+                Log.w(TAG, "could not remove incomplete APK: " + partial);
+            }
+            mMain.post(() -> onDownloadError(call, manifest, e));
+        }
     }
 
-    @Override
-    public void onUpdateFound(String versionName, List<String> changelog, String apkPath) {
-        // The download finished and the APK checked out as this app at the new version
-        mCancelling = false;
-        mInfo = mInfo != null ? mInfo.withApkPath(apkPath) : null;
+    private void postDownloadProgress(Call call, long bytes, long total) {
+        mMain.post(() -> {
+            if (mActiveCall != call || mPhase != Phase.DOWNLOADING) {
+                return;
+            }
+            mBytes = bytes;
+            mTotal = total;
+            notifyListeners();
+        });
+    }
 
-        if (mInfo != null) {
-            mPrefs.edit().putString(KEY_READY_NOTES, toJson(mInfo.newReleases)).apply();
+    private void handleDownloadedApk(Call call, YmnUpdateManifest manifest, File apk) {
+        if (mActiveCall != call || mPhase != Phase.DOWNLOADING) {
+            return;
         }
+        mActiveCall = null;
+        mCancelling = false;
+        mManifest = manifest;
+        mInfo = updateInfo(manifest, apk.getAbsolutePath());
+        mPrefs.edit()
+                .putString(KEY_READY_MANIFEST, manifest.json)
+                .putString(KEY_READY_APK_PATH, apk.getAbsolutePath())
+                .apply();
+        setPhase(Phase.READY);
 
-        setPhase(mInfo != null ? Phase.READY : Phase.IDLE);
-
-        if (mInfo != null && !MobileUpdateActivity.isShowing()) {
-            // The sheet was closed during the download: say it's done, with the next step one tap away -
-            // on the screen in front, or as a notification when the user has left the app
+        if (!MobileUpdateActivity.isShowing()) {
             if (Helpers.isAppInForeground()) {
                 MobileSnackbar.show(mContext, mContext.getString(R.string.mobile_update_downloaded),
                         mContext.getString(R.string.mobile_update_install), () -> MobileUpdateActivity.startInstall(mContext),
@@ -666,20 +921,64 @@ public final class AppUpdates implements AppUpdateCheckerListener {
         }
     }
 
-    @Override
-    public void onDownloadError(Exception error) {
-        if (mPhase != Phase.DOWNLOADING) {
+    private void onDownloadError(Call call, YmnUpdateManifest manifest, Exception error) {
+        if (mActiveCall != call || mPhase != Phase.DOWNLOADING) {
             return;
         }
-
+        mActiveCall = null;
         boolean cancelled = mCancelling;
         mCancelling = false;
-
         if (!cancelled) {
             Log.e(TAG, "update download failed: " + error);
         }
-
+        deleteCachedUpdate(partialApkFile(manifest.versionCode), manifest.versionCode);
         setPhase(cancelled ? Phase.AVAILABLE : Phase.DOWNLOAD_FAILED);
+    }
+
+    private UpdateInfo updateInfo(YmnUpdateManifest manifest, @Nullable String apkPath) {
+        return new UpdateInfo(manifest.versionName, manifest.versionCode, manifest.releaseNotesList(),
+                null, manifest.apkSize, apkPath);
+    }
+
+    private boolean verifyApk(File apk, YmnUpdateManifest manifest) throws IOException {
+        if (!YmnApkVerifier.matchesSha256(apk, manifest.sha256)) {
+            return false;
+        }
+        PackageManager packageManager = mContext.getPackageManager();
+        @SuppressWarnings("deprecation")
+        android.content.pm.PackageInfo archive = packageManager.getPackageArchiveInfo(apk.getAbsolutePath(), 0);
+        if (archive == null) {
+            return false;
+        }
+        long versionCode = android.os.Build.VERSION.SDK_INT >= 28
+                ? archive.getLongVersionCode() : archive.versionCode;
+        return YmnApkVerifier.matchesIdentity(archive.packageName, versionCode,
+                manifest.packageName, manifest.versionCode);
+    }
+
+    private File apkFile(int versionCode) {
+        return new File(new File(mContext.getCacheDir(), "updates"), "ymntube-update-" + versionCode + ".apk");
+    }
+
+    private File partialApkFile(int versionCode) {
+        return new File(new File(mContext.getCacheDir(), "updates"), "ymntube-update-" + versionCode + ".apk.part");
+    }
+
+    private void deleteCachedUpdate(File apk, int versionCode) {
+        if (apk.exists() && !apk.delete()) {
+            Log.w(TAG, "could not delete cached update APK: " + apk);
+        }
+        File partial = partialApkFile(versionCode);
+        if (partial.exists() && !partial.delete()) {
+            Log.w(TAG, "could not delete partial update APK: " + partial);
+        }
+    }
+
+    private void clearReadyMetadata() {
+        mPrefs.edit()
+                .remove(KEY_READY_MANIFEST)
+                .remove(KEY_READY_APK_PATH)
+                .apply();
     }
 
     // ---------------------------------------------------------------------------------
