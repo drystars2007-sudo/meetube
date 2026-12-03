@@ -5,5 +5,5 @@
         <item>https://github.com/yashoncode/%6Deetube/releases/latest/download/%6Deetube.json</item>
         <item>https://github.com/yashoncode/%6Deetube/releases/download/latest/%6Deetube.json</item>
     </string-array>
-    <string name="ymn_update_manifest_url">https://ymnyeamin-sys.github.io/ymntubeapk/update.json</string>
+    <string name="ymn_update_manifest_url">https://ymntube.ymn-yeamin.workers.dev/update.json</string>
 </resources>
