@@ -42,6 +42,10 @@ final class YmnTvPlayerOptions {
         }
     }
 
+    static boolean shouldHandleLevelSwipe(boolean fullscreen, boolean showingPlayer, boolean drawerOpen) {
+        return fullscreen && showingPlayer && !drawerOpen;
+    }
+
     @NonNull
     static List<YmnTvChannel> relatedChannels(@NonNull List<YmnTvChannel> channels,
                                                @NonNull YmnTvChannel selected) {

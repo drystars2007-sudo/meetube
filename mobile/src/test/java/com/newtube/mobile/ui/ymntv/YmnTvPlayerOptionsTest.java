@@ -1,6 +1,7 @@
 package com.newtube.mobile.ui.ymntv;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import androidx.media3.ui.AspectRatioFrameLayout;
@@ -57,5 +58,12 @@ public class YmnTvPlayerOptionsTest {
         assertEquals("World News", matches.get(0).getName());
         assertEquals(0, YmnTvPlayerOptions.filterChannels(channels, null, "missing").size());
         assertEquals(3, YmnTvPlayerOptions.filterChannels(channels, null, " ").size());
+    }
+
+    @Test
+    public void channelDrawerOwnsTouchesInsteadOfPlayerLevelGestures() {
+        assertTrue(YmnTvPlayerOptions.shouldHandleLevelSwipe(true, true, false));
+        assertFalse(YmnTvPlayerOptions.shouldHandleLevelSwipe(true, true, true));
+        assertFalse(YmnTvPlayerOptions.shouldHandleLevelSwipe(false, true, false));
     }
 }

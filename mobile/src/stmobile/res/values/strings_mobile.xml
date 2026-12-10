@@ -35,6 +35,8 @@
     <string name="ymntv_next_server">Next server</string>
     <string name="ymntv_fullscreen">Enter fullscreen</string>
     <string name="ymntv_exit_fullscreen">Exit fullscreen</string>
+    <string name="ymntv_player_settings">Player settings</string>
+    <string name="ymntv_aspect_ratio">Resize mode</string>
     <string name="ymntv_aspect_stretch">Stretch</string>
     <string name="ymntv_aspect_crop">Crop</string>
     <string name="ymntv_aspect_fit">Fit screen</string>
