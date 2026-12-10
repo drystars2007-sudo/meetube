@@ -37,9 +37,9 @@ import com.newtube.mobile.ui.common.Haptics;
  * video's height, so one comfortable stroke goes from silent to full. A swipe starts from the
  * current level wherever the finger lands; the pill stays a moment after the finger lifts.</p>
  */
-final class SwipeLevels {
-    static final int BRIGHTNESS = 1;
-    static final int VOLUME = 2;
+public final class SwipeLevels {
+    public static final int BRIGHTNESS = 1;
+    public static final int VOLUME = 2;
 
     /** Full range for this share of the video's height. */
     private static final float RANGE_OF_HEIGHT = 0.75f;
@@ -54,7 +54,7 @@ final class SwipeLevels {
     private static final long BRIGHTNESS_MEMORY_MS = 4 * 60 * 60 * 1000L;
 
     /** Shows the level while a swipe sets it; implemented by the player over its pill views. */
-    interface Pill {
+    public interface Pill {
         void showLevel(@DrawableRes int iconRes, float level);
 
         void hideLevel();
@@ -97,7 +97,7 @@ final class SwipeLevels {
     /** This swipe went past the bottom: the phone's own brightness (issue #64). */
     private boolean mAuto;
 
-    SwipeLevels(Context context, Window window, View hapticView, Pill pill) {
+    public SwipeLevels(Context context, Window window, View hapticView, Pill pill) {
         mWindow = window;
         mHapticView = hapticView;
         mPill = pill;
@@ -111,7 +111,7 @@ final class SwipeLevels {
     }
 
     /** Whether a swipe of {@code kind} can set anything here (a phone with a fixed volume cannot). */
-    boolean canSwipe(int kind) {
+    public boolean canSwipe(int kind) {
         if (kind == VOLUME) {
             return mAudio != null && !mAudio.isVolumeFixed() && maxVolume() > minVolume();
         }
@@ -119,7 +119,7 @@ final class SwipeLevels {
     }
 
     /** A swipe of {@code kind} begins; {@code videoHeightPx} sizes its range. */
-    void begin(int kind, float videoHeightPx) {
+    public void begin(int kind, float videoHeightPx) {
         mKind = kind;
         mRangePx = rangePxFor(videoHeightPx);
         mHapticView.removeCallbacks(mHidePill);
@@ -140,7 +140,7 @@ final class SwipeLevels {
     }
 
     /** The finger is {@code upPx} above where the swipe began (negative = below). */
-    void move(float upPx) {
+    public void move(float upPx) {
         if (mKind == 0) {
             return;
         }
@@ -157,7 +157,7 @@ final class SwipeLevels {
     }
 
     /** The swipe ended: the pill lingers, then goes. */
-    void end() {
+    public void end() {
         if (mKind == 0) {
             return;
         }
@@ -171,7 +171,7 @@ final class SwipeLevels {
     }
 
     /** No swipe, no pill (the player went to PiP or the background mid-swipe). */
-    void cancel() {
+    public void cancel() {
         mKind = 0;
         mHapticView.removeCallbacks(mHidePill);
         mPill.hideLevel();
@@ -181,7 +181,7 @@ final class SwipeLevels {
      * The player became fullscreen and in front ({@code true}), or stopped being so: the swiped
      * brightness holds only then; otherwise the phone's own level shows.
      */
-    void setBrightnessActive(boolean active) {
+    public void setBrightnessActive(boolean active) {
         mBrightnessActive = active;
         float level = rememberedBrightness();
         applyWindowBrightness(active && level >= 0f ? level

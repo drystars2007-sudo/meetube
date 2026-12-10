@@ -30,6 +30,14 @@
     <string name="ymntv_server_count">Server %1$d of %2$d · %3$s</string>
     <string name="ymntv_previous_server">Previous server</string>
     <string name="ymntv_next_server">Next server</string>
+    <string name="ymntv_fullscreen">Enter fullscreen</string>
+    <string name="ymntv_exit_fullscreen">Exit fullscreen</string>
+    <string name="ymntv_aspect_stretch">Stretch</string>
+    <string name="ymntv_aspect_crop">Crop</string>
+    <string name="ymntv_aspect_fit">Fit screen</string>
+    <string name="ymntv_related_channels">More in this group</string>
+    <string name="ymntv_brightness_level">Brightness: %1$d%%</string>
+    <string name="ymntv_volume_level">Volume: %1$d%%</string>
     <string name="ymntv_previous_short" translatable="false">Prev</string>
     <string name="ymntv_next_short" translatable="false">Next</string>
     <string name="mobile_splash_version" translatable="false">Version %1$s</string>

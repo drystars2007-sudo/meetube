@@ -152,6 +152,11 @@ public final class MeeTune {
         open(from, true);
     }
 
+    /** YmnTV to MeeTune: retain the existing YmnTube->MeeTune transition and replace YmnTV. */
+    public static void openFromYmnTv(Activity from) {
+        open(from, true);
+    }
+
     private static void open(Activity from, boolean finishFrom) {
         sHome = null; // a new Home each time MeeTune opens, never the last one again
         closeHomeHint(from); // switched once: the "tap the icon" hint has done its job
@@ -159,8 +164,8 @@ public final class MeeTune {
         pausePlaying(false); // a YmnTube video doesn't play on into MeeTune
         blurAway(from, () -> {
             from.startActivity(new Intent(from, MeeTuneActivity.class));
-            if (finishFrom) from.finish();
             from.overridePendingTransition(R.anim.meetune_switch_enter, R.anim.mobile_stay);
+            if (finishFrom) from.finish();
         });
     }
 
@@ -181,28 +186,34 @@ public final class MeeTune {
         pausePlaying(true);
         blurAway(from, () -> {
             from.startActivity(new Intent(from, com.newtube.mobile.ui.ymntv.YmnTvActivity.class));
-            if (finishFrom) from.finish();
             from.overridePendingTransition(R.anim.meetune_switch_enter, R.anim.mobile_stay);
+            if (finishFrom) from.finish();
         });
     }
 
     /** MeeTune back to YmnTube, the same way round: MeeTune blurs away, YmnTube comes back into focus. */
     static void leave(Activity meetune) {
-        // a playing song plays on into YmnTube, in its pill there (YmnTubeSongPill, from MiniPlayerBridge.claim)
-        closeYmnTubeHint(meetune); // switched back once: its hint has done its job
-        blurAway(meetune, () -> {
-            // Like issue #171's way back to Browse: the player MeeTune expanded sits between Browse and
-            // MeeTune, and a bare finish() put the song's full player on screen over YmnTube.
-            meetune.startActivity(new Intent(meetune, com.newtube.mobile.ui.browse.MobileBrowseActivity.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP));
-            meetune.finish();
-            meetune.overridePendingTransition(0, R.anim.mobile_fade_out);
-        });
+        openYmnTube(meetune);
     }
 
     /** Settings' startup-mode choice: return to the existing YmnTube Home beneath Settings. */
     public static void openYmnTubeFromSettings(Activity settings) {
-        leave(settings);
+        openYmnTube(settings);
+    }
+
+    /** YmnTV back to its existing Home instance, without discarding the underlying task context. */
+    public static void openYmnTubeFromYmnTv(Activity ymnTv) {
+        openYmnTube(ymnTv);
+    }
+
+    private static void openYmnTube(Activity from) {
+        closeYmnTubeHint(from);
+        blurAway(from, () -> {
+            from.startActivity(new Intent(from, com.newtube.mobile.ui.browse.MobileBrowseActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+            from.overridePendingTransition(0, R.anim.mobile_fade_out);
+            from.finish();
+        });
     }
 
     /** Pauses the minimized player when it plays the other side's: a MeeTune song ({@code music}) or a YmnTube video. Its card stays, to resume. */

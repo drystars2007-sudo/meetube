@@ -136,6 +136,10 @@
         <item name="cornerSize">16dp</item>
     </style>
 
+    <style name="ShapeAppearanceOverlay.YmnTv.Circle" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
+
     <!-- YmnTube(issue #107): the one loader - the one picked in Settings (ymntubeLoader, the neon
          ring by default), on every page, sheet and button. Layouts set no size or tint of their own. -->
     <style name="Widget.YmnTube.GlassSpinner" parent="android:Widget.Material.ProgressBar.Large">

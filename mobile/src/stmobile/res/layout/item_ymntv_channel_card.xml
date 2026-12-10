@@ -1,41 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ymntv_channel_card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="6dp"
-    android:background="?attr/selectableItemBackground"
     android:clickable="true"
     android:focusable="true"
-    android:gravity="center_horizontal"
-    android:minHeight="164dp"
-    android:orientation="vertical"
-    android:padding="8dp">
+    app:cardBackgroundColor="@color/mobile_color_surface"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/mobile_color_divider"
+    app:strokeWidth="1dp">
 
-    <ImageView
-        android:id="@+id/ymntv_channel_logo"
-        android:layout_width="match_parent"
-        android:layout_height="104dp"
-        android:contentDescription="@null"
-        android:scaleType="centerInside" />
-
-    <TextView
-        android:id="@+id/ymntv_channel_title"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:gravity="center"
-        android:maxLines="2"
-        android:textColor="@color/mobile_color_on_surface"
-        android:textSize="14sp"
-        android:textStyle="bold" />
+        android:gravity="center_horizontal"
+        android:minHeight="144dp"
+        android:orientation="vertical"
+        android:padding="8dp">
 
-    <TextView
-        android:id="@+id/ymntv_channel_group"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:gravity="center"
-        android:maxLines="1"
-        android:textColor="@color/mobile_color_on_surface_secondary"
-        android:textSize="12sp" />
-</LinearLayout>
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ymntv_channel_logo"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@color/mobile_color_card"
+            android:contentDescription="@null"
+            android:scaleType="centerInside"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.YmnTv.Circle"
+            app:strokeColor="@color/mobile_color_divider"
+            app:strokeWidth="1dp" />
+
+        <TextView
+            android:id="@+id/ymntv_channel_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="marquee"
+            android:gravity="center"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:textColor="@color/mobile_color_on_surface"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/ymntv_channel_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/mobile_color_on_surface_secondary"
+            android:textSize="12sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

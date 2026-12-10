@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
@@ -11,12 +12,16 @@
     android:paddingHorizontal="12dp"
     android:paddingVertical="6dp">
 
-    <ImageView
+    <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/ymntv_channel_logo"
         android:layout_width="48dp"
         android:layout_height="48dp"
+        android:background="@color/mobile_color_card"
         android:contentDescription="@null"
-        android:scaleType="centerInside" />
+        android:scaleType="centerInside"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.YmnTv.Circle"
+        app:strokeColor="@color/mobile_color_divider"
+        app:strokeWidth="1dp" />
 
     <LinearLayout
         android:layout_width="0dp"
