@@ -609,7 +609,7 @@ public class YmnTvActivity extends MobileActivity {
         updateFullscreenAspectControl(mFullscreenAspectFit, selected == YmnTvPlayerOptions.FIT_SCREEN);
     }
 
-    private void updateAspectControl(View control, boolean selected) {
+    private void updateAspectControl(TextView control, boolean selected) {
         control.setSelected(selected);
         control.setTextColor(getColor(selected ? R.color.mobile_color_link : R.color.mobile_color_on_surface_secondary));
         control.setBackground(makeChipBackground(selected));
