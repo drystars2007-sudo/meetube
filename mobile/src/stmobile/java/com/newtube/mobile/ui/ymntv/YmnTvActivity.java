@@ -9,6 +9,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextWatcher;
 import android.view.MotionEvent;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -16,6 +17,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -65,6 +67,7 @@ public class YmnTvActivity extends MobileActivity {
     private static final String STATE_GROUP = "ymntv.group";
     private static final String STATE_PLAYER_PAGE = "ymntv.player_page";
     private static final String STATE_FULLSCREEN = "ymntv.fullscreen";
+    private static final String STATE_SEARCH_QUERY = "ymntv.search_query";
     private static final String PLAYER_PREFS = "ymntv_player";
     private static final String KEY_ASPECT_MODE = "aspect_mode";
     private static final String PLAYLIST_URL =
@@ -99,7 +102,6 @@ public class YmnTvActivity extends MobileActivity {
     private LinearLayout mPlayerFooter;
     private FrameLayout mVideoContainer;
     private View mPlayerToolbar;
-    private View mPlayerSidebar;
     private View mFullscreenOverlay;
     private View mLevelOverlay;
     private TextView mFullscreenTitle;
@@ -126,6 +128,7 @@ public class YmnTvActivity extends MobileActivity {
     private TextView mNextChannel;
     private TextView mPreviousServer;
     private TextView mNextServer;
+    private EditText mHomeSearch;
 
     @Nullable private String mActiveGroup;
     private boolean mShowingPlayer;
@@ -134,6 +137,7 @@ public class YmnTvActivity extends MobileActivity {
     private boolean mFullscreen;
     private boolean mLevelSwipeActive;
     private boolean mIgnoreTouchSequence;
+    private String mSearchQuery = "";
     private float mTouchStartX;
     private float mTouchStartY;
     private int mRestoreChannelIndex = -1;
@@ -149,6 +153,7 @@ public class YmnTvActivity extends MobileActivity {
             mActiveGroup = state.getString(STATE_GROUP);
             mResumePlayerAfterRefresh = state.getBoolean(STATE_PLAYER_PAGE, false);
             mFullscreen = state.getBoolean(STATE_FULLSCREEN, false);
+            mSearchQuery = state.getString(STATE_SEARCH_QUERY, "");
         }
         setContentView(R.layout.activity_ymntv);
         registerBackHandler(this::handleBack);
@@ -163,7 +168,6 @@ public class YmnTvActivity extends MobileActivity {
         mPlayerContent = findViewById(R.id.ymntv_player_content);
         mPlayerFooter = findViewById(R.id.ymntv_player_footer);
         mPlayerToolbar = findViewById(R.id.ymntv_player_toolbar);
-        mPlayerSidebar = findViewById(R.id.ymntv_player_sidebar);
         mVideoContainer = findViewById(R.id.ymntv_video_container);
         mFullscreenOverlay = findViewById(R.id.ymntv_fullscreen_overlay);
         mFullscreenServers = findViewById(R.id.ymntv_fullscreen_servers);
@@ -184,6 +188,7 @@ public class YmnTvActivity extends MobileActivity {
         mDrawerLayer = findViewById(R.id.ymntv_drawer_layer);
         mHomeStatus = findViewById(R.id.ymntv_home_status);
         mHomeRetry = findViewById(R.id.ymntv_home_retry);
+        mHomeSearch = findViewById(R.id.ymntv_search_channels);
         mPlayerTitle = findViewById(R.id.ymntv_player_title);
         mServerName = findViewById(R.id.ymntv_server_name);
         mPlayerStatus = findViewById(R.id.ymntv_player_status);
@@ -197,9 +202,7 @@ public class YmnTvActivity extends MobileActivity {
         mHomeList = findViewById(R.id.ymntv_home_grid);
         mSidebarList = findViewById(R.id.ymntv_drawer_list);
 
-        int spanCount = getResources().getConfiguration().orientation
-                == android.content.res.Configuration.ORIENTATION_LANDSCAPE ? 3 : 2;
-        mHomeList.setLayoutManager(new GridLayoutManager(this, spanCount));
+        mHomeList.setLayoutManager(new GridLayoutManager(this, 4));
         mHomeAdapter = new ChannelAdapter(true, false);
         mHomeList.setAdapter(mHomeAdapter);
         mSidebarList.setLayoutManager(new LinearLayoutManager(this));
@@ -214,6 +217,8 @@ public class YmnTvActivity extends MobileActivity {
         findViewById(R.id.ymntv_back_to_home).setOnClickListener(v -> showHomePage());
         mFullscreenButton.setOnClickListener(v -> toggleFullscreen());
         mFullscreenExit.setOnClickListener(v -> toggleFullscreen());
+        findViewById(R.id.ymntv_fullscreen_channels).setOnClickListener(v -> showDrawer());
+        findViewById(R.id.ymntv_drawer_close).setOnClickListener(v -> closeDrawer());
         mAspectStretch.setOnClickListener(v -> setAspectMode(YmnTvPlayerOptions.STRETCH));
         mAspectCrop.setOnClickListener(v -> setAspectMode(YmnTvPlayerOptions.CROP));
         mAspectFit.setOnClickListener(v -> setAspectMode(YmnTvPlayerOptions.FIT_SCREEN));
@@ -226,6 +231,22 @@ public class YmnTvActivity extends MobileActivity {
         findViewById(R.id.ymntv_previous_server).setOnClickListener(v -> stepServer(-1));
         findViewById(R.id.ymntv_next_server).setOnClickListener(v -> stepServer(1));
         mServerName.setOnClickListener(v -> showServerMenu());
+        mHomeSearch.setText(mSearchQuery);
+        mHomeSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                mSearchQuery = s.toString();
+                filterHomeChannels();
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable editable) {
+            }
+        });
         mHomeRetry.setOnClickListener(v -> refreshPlaylist(mShowingPlayer || mResumePlayerAfterRefresh));
         mPlayerRetry.setOnClickListener(v -> {
             if (mSelection != null && !mSelection.getServerUrl().isEmpty()) {
@@ -386,9 +407,9 @@ public class YmnTvActivity extends MobileActivity {
         for (YmnTvChannel channel : mChannels) mGroups.add(channel.getGroup());
         if (mActiveGroup != null && !mGroups.contains(mActiveGroup)) mActiveGroup = null;
         renderGroups();
+        mHomeStatus.setText(getString(R.string.ymntv_channel_count, mChannels.size()));
         filterHomeChannels();
         mSidebarAdapter.notifyDataSetChanged();
-        mHomeStatus.setText(getString(R.string.ymntv_channel_count, mChannels.size()));
 
         if (mResumePlayerAfterRefresh) {
             int index = mRestoreChannelIndex >= 0 && mRestoreChannelIndex < mChannels.size()
@@ -441,11 +462,12 @@ public class YmnTvActivity extends MobileActivity {
             }
         }
         if (representative == null) {
-            logo.setImageResource(android.R.drawable.ic_menu_sort_by_size);
+            logo.setImageResource(R.drawable.ic_ymntube_mark_default);
         } else {
             Glide.with(logo).load(representative.getLogo()).circleCrop()
-                    .placeholder(android.R.drawable.ic_menu_gallery)
-                    .error(android.R.drawable.ic_menu_gallery).into(logo);
+                    .placeholder(R.drawable.ic_ymntube_mark_default)
+                    .error(R.drawable.ic_ymntube_mark_default)
+                    .fallback(R.drawable.ic_ymntube_mark_default).into(logo);
         }
         chip.setContentDescription(label);
         chip.setOnClickListener(v -> {
@@ -472,12 +494,15 @@ public class YmnTvActivity extends MobileActivity {
 
     private void filterHomeChannels() {
         mHomeChannels.clear();
-        for (YmnTvChannel channel : mChannels) {
-            if (mActiveGroup == null || mActiveGroup.equals(channel.getGroup())) {
-                mHomeChannels.add(channel);
+        mHomeChannels.addAll(YmnTvPlayerOptions.filterChannels(mChannels, mActiveGroup, mSearchQuery));
+        if (mHomeAdapter != null) mHomeAdapter.notifyDataSetChanged();
+        if (mHomeStatus != null && !mChannels.isEmpty()) {
+            if (mHomeChannels.isEmpty() && !mSearchQuery.trim().isEmpty()) {
+                mHomeStatus.setText(R.string.ymntv_no_search_results);
+            } else {
+                mHomeStatus.setText(getString(R.string.ymntv_channel_count, mChannels.size()));
             }
         }
-        if (mHomeAdapter != null) mHomeAdapter.notifyDataSetChanged();
     }
 
     private void showHomePage() {
@@ -678,10 +703,10 @@ public class YmnTvActivity extends MobileActivity {
     }
 
     private void handleBack() {
-        if (mFullscreen) {
-            setFullscreen(false);
-        } else if (mDrawerLayer != null && mDrawerLayer.getVisibility() == View.VISIBLE) {
+        if (mDrawerLayer != null && mDrawerLayer.getVisibility() == View.VISIBLE) {
             closeDrawer();
+        } else if (mFullscreen) {
+            setFullscreen(false);
         } else if (mShowingPlayer) {
             showHomePage();
         } else {
@@ -716,29 +741,22 @@ public class YmnTvActivity extends MobileActivity {
     private void setFullscreen(boolean fullscreen) {
         if (mFullscreen == fullscreen) return;
         mFullscreen = fullscreen;
-        setRequestedOrientation(fullscreen ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         applyFullscreenUi();
     }
 
     private void applyFullscreenUi() {
         if (mPlayerPage == null) return;
         int requestedOrientation = mFullscreen ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+                : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
         if (getRequestedOrientation() != requestedOrientation) {
             setRequestedOrientation(requestedOrientation);
         }
-        boolean landscape = getResources().getConfiguration().orientation
-                == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
-        mPlayerPage.setOrientation(mFullscreen || !landscape ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+        mPlayerPage.setOrientation(LinearLayout.VERTICAL);
         mPlayerContent.setOrientation(LinearLayout.VERTICAL);
         mPlayerToolbar.setVisibility(mFullscreen ? View.GONE : View.VISIBLE);
         mPlayerFooter.setVisibility(mFullscreen ? View.GONE : View.VISIBLE);
         mFullscreenOverlay.setVisibility(mFullscreen ? View.VISIBLE : View.GONE);
         mFullscreenButton.setVisibility(mFullscreen ? View.GONE : View.VISIBLE);
-        if (mPlayerSidebar != null) {
-            mPlayerSidebar.setVisibility(mFullscreen ? View.GONE : landscape ? View.VISIBLE : View.GONE);
-        }
         if (mFullscreen) {
             LinearLayout.LayoutParams contentParams = (LinearLayout.LayoutParams) mPlayerContent.getLayoutParams();
             contentParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
@@ -747,13 +765,13 @@ public class YmnTvActivity extends MobileActivity {
             mPlayerContent.setLayoutParams(contentParams);
         } else {
             LinearLayout.LayoutParams contentParams = (LinearLayout.LayoutParams) mPlayerContent.getLayoutParams();
-            contentParams.width = landscape ? 0 : ViewGroup.LayoutParams.MATCH_PARENT;
+            contentParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
             contentParams.height = ViewGroup.LayoutParams.MATCH_PARENT;
-            contentParams.weight = landscape ? 1.45f : 0f;
+            contentParams.weight = 0f;
             mPlayerContent.setLayoutParams(contentParams);
         }
         LinearLayout.LayoutParams videoParams = (LinearLayout.LayoutParams) mVideoContainer.getLayoutParams();
-        if (mFullscreen || landscape) {
+        if (mFullscreen) {
             videoParams.height = 0;
             videoParams.weight = 1f;
         } else {
@@ -896,6 +914,7 @@ public class YmnTvActivity extends MobileActivity {
         state.putString(STATE_GROUP, mActiveGroup);
         state.putBoolean(STATE_PLAYER_PAGE, mShowingPlayer || mResumePlayerAfterRefresh);
         state.putBoolean(STATE_FULLSCREEN, mFullscreen);
+        state.putString(STATE_SEARCH_QUERY, mSearchQuery);
         super.onSaveInstanceState(state);
     }
 
@@ -948,8 +967,11 @@ public class YmnTvActivity extends MobileActivity {
                         ? R.color.mobile_color_link : R.color.mobile_color_divider)));
             }
             holder.itemView.setContentDescription(channel.getName() + ", " + channel.getGroup());
-            Glide.with(holder.logo).load(channel.getLogo()).circleCrop().placeholder(android.R.drawable.ic_menu_gallery)
-                    .error(android.R.drawable.ic_menu_gallery).into(holder.logo);
+            Glide.with(holder.logo).load(channel.getLogo()).circleCrop()
+                    .placeholder(R.drawable.ic_ymntube_mark_default)
+                    .error(R.drawable.ic_ymntube_mark_default)
+                    .fallback(R.drawable.ic_ymntube_mark_default)
+                    .into(holder.logo);
             holder.itemView.setOnClickListener(v -> selectChannel(channel, mCards && !mRelated));
         }
 

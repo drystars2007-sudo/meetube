@@ -42,4 +42,20 @@ public class YmnTvPlayerOptionsTest {
         assertEquals("News Two", related.get(0).getName());
         assertTrue(YmnTvPlayerOptions.relatedChannels(channels, channels.get(2)).isEmpty());
     }
+
+    @Test
+    public void channelSearchIsCaseInsensitiveAndCombinesWithGroupFilter() throws Exception {
+        List<YmnTvChannel> channels = YmnTvChannel.parsePlaylist(
+                "{\"channels\":["
+                        + "{\"name\":\"World News\",\"group\":\"News\",\"servers\":{}},"
+                        + "{\"name\":\"Local News\",\"group\":\"News\",\"servers\":{}},"
+                        + "{\"name\":\"World Sport\",\"group\":\"Sports\",\"servers\":{}}]}");
+
+        List<YmnTvChannel> matches =
+                YmnTvPlayerOptions.filterChannels(channels, "News", "  WORLD ");
+        assertEquals(1, matches.size());
+        assertEquals("World News", matches.get(0).getName());
+        assertEquals(0, YmnTvPlayerOptions.filterChannels(channels, null, "missing").size());
+        assertEquals(3, YmnTvPlayerOptions.filterChannels(channels, null, " ").size());
+    }
 }

@@ -16,8 +16,11 @@
     <string name="ymntv_previous_channel">Previous channel</string>
     <string name="ymntv_next_channel">Next channel</string>
     <string name="ymntv_channel_count">%1$d channels</string>
+    <string name="ymntv_search_channels">Search channels</string>
+    <string name="ymntv_no_search_results">No channels match your search.</string>
     <string name="ymntv_no_channel">Choose a channel</string>
     <string name="ymntv_group_all">All</string>
+    <string name="ymntv_close_channels">Close channel list</string>
     <string name="ymntv_no_servers">No streams available</string>
     <string name="ymntv_loading">Loading channels…</string>
     <string name="ymntv_playlist_failed">Couldn’t load the channel list.</string>

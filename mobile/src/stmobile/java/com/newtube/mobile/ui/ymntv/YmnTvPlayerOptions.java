@@ -1,11 +1,13 @@
 package com.newtube.mobile.ui.ymntv;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import androidx.media3.ui.AspectRatioFrameLayout;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /** Pure selection helpers for YmnTV's player aspect modes and related-channel strip. */
 final class YmnTvPlayerOptions {
@@ -50,5 +52,21 @@ final class YmnTvPlayerOptions {
             }
         }
         return related;
+    }
+
+    @NonNull
+    static List<YmnTvChannel> filterChannels(@NonNull List<YmnTvChannel> channels,
+                                             @Nullable String group,
+                                             @Nullable String query) {
+        String normalizedQuery = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        List<YmnTvChannel> filtered = new ArrayList<>();
+        for (YmnTvChannel channel : channels) {
+            if (group != null && !group.equals(channel.getGroup())) continue;
+            if (normalizedQuery.isEmpty()
+                    || channel.getName().toLowerCase(Locale.ROOT).contains(normalizedQuery)) {
+                filtered.add(channel);
+            }
+        }
+        return filtered;
     }
 }
