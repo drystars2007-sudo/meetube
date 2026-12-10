@@ -31,6 +31,7 @@ import com.newtube.mobile.ui.common.CountStyle;
 import com.newtube.mobile.ui.common.Loader;
 import com.newtube.mobile.ui.common.MobileSnackbar;
 import com.newtube.mobile.ui.common.RefreshFeedback;
+import com.newtube.mobile.ui.common.StartupMode;
 import com.newtube.mobile.ui.common.ThemeMode;
 import com.newtube.mobile.ui.common.WatchedBar;
 import com.newtube.mobile.ui.playback.WatchLook;
@@ -60,6 +61,13 @@ final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         GeneralData generalData = GeneralData.instance(context);
         SearchData searchData = SearchData.instance(context);
+
+        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_startup_mode))
+                .option(context.getString(R.string.mobile_settings_mode_ymntube), StartupMode.YMN_TUBE)
+                .option(context.getString(R.string.mobile_settings_mode_meetune), StartupMode.MEETUNE)
+                .option(context.getString(R.string.mobile_settings_mode_ymntv), StartupMode.YMNTV)
+                .bind(() -> StartupMode.get(context),
+                        mode -> StartupMode.selectFromSettings(context, mode)));
 
         LanguageSettingsPresenter language = LanguageSettingsPresenter.instance(context);
         rows.add(SettingsRow.fromRadio(language.createLanguageCategory(),

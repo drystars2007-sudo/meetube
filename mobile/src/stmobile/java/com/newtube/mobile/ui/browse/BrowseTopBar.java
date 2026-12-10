@@ -37,6 +37,10 @@ final class BrowseTopBar {
                 com.newtube.mobile.ui.meetune.MeeTune.open(activity);
             }
         });
+        activity.findViewById(R.id.mobile_tv_button).setOnClickListener(v -> {
+            com.newtube.mobile.ui.common.Motion.nudge(v);
+            com.newtube.mobile.ui.meetune.MeeTune.openYmnTv(activity);
+        });
         // YmnTube(greeting): held, on a tab or a sub-screen, it greets with three shortcuts.
         GreetingOverlay greeting = new GreetingOverlay((androidx.activity.ComponentActivity) activity,
                 activity.findViewById(R.id.mobile_greet_overlay), activity.findViewById(R.id.mobile_blur_target), false, null);

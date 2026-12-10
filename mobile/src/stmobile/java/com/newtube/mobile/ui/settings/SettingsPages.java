@@ -207,6 +207,16 @@ public final class SettingsPages {
                     activity.getString(R.string.meetune_link_meetune),
                     v -> com.newtube.mobile.ui.meetune.MeeTune.open(activity));
         }));
+        rows.add(SettingsRow.custom(context.getString(R.string.ymntv_switch_label), (parent, page) -> {
+            Context c = parent.getContext();
+            while (!(c instanceof android.app.Activity) && c instanceof android.content.ContextWrapper) {
+                c = ((android.content.ContextWrapper) c).getBaseContext();
+            }
+            android.app.Activity activity = (android.app.Activity) c;
+            return com.newtube.mobile.ui.meetune.MeeTune.switchLink(activity,
+                    activity.getString(R.string.ymntv_switch_label),
+                    v -> com.newtube.mobile.ui.meetune.MeeTune.openYmnTv(activity));
+        }));
 
         return new Page(context.getString(R.string.header_settings), rows);
     }

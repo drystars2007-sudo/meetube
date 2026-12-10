@@ -159,6 +159,8 @@ final class MeeTuneSettings {
         // The way back to YmnTube, as YmnTube's settings end with "MeeTune →".
         mRoot.addView(MeeTune.switchLink(mActivity, getString(R.string.meetune_link_ymntube),
                 v -> MeeTune.leave(mActivity)));
+        mRoot.addView(MeeTune.switchLink(mActivity, getString(R.string.ymntv_switch_label),
+                v -> MeeTune.openYmnTv(mActivity)));
     }
 
     /**

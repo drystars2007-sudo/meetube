@@ -27,7 +27,7 @@ every page, old and new, with uiautomator dumps and scrolling to the end.
 Settings
   Account                       name / email, or "Not signed in"; opens the accounts sheet
   App
-    General                     Theme · Language · Location · Start screen · Interface size ·
+    General                     Startup mode · Theme · Language · Location · Start screen · Interface size ·
                                 Search by voice right away · Use 24-hour time
     Tabs and feeds              Tabs › · Hidden videos › · Video menu › · Thumbnails ·
                                 Original titles · Order of Channels in You
@@ -101,6 +101,11 @@ without touching the rest.
 - `SettingsPageFragment`: a CHOICE opens a `MaterialAlertDialog` radio list; a tap applies and
   closes (YouTube's behaviour; Cancel is the only button). `needsRestart()` rows offer a Restart
   snackbar after the change.
+
+General's **Startup mode** choice persists YmnTube (the default), MeeTune, or YmnTV and immediately
+opens the selected mode through the existing `MeeTune` transitions. On a normal launcher start,
+`SplashActivity` sets `ViewManager`'s default root from that saved choice; deep links and the
+`BrowseView` mapping remain YmnTube Home.
 
 Adding a setting is one line in the right page, for example:
 

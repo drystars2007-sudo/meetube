@@ -132,6 +132,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         mSort = findViewById(R.id.meetune_sort);
         mTitleSpace = findViewById(R.id.meetune_title_space);
         mNav = findViewById(R.id.meetune_nav);
+        findViewById(R.id.meetune_tv).setOnClickListener(v -> MeeTune.openYmnTv(this));
 
         View source = findViewById(R.id.meetune_blur);
         mTopFrost = findViewById(R.id.meetune_top_frost);

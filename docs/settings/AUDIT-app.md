@@ -53,6 +53,12 @@ transfer. Google/YouTube cookies are cleared before each new web sign-in and on 
 There is no account matching or switching between web and TV credentials; the explainer asks for
 the same Google account. The active web account's display name comes from `account/account_menu`.
 
+## Phone startup mode
+
+| Row | Getter / setter | Default | Phone reader | Verdict | What it does | Side effects / notes |
+|---|---|---|---|---|---|---|
+| General > Startup mode: YmnTube, MeeTune, or YmnTV | `StartupMode#get` / `#set` (`ui/common/StartupMode.java`) | YmnTube when no preference is saved | `SplashActivity` uses `StartupMode.activityClass()` for ordinary launcher starts; `StartupMode.selectFromSettings()` dispatches through `MeeTune`'s existing animated mode transitions | LIVE by implementation; runtime unverified | Picks which branded experience opens on the next normal launch and switches to that experience immediately when selected | Preference is app-wide, not per profile. Selecting YmnTube returns to the existing Home beneath Settings. Non-launcher intents and `BrowseView` stay on YmnTube Home. |
+
 ---
 
 ## 1. General (`GSP.show()`, GSP:75; screen title "General")

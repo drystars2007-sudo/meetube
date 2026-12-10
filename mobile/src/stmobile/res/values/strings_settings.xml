@@ -30,6 +30,10 @@
     <string name="mobile_settings_group_other">Other</string>
     <string name="mobile_settings_general">General</string>
     <string name="mobile_settings_general_summary">Language, country, voice search, clock</string>
+    <string name="mobile_settings_startup_mode">Startup mode</string>
+    <string name="mobile_settings_mode_ymntube">YmnTube</string>
+    <string name="mobile_settings_mode_meetune">MeeTune</string>
+    <string name="mobile_settings_mode_ymntv">YmnTV</string>
     <string name="mobile_settings_customize">Customization</string>
     <string name="mobile_settings_customize_summary">Theme, Home and video lists, player, tabs, effects</string>
     <string name="mobile_settings_customize_summary_value">%1$s theme, Home and video lists, player, tabs, effects</string>

@@ -11,8 +11,9 @@
 
   SplashActivity already carries the normal LAUNCHER category in the main manifest,
   so no launcher changes are needed here - it routes via SplashPresenter ->
-  ViewManager.startView(BrowseView.class)/startDefaultView(), both of which are
-  re-pointed at the touch Home screen below (see MobileMainApplication).
+  ViewManager.startView(BrowseView.class)/startDefaultView(). The BrowseView
+  mapping stays on touch Home; SplashActivity selects the saved mode as the
+  default root only for ordinary launcher starts, preserving deep-link routing.
 
   Wave 1 vertical slice: override the Application class to MobileMainApplication
   (re-points just the BrowseView mapping + root activity at the touch shell; every
@@ -843,6 +844,14 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustNothing"
+            android:theme="@style/Theme.NewTube" />
+
+        <activity
+            android:name="com.newtube.mobile.ui.ymntv.YmnTvActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|layoutDirection|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
 
         <activity

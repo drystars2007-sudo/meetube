@@ -28,6 +28,10 @@
     <string name="mobile_settings_group_other">Otros</string>
     <string name="mobile_settings_general">General</string>
     <string name="mobile_settings_general_summary">Idioma, país, búsqueda por voz, reloj</string>
+    <string name="mobile_settings_startup_mode">Modo de inicio</string>
+    <string name="mobile_settings_mode_ymntube">YmnTube</string>
+    <string name="mobile_settings_mode_meetune">MeeTune</string>
+    <string name="mobile_settings_mode_ymntv">YmnTV</string>
     <string name="mobile_settings_customize">Personalización</string>
     <string name="mobile_settings_app_icon">Icono de la app</string>
     <string name="mobile_app_icon_default">Clásico (predeterminado)</string>

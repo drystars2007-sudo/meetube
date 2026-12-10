@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- YmnTube <-> MeeTune: the screen arriving fades up while its content frosts in out of the blur. -->
+<!-- Mode switch: the arriving screen fades up while its content frosts in out of the blur. -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:interpolator="@android:anim/decelerate_interpolator">
     <alpha

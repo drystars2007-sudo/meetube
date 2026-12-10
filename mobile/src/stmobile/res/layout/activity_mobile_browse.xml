@@ -508,6 +508,20 @@
                 android:orientation="horizontal"
                 android:paddingHorizontal="2dp">
 
+                <TextView
+                    android:id="@+id/mobile_tv_button"
+                    android:layout_width="40dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@string/ymntv_title"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/ymntv_mode_tv"
+                    android:textColor="@color/mobile_color_on_surface"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
                 <!-- Cast picker entry on the home feed, like the official app's top bar. Tinted with the
                      accent while a session is connected (MobileBrowseActivity.updateCastIconTint). -->
                 <ImageButton

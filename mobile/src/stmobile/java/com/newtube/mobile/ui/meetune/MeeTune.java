@@ -144,12 +144,44 @@ public final class MeeTune {
 
     /** YmnTube to MeeTune: YmnTube blurs and dims away, MeeTune comes in out of the blur. */
     public static void open(Activity from) {
+        open(from, false);
+    }
+
+    /** Settings' startup-mode choice: use the same transition and remove Settings from the stack. */
+    public static void openFromSettings(Activity from) {
+        open(from, true);
+    }
+
+    private static void open(Activity from, boolean finishFrom) {
         sHome = null; // a new Home each time MeeTune opens, never the last one again
         closeHomeHint(from); // switched once: the "tap the icon" hint has done its job
         prefetch(from); // Home loads while YmnTube blurs away
         pausePlaying(false); // a YmnTube video doesn't play on into MeeTune
         blurAway(from, () -> {
             from.startActivity(new Intent(from, MeeTuneActivity.class));
+            if (finishFrom) from.finish();
+            from.overridePendingTransition(R.anim.meetune_switch_enter, R.anim.mobile_stay);
+        });
+    }
+
+    /** Open YmnTV from either branded mode, pausing whichever mode's mini-player was active. */
+    public static void openYmnTv(Activity from) {
+        openYmnTv(from, false);
+    }
+
+    /** Settings' startup-mode choice: use the existing YmnTV transition and remove Settings. */
+    public static void openYmnTvFromSettings(Activity from) {
+        openYmnTv(from, true);
+    }
+
+    private static void openYmnTv(Activity from, boolean finishFrom) {
+        closeHomeHint(from);
+        closeYmnTubeHint(from);
+        pausePlaying(false);
+        pausePlaying(true);
+        blurAway(from, () -> {
+            from.startActivity(new Intent(from, com.newtube.mobile.ui.ymntv.YmnTvActivity.class));
+            if (finishFrom) from.finish();
             from.overridePendingTransition(R.anim.meetune_switch_enter, R.anim.mobile_stay);
         });
     }
@@ -166,6 +198,11 @@ public final class MeeTune {
             meetune.finish();
             meetune.overridePendingTransition(0, R.anim.mobile_fade_out);
         });
+    }
+
+    /** Settings' startup-mode choice: return to the existing YmnTube Home beneath Settings. */
+    public static void openYmnTubeFromSettings(Activity settings) {
+        leave(settings);
     }
 
     /** Pauses the minimized player when it plays the other side's: a MeeTune song ({@code music}) or a YmnTube video. Its card stays, to resume. */
