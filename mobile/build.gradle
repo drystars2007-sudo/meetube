@@ -321,9 +321,9 @@ android {
             // Keep the phone's update code above earlier YmnTube installs; future feed codes
             // must be greater than this value to be offered as an update.
             // APK filenames and the update manifest use the numeric version only.
-            versionCode 130
+            versionCode 131
             // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion for a Beta versionName.
-            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "1.3.0"
+            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "1.3.1"
         }
     }
 }
