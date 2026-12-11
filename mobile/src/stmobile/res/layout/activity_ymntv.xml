@@ -29,31 +29,29 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <TextView
+            <ImageButton
                 android:id="@+id/ymntv_mode_ymntube"
-                android:layout_width="48dp"
+                android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/ymntv_switch_ymntube"
                 android:focusable="true"
-                android:gravity="center"
-                android:text="@string/ymntv_mode_ymntube"
-                android:textColor="@color/mobile_color_on_surface"
-                android:textSize="12sp" />
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_ymntube_mark_default" />
 
-            <TextView
+            <ImageButton
                 android:id="@+id/ymntv_mode_meetune"
-                android:layout_width="64dp"
+                android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/ymntv_switch_meetune"
                 android:focusable="true"
-                android:gravity="center"
-                android:text="@string/ymntv_mode_meetune"
-                android:textColor="@color/mobile_color_on_surface"
-                android:textSize="12sp" />
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_meetune" />
         </LinearLayout>
 
         <LinearLayout
@@ -131,20 +129,60 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <HorizontalScrollView
+        <LinearLayout
+            android:id="@+id/ymntv_browse_header"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:overScrollMode="never"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:paddingHorizontal="8dp"
-            android:scrollbars="none">
+            android:visibility="gone">
 
-            <LinearLayout
-                android:id="@+id/ymntv_groups"
+            <ImageButton
+                android:id="@+id/ymntv_browse_back"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/ymntv_back_to_groups"
+                android:padding="11dp"
+                android:src="@drawable/ic_mobile_back_arrow"
+                android:tint="@color/mobile_color_on_surface" />
+
+            <TextView
+                android:id="@+id/ymntv_browse_title"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:textColor="@color/mobile_color_on_surface"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/ymntv_browse_all"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:paddingVertical="4dp" />
-        </HorizontalScrollView>
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="@string/ymntv_all_channels"
+                android:textColor="@color/mobile_color_link"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/ymntv_groups_grid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingHorizontal="8dp"
+            android:paddingBottom="12dp"
+            android:scrollbars="vertical" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/ymntv_home_grid"
@@ -154,7 +192,8 @@
             android:clipToPadding="false"
             android:paddingHorizontal="8dp"
             android:paddingBottom="12dp"
-            android:scrollbars="vertical" />
+            android:scrollbars="vertical"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
@@ -552,6 +591,15 @@
                     android:src="@drawable/ic_sheet_close"
                     android:tint="@color/mobile_color_on_surface" />
             </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/ymntv_drawer_groups"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:scrollbars="none" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/ymntv_drawer_list"

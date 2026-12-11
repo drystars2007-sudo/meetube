@@ -67,6 +67,8 @@ public class YmnTvActivity extends MobileActivity {
     private static final String STATE_CHANNEL_INDEX = "ymntv.channel";
     private static final String STATE_SERVER_INDEX = "ymntv.server";
     private static final String STATE_GROUP = "ymntv.group";
+    private static final String STATE_GROUPS_PAGE = "ymntv.groups_page";
+    private static final String STATE_DRAWER_GROUP = "ymntv.drawer_group";
     private static final String STATE_PLAYER_PAGE = "ymntv.player_page";
     private static final String STATE_FULLSCREEN = "ymntv.fullscreen";
     private static final String STATE_SEARCH_QUERY = "ymntv.search_query";
@@ -85,8 +87,10 @@ public class YmnTvActivity extends MobileActivity {
     private final Runnable mHideFullscreenControls = this::hideFullscreenControls;
     private final List<YmnTvChannel> mChannels = new ArrayList<>();
     private final List<YmnTvChannel> mHomeChannels = new ArrayList<>();
+    private final List<YmnTvChannel> mSidebarChannels = new ArrayList<>();
     private final List<YmnTvChannel> mRelatedChannels = new ArrayList<>();
     private final Set<String> mGroups = new LinkedHashSet<>();
+    private final List<String> mHomeGroups = new ArrayList<>();
 
     private YmnTvSelection mSelection;
     private Call mPlaylistCall;
@@ -96,10 +100,16 @@ public class YmnTvActivity extends MobileActivity {
     private ChannelAdapter mHomeAdapter;
     private ChannelAdapter mSidebarAdapter;
     private ChannelAdapter mRelatedAdapter;
+    private GroupCardAdapter mGroupCardAdapter;
+    private GroupFilterAdapter mGroupFilterAdapter;
     private RecyclerView mHomeList;
     private RecyclerView mSidebarList;
     private RecyclerView mRelatedList;
-    private LinearLayout mGroupsView;
+    private RecyclerView mGroupsGrid;
+    private RecyclerView mDrawerGroupsList;
+    private LinearLayout mBrowseHeader;
+    private TextView mBrowseTitle;
+    private TextView mBrowseAllChannels;
     private LinearLayout mFullscreenServers;
     private LinearLayout mPlayerPage;
     private LinearLayout mPlayerContent;
@@ -135,6 +145,8 @@ public class YmnTvActivity extends MobileActivity {
     private boolean mResumePlayerAfterRefresh;
     private boolean mNeedsPlaylistRefresh = true;
     private boolean mFullscreen;
+    private boolean mShowingGroupsPage = true;
+    private boolean mHasDrawerGroupChoice;
     private boolean mLevelSwipeActive;
     private boolean mIgnoreTouchSequence;
     private String mSearchQuery = "";
@@ -143,6 +155,7 @@ public class YmnTvActivity extends MobileActivity {
     private int mRestoreChannelIndex = -1;
     private int mRestoreServerIndex = -1;
     private int mTouchLevelKind;
+    @Nullable private String mDrawerGroup;
 
     @Override
     protected void onCreate(@Nullable Bundle state) {
@@ -151,6 +164,8 @@ public class YmnTvActivity extends MobileActivity {
             mRestoreChannelIndex = state.getInt(STATE_CHANNEL_INDEX, -1);
             mRestoreServerIndex = state.getInt(STATE_SERVER_INDEX, -1);
             mActiveGroup = state.getString(STATE_GROUP);
+            mShowingGroupsPage = state.getBoolean(STATE_GROUPS_PAGE, true);
+            mDrawerGroup = state.getString(STATE_DRAWER_GROUP);
             mResumePlayerAfterRefresh = state.getBoolean(STATE_PLAYER_PAGE, false);
             mFullscreen = state.getBoolean(STATE_FULLSCREEN, false);
             mSearchQuery = state.getString(STATE_SEARCH_QUERY, "");
@@ -193,7 +208,11 @@ public class YmnTvActivity extends MobileActivity {
         mNextChannel = findViewById(R.id.ymntv_next_channel);
         mPreviousServer = findViewById(R.id.ymntv_previous_server);
         mNextServer = findViewById(R.id.ymntv_next_server);
-        mGroupsView = findViewById(R.id.ymntv_groups);
+        mGroupsGrid = findViewById(R.id.ymntv_groups_grid);
+        mDrawerGroupsList = findViewById(R.id.ymntv_drawer_groups);
+        mBrowseHeader = findViewById(R.id.ymntv_browse_header);
+        mBrowseTitle = findViewById(R.id.ymntv_browse_title);
+        mBrowseAllChannels = findViewById(R.id.ymntv_browse_all);
         mPlayerView = findViewById(R.id.ymntv_player);
         mHomeList = findViewById(R.id.ymntv_home_grid);
         mSidebarList = findViewById(R.id.ymntv_drawer_list);
@@ -201,9 +220,18 @@ public class YmnTvActivity extends MobileActivity {
         mHomeList.setLayoutManager(new GridLayoutManager(this, 4));
         mHomeAdapter = new ChannelAdapter(true, false);
         mHomeList.setAdapter(mHomeAdapter);
+        int groupSpanCount = getResources().getConfiguration().orientation
+                == android.content.res.Configuration.ORIENTATION_LANDSCAPE ? 3 : 2;
+        mGroupsGrid.setLayoutManager(new GridLayoutManager(this, groupSpanCount));
+        mGroupCardAdapter = new GroupCardAdapter();
+        mGroupsGrid.setAdapter(mGroupCardAdapter);
         mSidebarList.setLayoutManager(new LinearLayoutManager(this));
         mSidebarAdapter = new ChannelAdapter(false, false);
         mSidebarList.setAdapter(mSidebarAdapter);
+        mDrawerGroupsList.setLayoutManager(
+                new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
+        mGroupFilterAdapter = new GroupFilterAdapter();
+        mDrawerGroupsList.setAdapter(mGroupFilterAdapter);
         mRelatedList.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
         mRelatedAdapter = new ChannelAdapter(true, true);
         mRelatedList.setAdapter(mRelatedAdapter);
@@ -218,6 +246,8 @@ public class YmnTvActivity extends MobileActivity {
         findViewById(R.id.ymntv_fullscreen_channels).setOnClickListener(v -> showDrawer());
         findViewById(R.id.ymntv_drawer_close).setOnClickListener(v -> closeDrawer());
         findViewById(R.id.ymntv_drawer_button).setOnClickListener(v -> showDrawer());
+        findViewById(R.id.ymntv_browse_back).setOnClickListener(v -> showGroupsPage());
+        mBrowseAllChannels.setOnClickListener(v -> showAllChannels());
         findViewById(R.id.ymntv_previous_channel).setOnClickListener(v -> stepChannel(-1));
         findViewById(R.id.ymntv_next_channel).setOnClickListener(v -> stepChannel(1));
         findViewById(R.id.ymntv_previous_server).setOnClickListener(v -> stepServer(-1));
@@ -232,7 +262,7 @@ public class YmnTvActivity extends MobileActivity {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 mSearchQuery = s.toString();
-                filterHomeChannels();
+                renderHomeBrowsePage();
             }
 
             @Override
@@ -346,11 +376,14 @@ public class YmnTvActivity extends MobileActivity {
         closeDrawer();
         mHomePage.setVisibility(View.VISIBLE);
         mPlayerPage.setVisibility(View.GONE);
+        renderHomeBrowsePage();
         mHomeStatus.setText(R.string.ymntv_loading);
         mHomeRetry.setVisibility(View.GONE);
         mChannels.clear();
         mHomeChannels.clear();
+        mSidebarChannels.clear();
         mGroups.clear();
+        renderGroups();
         mSelection = null;
         mHomeAdapter.notifyDataSetChanged();
         mSidebarAdapter.notifyDataSetChanged();
@@ -399,9 +432,8 @@ public class YmnTvActivity extends MobileActivity {
         for (YmnTvChannel channel : mChannels) mGroups.add(channel.getGroup());
         if (mActiveGroup != null && !mGroups.contains(mActiveGroup)) mActiveGroup = null;
         renderGroups();
-        mHomeStatus.setText(getString(R.string.ymntv_channel_count, mChannels.size()));
-        filterHomeChannels();
-        mSidebarAdapter.notifyDataSetChanged();
+        renderHomeBrowsePage();
+        filterSidebarChannels();
 
         if (mResumePlayerAfterRefresh) {
             int index = mRestoreChannelIndex >= 0 && mRestoreChannelIndex < mChannels.size()
@@ -421,55 +453,74 @@ public class YmnTvActivity extends MobileActivity {
             mRestoreChannelIndex = -1;
             mRestoreServerIndex = -1;
             mHomeAdapter.notifyDataSetChanged();
-            mSidebarAdapter.notifyDataSetChanged();
             showHomePage();
         }
     }
 
     private void renderGroups() {
-        mGroupsView.removeAllViews();
-        addGroupChip(getString(R.string.ymntv_group_all), null);
-        for (String group : mGroups) addGroupChip(group, group);
+        mHomeGroups.clear();
+        mHomeGroups.add(null);
+        mHomeGroups.addAll(mGroups);
+        if (mGroupCardAdapter != null) mGroupCardAdapter.notifyDataSetChanged();
+        if (mGroupFilterAdapter != null) mGroupFilterAdapter.notifyDataSetChanged();
     }
 
-    private void addGroupChip(String label, @Nullable String group) {
-        MaterialCardView chip = (MaterialCardView) LayoutInflater.from(this)
-                .inflate(R.layout.item_ymntv_group, mGroupsView, false);
-        boolean selected = group == null ? mActiveGroup == null : group.equals(mActiveGroup);
-        TextView title = chip.findViewById(R.id.ymntv_group_title);
-        chip.setSelected(selected);
-        chip.setCheckable(true);
-        chip.setChecked(selected);
-        title.setText(label);
-        title.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
-        title.setTextColor(getColor(selected ? R.color.mobile_color_link : R.color.mobile_color_on_surface));
-        chip.setStrokeColor(ColorStateList.valueOf(getColor(selected
-                ? R.color.mobile_color_link : R.color.mobile_color_divider)));
-        chip.setContentDescription(label);
-        chip.setOnClickListener(v -> {
-            mActiveGroup = group;
-            renderGroups();
-            filterHomeChannels();
-        });
-        mGroupsView.addView(chip);
+    private void showGroupsPage() {
+        mShowingGroupsPage = true;
+        mActiveGroup = null;
+        renderHomeBrowsePage();
     }
 
-    private GradientDrawable makePlayerChipBackground(boolean selected) {
-        GradientDrawable background = new GradientDrawable();
-        background.setColor(selected ? 0x33FFFFFF : Color.TRANSPARENT);
-        background.setCornerRadius(dp(18));
-        return background;
+    private void showAllChannels() {
+        mShowingGroupsPage = false;
+        mActiveGroup = null;
+        renderHomeBrowsePage();
     }
 
-    private void filterHomeChannels() {
+    private void browseGroup(@Nullable String group) {
+        mShowingGroupsPage = false;
+        mActiveGroup = group;
+        renderHomeBrowsePage();
+    }
+
+    private void filterSidebarChannels() {
+        mSidebarChannels.clear();
+        mSidebarChannels.addAll(YmnTvPlayerOptions.filterChannels(mChannels, mDrawerGroup, ""));
+        if (mSidebarAdapter != null) mSidebarAdapter.notifyDataSetChanged();
+    }
+
+    private void renderDrawerGroups() {
+        if (mGroupFilterAdapter != null) mGroupFilterAdapter.notifyDataSetChanged();
+    }
+
+    private void renderHomeBrowsePage() {
+        String query = mSearchQuery == null ? "" : mSearchQuery.trim();
+        boolean showGroups = mShowingGroupsPage && query.isEmpty();
+        mGroupsGrid.setVisibility(showGroups ? View.VISIBLE : View.GONE);
+        mHomeList.setVisibility(showGroups ? View.GONE : View.VISIBLE);
+        mBrowseHeader.setVisibility(showGroups ? View.GONE : View.VISIBLE);
+        if (!showGroups) {
+            if (mShowingGroupsPage && !query.isEmpty()) {
+                mBrowseTitle.setText(R.string.ymntv_search_results);
+            } else if (mActiveGroup != null) {
+                mBrowseTitle.setText(mActiveGroup);
+            } else {
+                mBrowseTitle.setText(R.string.ymntv_all_channels);
+            }
+            mBrowseAllChannels.setVisibility(!mShowingGroupsPage && mActiveGroup != null
+                    ? View.VISIBLE : View.GONE);
+        }
         mHomeChannels.clear();
-        mHomeChannels.addAll(YmnTvPlayerOptions.filterChannels(mChannels, mActiveGroup, mSearchQuery));
+        String group = mShowingGroupsPage ? null : mActiveGroup;
+        mHomeChannels.addAll(YmnTvPlayerOptions.filterChannels(mChannels, group, query));
         if (mHomeAdapter != null) mHomeAdapter.notifyDataSetChanged();
         if (mHomeStatus != null && !mChannels.isEmpty()) {
-            if (mHomeChannels.isEmpty() && !mSearchQuery.trim().isEmpty()) {
+            if (!showGroups && mHomeChannels.isEmpty()) {
                 mHomeStatus.setText(R.string.ymntv_no_search_results);
+            } else if (showGroups) {
+                mHomeStatus.setText(getString(R.string.ymntv_categories_count, mGroups.size()));
             } else {
-                mHomeStatus.setText(getString(R.string.ymntv_channel_count, mChannels.size()));
+                mHomeStatus.setText(getString(R.string.ymntv_channel_count, mHomeChannels.size()));
             }
         }
     }
@@ -482,6 +533,7 @@ public class YmnTvActivity extends MobileActivity {
         mPlayer.pause();
         mHomePage.setVisibility(View.VISIBLE);
         mPlayerPage.setVisibility(View.GONE);
+        renderHomeBrowsePage();
     }
 
     private void showPlayerPage(boolean startPlayback) {
@@ -504,7 +556,7 @@ public class YmnTvActivity extends MobileActivity {
             showPlayerPage(true);
         } else {
             updateSelectedChannel();
-            mSidebarAdapter.notifyDataSetChanged();
+            filterSidebarChannels();
             mHomeAdapter.notifyDataSetChanged();
             playSelectedServer();
             closeDrawer();
@@ -515,7 +567,7 @@ public class YmnTvActivity extends MobileActivity {
         if (mSelection != null && mSelection.stepChannel(offset)) {
             updateSelectedChannel();
             mHomeAdapter.notifyDataSetChanged();
-            mSidebarAdapter.notifyDataSetChanged();
+            filterSidebarChannels();
             playSelectedServer();
         }
     }
@@ -532,6 +584,11 @@ public class YmnTvActivity extends MobileActivity {
         mRelatedTitle.setVisibility(mRelatedChannels.isEmpty() ? View.GONE : View.VISIBLE);
         mRelatedList.setVisibility(mRelatedChannels.isEmpty() ? View.GONE : View.VISIBLE);
         updateServerControls();
+        if (channel != null && mDrawerGroup == null && !mHasDrawerGroupChoice) {
+            mDrawerGroup = channel.getGroup();
+            renderDrawerGroups();
+            filterSidebarChannels();
+        }
     }
 
     private void updateServerControls() {
@@ -667,6 +724,11 @@ public class YmnTvActivity extends MobileActivity {
     private void showDrawer() {
         if (mDrawerLayer != null) {
             mMain.removeCallbacks(mHideFullscreenControls);
+            YmnTvChannel channel = mSelection == null ? null : mSelection.getChannel();
+            mDrawerGroup = channel == null ? null : channel.getGroup();
+            mHasDrawerGroupChoice = false;
+            renderDrawerGroups();
+            filterSidebarChannels();
             mDrawerLayer.setVisibility(View.VISIBLE);
             mSidebarList.requestFocus();
         }
@@ -684,6 +746,10 @@ public class YmnTvActivity extends MobileActivity {
             setFullscreen(false);
         } else if (mShowingPlayer) {
             showHomePage();
+        } else if (!mShowingGroupsPage) {
+            showGroupsPage();
+        } else if (mSearchQuery != null && !mSearchQuery.trim().isEmpty()) {
+            mHomeSearch.setText("");
         } else {
             finish();
         }
@@ -945,6 +1011,8 @@ public class YmnTvActivity extends MobileActivity {
         state.putInt(STATE_SERVER_INDEX, mSelection == null
                 ? mRestoreServerIndex : mSelection.getServerIndex());
         state.putString(STATE_GROUP, mActiveGroup);
+        state.putBoolean(STATE_GROUPS_PAGE, mShowingGroupsPage);
+        state.putString(STATE_DRAWER_GROUP, mDrawerGroup);
         state.putBoolean(STATE_PLAYER_PAGE, mShowingPlayer || mResumePlayerAfterRefresh);
         state.putBoolean(STATE_FULLSCREEN, mFullscreen);
         state.putString(STATE_SEARCH_QUERY, mSearchQuery);
@@ -965,6 +1033,122 @@ public class YmnTvActivity extends MobileActivity {
             mPlayer = null;
         }
         super.onDestroy();
+    }
+
+    private GradientDrawable makePlayerChipBackground(boolean selected) {
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(selected ? 0x33FFFFFF : Color.TRANSPARENT);
+        background.setCornerRadius(dp(18));
+        return background;
+    }
+
+    private final class GroupCardAdapter extends RecyclerView.Adapter<GroupCardAdapter.Holder> {
+        @NonNull
+        @Override
+        public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_ymntv_group_card, parent, false);
+            return new Holder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull Holder holder, int position) {
+            String group = mHomeGroups.get(position);
+            String title = group == null ? getString(R.string.ymntv_all_channels) : group;
+            List<YmnTvChannel> channels = YmnTvPlayerOptions.filterChannels(mChannels, group, "");
+            holder.title.setText(title);
+            holder.count.setText(getString(R.string.ymntv_category_count, channels.size()));
+            holder.itemView.setContentDescription(title + ", "
+                    + getString(R.string.ymntv_category_count, channels.size()));
+            YmnTvChannel representative = null;
+            for (YmnTvChannel channel : channels) {
+                if (!channel.getLogo().isEmpty()) {
+                    representative = channel;
+                    break;
+                }
+            }
+            if (representative == null) {
+                Glide.with(holder.logo).load(R.drawable.ic_ymntube_mark_default)
+                        .circleCrop().into(holder.logo);
+            } else {
+                Glide.with(holder.logo).load(representative.getLogo()).circleCrop()
+                        .placeholder(R.drawable.ic_ymntube_mark_default)
+                        .error(R.drawable.ic_ymntube_mark_default)
+                        .fallback(R.drawable.ic_ymntube_mark_default)
+                        .into(holder.logo);
+            }
+            holder.itemView.setOnClickListener(v -> {
+                if (group == null) showAllChannels();
+                else browseGroup(group);
+            });
+        }
+
+        @Override
+        public int getItemCount() {
+            return mHomeGroups.size();
+        }
+
+        final class Holder extends RecyclerView.ViewHolder {
+            final ImageView logo;
+            final TextView title;
+            final TextView count;
+
+            Holder(@NonNull View itemView) {
+                super(itemView);
+                logo = itemView.findViewById(R.id.ymntv_group_card_logo);
+                title = itemView.findViewById(R.id.ymntv_group_card_title);
+                count = itemView.findViewById(R.id.ymntv_group_card_count);
+            }
+        }
+    }
+
+    private final class GroupFilterAdapter extends RecyclerView.Adapter<GroupFilterAdapter.Holder> {
+        @NonNull
+        @Override
+        public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            MaterialCardView chip = (MaterialCardView) LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_ymntv_group, parent, false);
+            return new Holder(chip);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull Holder holder, int position) {
+            String group = mHomeGroups.get(position);
+            String label = group == null ? getString(R.string.ymntv_drawer_all_groups) : group;
+            boolean selected = group == null ? mDrawerGroup == null : group.equals(mDrawerGroup);
+            holder.title.setText(label);
+            holder.title.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
+            holder.title.setTextColor(getColor(selected
+                    ? R.color.mobile_color_link : R.color.mobile_color_on_surface));
+            holder.card.setSelected(selected);
+            holder.card.setCheckable(true);
+            holder.card.setChecked(selected);
+            holder.card.setStrokeColor(ColorStateList.valueOf(getColor(selected
+                    ? R.color.mobile_color_link : R.color.mobile_color_divider)));
+            holder.card.setContentDescription(label);
+            holder.card.setOnClickListener(v -> {
+                mDrawerGroup = group;
+                mHasDrawerGroupChoice = true;
+                notifyDataSetChanged();
+                filterSidebarChannels();
+            });
+        }
+
+        @Override
+        public int getItemCount() {
+            return mHomeGroups.size();
+        }
+
+        final class Holder extends RecyclerView.ViewHolder {
+            final MaterialCardView card;
+            final TextView title;
+
+            Holder(@NonNull MaterialCardView itemView) {
+                super(itemView);
+                card = itemView;
+                title = itemView.findViewById(R.id.ymntv_group_title);
+            }
+        }
     }
 
     private final class ChannelAdapter extends RecyclerView.Adapter<ChannelAdapter.Holder> {
@@ -990,7 +1174,7 @@ public class YmnTvActivity extends MobileActivity {
         @Override
         public void onBindViewHolder(@NonNull Holder holder, int position) {
             YmnTvChannel channel = mRelated ? mRelatedChannels.get(position)
-                    : mCards ? mHomeChannels.get(position) : mChannels.get(position);
+                    : mCards ? mHomeChannels.get(position) : mSidebarChannels.get(position);
             boolean selected = mSelection != null && mSelection.getChannel() == channel;
             holder.name.setText(channel.getName());
             holder.group.setText(channel.getGroup());
@@ -1011,7 +1195,7 @@ public class YmnTvActivity extends MobileActivity {
 
         @Override
         public int getItemCount() {
-            return mRelated ? mRelatedChannels.size() : mCards ? mHomeChannels.size() : mChannels.size();
+            return mRelated ? mRelatedChannels.size() : mCards ? mHomeChannels.size() : mSidebarChannels.size();
         }
 
         final class Holder extends RecyclerView.ViewHolder {

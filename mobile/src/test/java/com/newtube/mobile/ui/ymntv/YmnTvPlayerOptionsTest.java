@@ -54,6 +54,7 @@ public class YmnTvPlayerOptionsTest {
 
         List<YmnTvChannel> matches =
                 YmnTvPlayerOptions.filterChannels(channels, "News", "  WORLD ");
+        assertEquals(2, YmnTvPlayerOptions.filterChannels(channels, "News", "").size());
         assertEquals(1, matches.size());
         assertEquals("World News", matches.get(0).getName());
         assertEquals(0, YmnTvPlayerOptions.filterChannels(channels, null, "missing").size());
