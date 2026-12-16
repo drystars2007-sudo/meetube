@@ -6962,6 +6962,9 @@ public class MobilePlaybackActivity extends MobileActivity
         @Override
         public void onPlayerError(PlaybackException error) {
             releaseWatchMetadata();
+            if (mShorts != null) {
+                mShorts.onPlaybackError(mStillVideoId);
+            }
             // Never leave the loading still covering an error state.
             mStillAwaitReady = false;
             mStillAwaitFrame = false;
@@ -7018,6 +7021,8 @@ public class MobilePlaybackActivity extends MobileActivity
     private boolean mStillAwaitFrame;
     /** New selections reveal instantly once ready; mini-player handoffs retain their short fade. */
     private boolean mNewVideoStill;
+    /** A committed Shorts page uses a neutral hold, not a second copy of the page's thumbnail. */
+    private boolean mShortsNeutralStill;
     private String mStillVideoId;
     /** NEWTUBE(still-lift): elapsedRealtime of the last frame the video texture consumed. */
     private long mLastTextureFrameRealtimeMs;
@@ -7268,13 +7273,14 @@ public class MobilePlaybackActivity extends MobileActivity
     };
 
     private void liftLoadingStill(String lift) {
-        // YmnTube(shorts peek): the peek's real frame stood over this short - it goes in this
-        // frame, and so does the thumbnail under it (a fade showed the thumbnail between the
-        // peek's frame and the video: a twitch on every swipe).
-        if (mNewVideoStill && mShorts != null && mShorts.onPictureVisible(mStillVideoId)
+        // YmnTube(shorts): committed pages drop their neutral hold at the first frame; when the
+        // peek frame stood in, drop the still immediately so it cannot flash through.
+        boolean peekFrameVisible = mNewVideoStill && mShorts != null && mShorts.onPictureVisible(mStillVideoId);
+        if (mNewVideoStill && (mShortsNeutralStill || peekFrameVisible)
                 && hideLoadingStillImmediately(mVideoStill)) {
             NetPath.log(NetPath.context() + " picture-visible +" + NetPath.elapsedMs()
-                    + " state=ready-texture-overlay-gone lift=peek");
+                    + " state=ready-texture-overlay-gone lift="
+                    + (mShortsNeutralStill ? "shorts-neutral" : "peek"));
         }
         hideVideoStill(mNewVideoStill, lift);
         // The persistent Surface can deliver the previous video's queued renderer event
@@ -7468,19 +7474,29 @@ public class MobilePlaybackActivity extends MobileActivity
         return null;
     }
 
-    /** New video on this reused view: thumbnail over the stale frame until the new first frame. */
+    /** New video on this reused view: a loading cover over the stale frame until the new first frame. */
     private void maybeShowLoadingStill(Video item) {
         if (item == null || item.videoId == null || mVideoStill == null
                 || Helpers.equals(item.videoId, mStillVideoId)) {
             return;
         }
+        mShortsNeutralStill = shouldUseNeutralShortsTransition(item.belongsToShorts(),
+                mShorts != null && mShorts.isPagingTo(item.videoId));
         mStillVideoId = item.videoId;
         mNewVideoStill = true;
         armStillForReady(); // the OLD stream is still READY; wait for the new one
         mStillAwaitFrame = false;
         android.graphics.drawable.Drawable seed = takeStillSeed(item.videoId);
         mVideoStill.animate().cancel();
-        mVideoStill.setImageDrawable(seed); // the seed, or solid black, until the thumbnail lands
+        if (mShortsNeutralStill) {
+            Glide.with(getApplicationContext()).clear(mVideoStill);
+            mVideoStill.setImageDrawable(null);
+            // The player canvas stays dark even when the app itself is in light theme.
+            mVideoStill.setBackgroundColor(Color.rgb(28, 28, 33));
+        } else {
+            mVideoStill.setImageDrawable(seed); // the seed, or solid black, until the thumbnail lands
+            mVideoStill.setBackgroundColor(Color.BLACK);
+        }
         mVideoStill.setAlpha(1f);
         mVideoStill.setVisibility(View.VISIBLE);
 
@@ -7500,6 +7516,9 @@ public class MobilePlaybackActivity extends MobileActivity
         // (the Shorts overlay has usually preloaded it into memory for its swipe peek already).
         mVideoStill.setScaleType(!item.belongsToShorts() ? ImageView.ScaleType.FIT_XY
                 : ShortsOverlay.fillsScreen(this) ? ImageView.ScaleType.CENTER_CROP : ImageView.ScaleType.FIT_CENTER);
+        if (mShortsNeutralStill) {
+            return;
+        }
         if (item.belongsToShorts() && !isFinishing() && !isDestroyed()) {
             ShortsOverlay.portrait(this, item.videoId).placeholder(seed).error(seed).into(mVideoStill);
             return;
@@ -7600,6 +7619,7 @@ public class MobilePlaybackActivity extends MobileActivity
     /** @param lift {@code frame}, {@code ready} or {@code texture}: which still-lift path revealed the new video. */
     private void hideVideoStill(boolean revealNewVideo, String lift) {
         mNewVideoStill = false;
+        mShortsNeutralStill = false;
         if (revealNewVideo) {
             boolean hidden = fadeOutLoadingStill(mVideoStill);
             if (hidden && mVideoArea != null && mVideoArea.isShown()) {
@@ -7627,6 +7647,10 @@ public class MobilePlaybackActivity extends MobileActivity
             mVideoStill.setAlpha(1f);
             mVideoStill.setImageDrawable(null);
         }).start();
+    }
+
+    static boolean shouldUseNeutralShortsTransition(boolean itemIsShort, boolean isPagedTarget) {
+        return itemIsShort && isPagedTarget;
     }
 
     /**

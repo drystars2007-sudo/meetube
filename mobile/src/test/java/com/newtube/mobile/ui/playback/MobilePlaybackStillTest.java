@@ -88,4 +88,11 @@ public class MobilePlaybackStillTest {
         assertFalse(MobilePlaybackActivity.hideLoadingStillImmediately(still));
         assertEquals(View.INVISIBLE, still.getVisibility());
     }
+
+    @Test
+    public void onlyCommittedShortsPagingUsesANeutralLoadingCover() {
+        assertTrue(MobilePlaybackActivity.shouldUseNeutralShortsTransition(true, true));
+        assertFalse(MobilePlaybackActivity.shouldUseNeutralShortsTransition(true, false));
+        assertFalse(MobilePlaybackActivity.shouldUseNeutralShortsTransition(false, true));
+    }
 }

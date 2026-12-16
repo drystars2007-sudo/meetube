@@ -47,10 +47,10 @@ import java.util.Locale;
  * the next one come from the shared playback controllers.
  *
  * <p>Paging follows the finger 1:1 with the neighbour's portrait thumbnail (oar2, preloaded into
- * Glide's memory cache a moment after each short opens) sliding in behind it, as YouTube's pager
- * does; the thumbnail then covers the screen until the new short is bound, and the host's loading
- * still (same image, same cache key - {@link #portrait}) holds it until the first frame. With no
- * neighbour queued yet the drag only rubber-bands.</p>
+ * Glide's memory cache a moment after each short opens) sliding in behind it; a decoded peek frame
+ * replaces it when ready. Once the page is committed, the host uses a neutral loading cover rather
+ * than layering another copy of the thumbnail over the video. With no neighbour queued yet the
+ * drag only rubber-bands.</p>
  */
 final class ShortsOverlay {
     interface Host {
@@ -166,6 +166,8 @@ final class ShortsOverlay {
     private boolean mPaging;
     private boolean mPagingNext;
     private boolean mPagedOpen;
+    @Nullable
+    private String mPagingTargetId;
     private final Runnable mOpenPaged = this::openPaged;
     /** When in the slide the paged-to short opens (share of the slide's duration). */
     private static final float OPEN_AT_SLIDE = 0.4f;
@@ -330,6 +332,9 @@ final class ShortsOverlay {
      * True when it stood in (the caller drops its thumbnail at once, not in a fade over the video).
      */
     boolean onPictureVisible(@Nullable String videoId) {
+        if (videoId != null && videoId.equals(mPagingTargetId)) {
+            mPagingTargetId = null;
+        }
         if (mPeekCoverId != null && mPeekCoverId.equals(videoId)) {
             uncover();
             return true;
@@ -346,6 +351,17 @@ final class ShortsOverlay {
     /** A swipe's slide is still running (the paged-to short may already be opening under it). */
     boolean isPaging() {
         return mPaging;
+    }
+
+    /** True for the committed page target until its first frame lands or it fails. */
+    boolean isPagingTo(@Nullable String videoId) {
+        return videoId != null && videoId.equals(mPagingTargetId);
+    }
+
+    void onPlaybackError(@Nullable String videoId) {
+        if (videoId != null && videoId.equals(mPagingTargetId)) {
+            mPagingTargetId = null;
+        }
     }
 
     boolean isActive() {
@@ -386,6 +402,9 @@ final class ShortsOverlay {
     /** Every setVideo: shorts mode follows the video that is playing now. */
     void bind(@Nullable Video item) {
         boolean on = item != null && item.belongsToShorts();
+        if (mPagingTargetId != null && (item == null || !mPagingTargetId.equals(item.videoId))) {
+            mPagingTargetId = null;
+        }
         if (on && mPaging && !item.equals(mCurrent)) {
             mPendingBind = item;
             return;
@@ -626,6 +645,12 @@ final class ShortsOverlay {
             return;
         }
         mPagedOpen = true;
+        mPagingTargetId = mPeekVideo != null ? mPeekVideo.videoId : null;
+        // The finger-following thumbnail is only a preview. Once playback starts, keep a neutral
+        // backdrop until the peek/main player has a real frame instead of showing the still again.
+        Glide.with(mPeek).clear(mPeek);
+        mPeek.setImageDrawable(null);
+        mPeek.setBackgroundColor(0xFF1C1C21);
         mHost.freezeShortFrame(true);
         if (mPagingNext) {
             mHost.playNextShort();
