@@ -131,7 +131,7 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
         Video video = getItem(position);
         boolean isCurrent = mCurrentVideoId != null && video != null
                 && mCurrentVideoId.equals(video.videoId);
-        holder.bind(video, isCurrent);
+        holder.bind(video, isCurrent, mCards);
     }
 
     @Override
@@ -210,7 +210,7 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
             }
         }
 
-        void bind(Video video, boolean isCurrent) {
+        void bind(Video video, boolean isCurrent, boolean cards) {
             mVideo = video;
             Context context = itemView.getContext();
 
@@ -234,7 +234,7 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
 
             bindBadge(video, isCurrent);
             bindProgress(video);
-            bindThumbnail(context, video);
+            bindThumbnail(context, video, cards);
         }
 
         private void bindBadge(Video video, boolean isCurrent) {
@@ -274,13 +274,13 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
             }
         }
 
-        private void bindThumbnail(Context context, Video video) {
+        private void bindThumbnail(Context context, Video video, boolean cards) {
             int thumbQuality = MainUIData.instance(context).getThumbQuality();
             List<String> candidates = ClickbaitRemover.thumbnailFallbacks(video, thumbQuality);
 
             // Ask the CDN for the smallest rendition that covers the actual thumbnail view. Card
             // layouts can span the whole screen (or one cell in the three-column grid), unlike rows.
-            int width = relatedThumbWidthPx(context);
+            int width = relatedThumbWidthPx(context, cards);
             LinkedHashSet<String> fitted = new LinkedHashSet<>();
             for (String candidate : candidates) {
                 fitted.add(ClickbaitRemover.fitThumbnail(candidate, width));
@@ -317,8 +317,8 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
         }
 
         /** Rendered thumb width in pixels; card layouts are not always the fixed-width row. */
-        private int relatedThumbWidthPx(Context context) {
-            if (!mCards) {
+        private int relatedThumbWidthPx(Context context, boolean cards) {
+            if (!cards) {
                 return context.getResources().getDimensionPixelSize(
                         R.dimen.mobile_watch_related_thumb_width);
             }
