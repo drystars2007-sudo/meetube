@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.newtube.mobile.ui.common.HorizontalCardSeparatorDecoration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +33,7 @@ final class HomeRowsAdapter extends RecyclerView.Adapter<HomeRowsAdapter.RowHold
         final List<Video> videos = new ArrayList<>();
         /** Feed cards behind the row: a Shorts shelf (issue #43) is one, however many tiles it shows. */
         int feedCards;
+        boolean shortsShelf;
 
         Row(String title) {
             this.title = title;
@@ -58,6 +60,7 @@ final class HomeRowsAdapter extends RecyclerView.Adapter<HomeRowsAdapter.RowHold
                 Row shelf = new Row(title);
                 shelf.videos.addAll(video.shortsShelf);
                 shelf.feedCards = 1;
+                shelf.shortsShelf = true;
                 rows.add(shelf);
                 row = null;
                 continue;
@@ -105,12 +108,16 @@ final class HomeRowsAdapter extends RecyclerView.Adapter<HomeRowsAdapter.RowHold
         Row row = mRows.get(position);
         holder.title.setText(row.title);
         holder.title.setVisibility(TextUtils.isEmpty(row.title) ? android.view.View.GONE : android.view.View.VISIBLE);
+        holder.setShortsShelf(row.shortsShelf);
         holder.cards.submitList(new ArrayList<>(row.videos));
     }
 
     final class RowHolder extends RecyclerView.ViewHolder {
         final TextView title;
         final VideoCardAdapter cards;
+        private final RecyclerView strip;
+        private final HorizontalCardSeparatorDecoration mShortsSeparator;
+        private boolean mShowsShortsSeparator;
 
         RowHolder(Context context) {
             super(new LinearLayout(context));
@@ -151,15 +158,28 @@ final class HomeRowsAdapter extends RecyclerView.Adapter<HomeRowsAdapter.RowHold
                     card.itemView.getLayoutParams().width = isShort(position) ? shortWidth : cardWidth;
                 }
             }.strip();
-            RecyclerView strip = new RecyclerView(context);
+            strip = new RecyclerView(context);
             strip.setLayoutManager(new LinearLayoutManager(context, RecyclerView.HORIZONTAL, false));
             strip.setRecycledViewPool(mCardPool);
             strip.setNestedScrollingEnabled(false);
             strip.setClipToPadding(false);
             strip.setPadding(0, 0, 0, 0);
             strip.setAdapter(cards);
+            mShortsSeparator = new HorizontalCardSeparatorDecoration(context);
             root.addView(strip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+
+        void setShortsShelf(boolean shortsShelf) {
+            if (mShowsShortsSeparator == shortsShelf) {
+                return;
+            }
+            mShowsShortsSeparator = shortsShelf;
+            if (shortsShelf) {
+                strip.addItemDecoration(mShortsSeparator);
+            } else {
+                strip.removeItemDecoration(mShortsSeparator);
+            }
         }
     }
 }

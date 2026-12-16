@@ -18,9 +18,10 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 /** The branded startup screen shown for ordinary launcher starts. */
 public final class MobileLaunchSplash {
     public static final long LOGO_BEAT_MS = 1_000;
-    private static final long PROGRESS_MS = 420;
+    public static final long PROGRESS_PHASE_MS = 1_400;
     public static final long EXIT_FADE_MS = 220;
-    public static final long DISPLAY_MS = LOGO_BEAT_MS + PROGRESS_MS + EXIT_FADE_MS;
+    public static final long DISPLAY_MS = LOGO_BEAT_MS + PROGRESS_PHASE_MS;
+    public static final long EXIT_FADE_START_MS = DISPLAY_MS - EXIT_FADE_MS;
 
     private MobileLaunchSplash() {
     }
@@ -122,7 +123,7 @@ public final class MobileLaunchSplash {
                     .setInterpolator(Motion.EMPHASIZED_DECELERATE).start();
             progressTrack.animate().alpha(1f).setStartDelay(LOGO_BEAT_MS).setDuration(160)
                     .setInterpolator(Motion.STANDARD).start();
-            progress.animate().alpha(1f).scaleX(1f).setStartDelay(LOGO_BEAT_MS).setDuration(PROGRESS_MS)
+            progress.animate().alpha(1f).scaleX(1f).setStartDelay(LOGO_BEAT_MS).setDuration(PROGRESS_PHASE_MS)
                     .setInterpolator(new LinearInterpolator()).start();
         });
 

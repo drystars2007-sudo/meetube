@@ -25,6 +25,7 @@ import com.newtube.mobile.ui.playback.PlayerTransitionBridge;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.utils.ClickbaitRemover;
+import com.newtube.mobile.ui.common.HorizontalCardSeparatorDecoration;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 import java.util.Collections;
@@ -286,6 +287,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             strip.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(context, RecyclerView.HORIZONTAL, false));
             strip.setNestedScrollingEnabled(false);
             strip.setClipToPadding(false);
+            strip.addItemDecoration(new HorizontalCardSeparatorDecoration(context));
             int edge = Math.round(8 * density);
             mEdge = edge;
             strip.setPadding(0, 0, 0, 0);

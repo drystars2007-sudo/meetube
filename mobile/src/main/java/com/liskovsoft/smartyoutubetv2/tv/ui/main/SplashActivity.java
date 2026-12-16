@@ -99,8 +99,7 @@ public class SplashActivity extends MotherActivity implements SplashView {
                         }
                     }).start();
         };
-        mLaunchSplashHandler.postDelayed(mLaunchSplashEnd,
-                MobileLaunchSplash.DISPLAY_MS - MobileLaunchSplash.EXIT_FADE_MS);
+        mLaunchSplashHandler.postDelayed(mLaunchSplashEnd, MobileLaunchSplash.EXIT_FADE_START_MS);
     }
 
     private void cancelLaunchSplash() {

@@ -69,6 +69,7 @@ import com.newtube.mobile.casting.CastVolumeKeys;
 import com.newtube.mobile.ui.common.FeedCache;
 import com.newtube.mobile.ui.common.FeedSwapWarmup;
 import com.newtube.mobile.ui.common.FrameGate;
+import com.newtube.mobile.ui.common.HorizontalCardSeparatorDecoration;
 import com.newtube.mobile.ui.common.MobileActivity;
 import com.newtube.mobile.ui.common.MobileSnackbar;
 import com.newtube.mobile.ui.common.Motion;
@@ -2396,6 +2397,7 @@ public class MobileBrowseActivity extends MobileActivity
         };
         RecyclerView historyList = findViewById(R.id.mobile_you_history_list);
         historyList.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
+        historyList.addItemDecoration(new HorizontalCardSeparatorDecoration(this));
         historyList.setAdapter(mYouHistoryAdapter);
         // YmnTube(issue #215): no fades or slides when the fresh list replaces the cached one; they
         // blanked the first card for a moment and crossfaded titles on every visit.

@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.VideoCardAdapter;
+import com.newtube.mobile.ui.common.HorizontalCardSeparatorDecoration;
 import com.newtube.mobile.ui.common.Motion;
 
 import java.util.ArrayList;
@@ -63,6 +64,7 @@ final class MoreVideosPanel {
             }
         };
         mList.setLayoutManager(new LinearLayoutManager(panel.getContext(), LinearLayoutManager.HORIZONTAL, false));
+        mList.addItemDecoration(new HorizontalCardSeparatorDecoration(panel.getContext(), 0x33FFFFFF));
         mList.setAdapter(mAdapter);
     }
 
