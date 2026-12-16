@@ -90,9 +90,9 @@ public class MobilePlaybackStillTest {
     }
 
     @Test
-    public void onlyCommittedShortsPagingUsesANeutralLoadingCover() {
-        assertTrue(MobilePlaybackActivity.shouldUseNeutralShortsTransition(true, true));
-        assertFalse(MobilePlaybackActivity.shouldUseNeutralShortsTransition(true, false));
-        assertFalse(MobilePlaybackActivity.shouldUseNeutralShortsTransition(false, true));
+    public void onlyCommittedShortsPagingSuppressesTheThumbnailLoadingStill() {
+        assertTrue(MobilePlaybackActivity.shouldSuppressLoadingStillForShorts(true, true));
+        assertFalse(MobilePlaybackActivity.shouldSuppressLoadingStillForShorts(true, false));
+        assertFalse(MobilePlaybackActivity.shouldSuppressLoadingStillForShorts(false, true));
     }
 }

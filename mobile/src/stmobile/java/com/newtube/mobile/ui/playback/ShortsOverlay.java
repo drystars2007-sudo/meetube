@@ -48,9 +48,9 @@ import java.util.Locale;
  *
  * <p>Paging follows the finger 1:1 with the neighbour's portrait thumbnail (oar2, preloaded into
  * Glide's memory cache a moment after each short opens) sliding in behind it; a decoded peek frame
- * replaces it when ready. Once the page is committed, the host uses a neutral loading cover rather
- * than layering another copy of the thumbnail over the video. With no neighbour queued yet the
- * drag only rubber-bands.</p>
+ * replaces it when ready. Once the page is committed, the outgoing frame stays over the reused
+ * player surface until the incoming video's first frame is visible. With no neighbour queued yet
+ * the drag only rubber-bands.</p>
  */
 final class ShortsOverlay {
     interface Host {
@@ -334,6 +334,7 @@ final class ShortsOverlay {
     boolean onPictureVisible(@Nullable String videoId) {
         if (videoId != null && videoId.equals(mPagingTargetId)) {
             mPagingTargetId = null;
+            mHost.freezeShortFrame(false);
         }
         if (mPeekCoverId != null && mPeekCoverId.equals(videoId)) {
             uncover();
@@ -361,6 +362,7 @@ final class ShortsOverlay {
     void onPlaybackError(@Nullable String videoId) {
         if (videoId != null && videoId.equals(mPagingTargetId)) {
             mPagingTargetId = null;
+            mHost.freezeShortFrame(false);
         }
     }
 
@@ -404,6 +406,7 @@ final class ShortsOverlay {
         boolean on = item != null && item.belongsToShorts();
         if (mPagingTargetId != null && (item == null || !mPagingTargetId.equals(item.videoId))) {
             mPagingTargetId = null;
+            mHost.freezeShortFrame(false);
         }
         if (on && mPaging && !item.equals(mCurrent)) {
             mPendingBind = item;
@@ -646,12 +649,12 @@ final class ShortsOverlay {
         }
         mPagedOpen = true;
         mPagingTargetId = mPeekVideo != null ? mPeekVideo.videoId : null;
-        // The finger-following thumbnail is only a preview. Once playback starts, keep a neutral
-        // backdrop until the peek/main player has a real frame instead of showing the still again.
+        // Keep the outgoing frame above the reused player surface until the incoming frame lands.
+        mHost.freezeShortFrame(true);
+        // The finger-following thumbnail is only a preview; it must not appear once playback starts.
         Glide.with(mPeek).clear(mPeek);
         mPeek.setImageDrawable(null);
-        mPeek.setBackgroundColor(0xFF1C1C21);
-        mHost.freezeShortFrame(true);
+        mPeek.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         if (mPagingNext) {
             mHost.playNextShort();
         } else {
@@ -677,8 +680,7 @@ final class ShortsOverlay {
         mPaging = false;
         mProgress.setProgress(0);
         applyProgressColor();
-        // The thumbnail now fills the screen: it stays there, over the new short's opening video,
-        // until the new one is bound (bind hides it) - by now usually already playing under it.
+        // A decoded peek frame may cover the player until its own first frame arrives.
         mPeekDir = 0;
         mPeek.setTranslationY(0f);
         // YmnTube(shorts peek): a real frame that came in with the swipe stays over the paged-to
@@ -694,7 +696,6 @@ final class ShortsOverlay {
         mVideo.setTranslationY(0f);
         mOverlay.removeCallbacks(mHidePeek);
         mOverlay.postDelayed(mHidePeek, PEEK_COVER_MAX_MS);
-        mHost.freezeShortFrame(false);
         Video pending = mPendingBind;
         mPendingBind = null;
         if (pending != null) {
