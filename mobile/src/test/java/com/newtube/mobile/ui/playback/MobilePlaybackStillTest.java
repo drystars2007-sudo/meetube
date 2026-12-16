@@ -95,4 +95,26 @@ public class MobilePlaybackStillTest {
         assertFalse(MobilePlaybackActivity.shouldSuppressLoadingStillForShorts(true, false));
         assertFalse(MobilePlaybackActivity.shouldSuppressLoadingStillForShorts(false, true));
     }
+
+    @Test
+    public void committedPagedShortNeverLoadsItsPeekThumbnail() {
+        assertFalse(ShortsOverlay.shouldShowPeekThumbnail("incoming", "incoming"));
+        assertTrue(ShortsOverlay.shouldShowPeekThumbnail("preview", "incoming"));
+        assertTrue(ShortsOverlay.shouldShowPeekThumbnail("incoming", null));
+        assertFalse(ShortsOverlay.shouldShowPeekThumbnail(null, null));
+    }
+
+    @Test
+    public void committedNoThumbnailGuardFollowsTheShortActuallyBoundByPresenter() {
+        assertTrue(ShortsOverlay.shouldRetargetCommittedPage(
+                "preview-neighbor", "opened-short", "currently-playing", true));
+        assertFalse(ShortsOverlay.shouldShowPeekThumbnail("opened-short", "opened-short"));
+        assertTrue(MobilePlaybackActivity.shouldSuppressLoadingStillForShorts(true, true));
+        assertFalse(ShortsOverlay.shouldRetargetCommittedPage(
+                "preview-neighbor", "currently-playing", "currently-playing", true));
+        assertFalse(ShortsOverlay.shouldRetargetCommittedPage(
+                "preview-neighbor", "regular-video", "currently-playing", false));
+        assertFalse(ShortsOverlay.shouldRetargetCommittedPage(
+                "preview-neighbor", null, "currently-playing", true));
+    }
 }

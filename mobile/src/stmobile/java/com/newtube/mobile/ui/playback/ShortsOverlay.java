@@ -359,6 +359,16 @@ final class ShortsOverlay {
         return videoId != null && videoId.equals(mPagingTargetId);
     }
 
+    static boolean shouldShowPeekThumbnail(@Nullable String videoId, @Nullable String committedTargetId) {
+        return videoId != null && (committedTargetId == null || !videoId.equals(committedTargetId));
+    }
+
+    static boolean shouldRetargetCommittedPage(@Nullable String committedTargetId, @Nullable String boundVideoId,
+            @Nullable String currentVideoId, boolean itemIsShort) {
+        return committedTargetId != null && itemIsShort && boundVideoId != null
+                && !boundVideoId.equals(currentVideoId);
+    }
+
     void onPlaybackError(@Nullable String videoId) {
         if (videoId != null && videoId.equals(mPagingTargetId)) {
             mPagingTargetId = null;
@@ -405,8 +415,15 @@ final class ShortsOverlay {
     void bind(@Nullable Video item) {
         boolean on = item != null && item.belongsToShorts();
         if (mPagingTargetId != null && (item == null || !mPagingTargetId.equals(item.videoId))) {
-            mPagingTargetId = null;
-            mHost.freezeShortFrame(false);
+            if (shouldRetargetCommittedPage(mPagingTargetId, item != null ? item.videoId : null,
+                    mCurrent != null ? mCurrent.videoId : null, on)) {
+                // The presenter can resolve a different queue instance than the preview neighbor.
+                // Keep the committed no-thumbnail handoff tied to the video it actually opened.
+                mPagingTargetId = item.videoId;
+            } else if (!on || item == null || item.videoId == null) {
+                mPagingTargetId = null;
+                mHost.freezeShortFrame(false);
+            }
         }
         if (on && mPaging && !item.equals(mCurrent)) {
             mPendingBind = item;
@@ -824,7 +841,13 @@ final class ShortsOverlay {
         float height = mVideo.getHeight();
         mPeek.setTranslationY(dir > 0 ? height : -height);
         mPeek.setVisibility(View.VISIBLE);
-        portrait(mPeek.getContext(), mPeekVideo.videoId).into(mPeek);
+        if (shouldShowPeekThumbnail(mPeekVideo.videoId, mPagingTargetId)) {
+            portrait(mPeek.getContext(), mPeekVideo.videoId).into(mPeek);
+        } else {
+            Glide.with(mPeek).clear(mPeek);
+            mPeek.setImageDrawable(null);
+            mPeek.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        }
         syncPeekFrame();
     }
 
