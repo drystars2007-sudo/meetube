@@ -398,7 +398,6 @@ public class MobileBrowseActivity extends MobileActivity
         // mini card; ordinary navigation still uses BrowseWindowAnimation's quick fade.
 
         setContentView(R.layout.activity_mobile_browse);
-        com.newtube.mobile.ui.common.LaunchSplash.play(this);
         MediaServiceManager.instance().addAccountListener(mAccountListener);
 
         registerBackHandler(this::handleBack);
@@ -1059,7 +1058,7 @@ public class MobileBrowseActivity extends MobileActivity
         // The card sits 10dp above the docked nav; the morph adds its own 12dp margin, so: nav + 10 - 12.
         float density = getResources().getDisplayMetrics().density;
         View pill = findViewById(R.id.mobile_nav_glass);
-        int pillPx = pill != null && pill.getHeight() > 0 ? pill.getHeight() : Math.round(80 * density);
+        int pillPx = pill != null && pill.getHeight() > 0 ? pill.getHeight() : Math.round(72 * density);
         int pillMargin = pill != null && pill.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams
                 ? ((android.view.ViewGroup.MarginLayoutParams) pill.getLayoutParams()).bottomMargin
                 : 0;

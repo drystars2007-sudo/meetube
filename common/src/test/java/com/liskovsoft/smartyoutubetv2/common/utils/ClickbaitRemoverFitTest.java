@@ -3,7 +3,12 @@ package com.liskovsoft.smartyoutubetv2.common.utils;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
+import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
+
 import org.junit.Test;
+
+import java.util.Arrays;
+import java.util.Collections;
 
 /**
  * Locks {@link ClickbaitRemover#fitThumbnail} to the two rules that keep it safe.
@@ -66,5 +71,57 @@ public class ClickbaitRemoverFitTest {
         String tricky = "https://i.ytimg.com/vi/hq720-abc/sddefault.jpg";
         assertEquals("https://i.ytimg.com/vi/hq720-abc/hqdefault.jpg",
                 ClickbaitRemover.fitThumbnail(tricky, 480));
+    }
+
+    @Test
+    public void prefersHighestYoutubeRenditionAndFallsBackInResolutionOrder() {
+        Video video = video(BASE + "sddefault.jpg?sqp=x");
+
+        java.util.List<String> candidates = ClickbaitRemover.thumbnailFallbacks(
+                video, ClickbaitRemover.THUMB_QUALITY_DEFAULT);
+        assertEquals(Arrays.asList(
+                BASE + "maxresdefault.jpg?sqp=x",
+                BASE + "hq720.jpg?sqp=x",
+                BASE + "sddefault.jpg?sqp=x",
+                BASE + "hqdefault.jpg?sqp=x",
+                BASE + "mqdefault.jpg?sqp=x"),
+                candidates);
+        assertEquals(BASE + "maxresdefault.jpg?sqp=x",
+                ClickbaitRemover.fitThumbnail(candidates.get(0), 1_000));
+        assertEquals(BASE + "hqdefault.jpg?sqp=x",
+                ClickbaitRemover.fitThumbnail(candidates.get(0), 480));
+    }
+
+    @Test
+    public void keepsCustomLiveShortsAndExplicitFrameSourcesSafe() {
+        Video custom = video("https://dearrow-thumb.ajay.app/api/v1/getThumbnail?id=video");
+        assertEquals(Collections.singletonList(custom.cardImageUrl),
+                ClickbaitRemover.thumbnailFallbacks(custom, ClickbaitRemover.THUMB_QUALITY_DEFAULT));
+
+        Video deArrow = video(BASE + "sddefault.jpg");
+        deArrow.altCardImageUrl = "https://dearrow-thumb.ajay.app/api/v1/getThumbnail?id=video";
+        assertEquals(Collections.singletonList(deArrow.altCardImageUrl),
+                ClickbaitRemover.thumbnailFallbacks(deArrow, ClickbaitRemover.THUMB_QUALITY_DEFAULT));
+
+        Video live = video(BASE + "hqdefault.jpg");
+        live.isLive = true;
+        assertEquals(Collections.singletonList(live.cardImageUrl),
+                ClickbaitRemover.thumbnailFallbacks(live, ClickbaitRemover.THUMB_QUALITY_DEFAULT));
+
+        Video shortVideo = video(BASE + "hqdefault.jpg");
+        shortVideo.markShorts();
+        assertEquals(Collections.singletonList(shortVideo.cardImageUrl),
+                ClickbaitRemover.thumbnailFallbacks(shortVideo, ClickbaitRemover.THUMB_QUALITY_DEFAULT));
+
+        Video selectedFrame = video(BASE + "sddefault.jpg");
+        assertEquals(Arrays.asList(BASE + "hq2.jpg", BASE + "sddefault.jpg"),
+                ClickbaitRemover.thumbnailFallbacks(selectedFrame, ClickbaitRemover.THUMB_QUALITY_MIDDLE));
+    }
+
+    private static Video video(String thumbnail) {
+        Video video = new Video();
+        video.videoId = "aqz-KE-bpKQ";
+        video.cardImageUrl = thumbnail;
+        return video;
     }
 }

@@ -3,6 +3,10 @@ package com.liskovsoft.smartyoutubetv2.common.utils;
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.regex.Pattern;
 
 public class ClickbaitRemover {
@@ -11,7 +15,17 @@ public class ClickbaitRemover {
     public static final int THUMB_QUALITY_MIDDLE = 2;
     public static final int THUMB_QUALITY_END = 3;
 
-    private static final Pattern THUMB_QUALITY_PATTERN = Pattern.compile("/(hq1|hq2|hq3|hqdefault|mqdefault|sddefault|hq720)\\.");
+    private static final Pattern THUMB_QUALITY_PATTERN = Pattern.compile(
+            "/(hq1|hq2|hq3|maxresdefault|hqdefault|mqdefault|sddefault|hq720)\\.");
+    private static final Pattern YOUTUBE_THUMBNAIL = Pattern.compile(
+            "^https?://(?:i|img)\\.ytimg\\.com/vi/[^/?#]+/(?:maxresdefault|hq720|sddefault|hqdefault|mqdefault|default)\\.jpg(?:\\?.*)?$",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern YOUTUBE_RENDITION = Pattern.compile(
+            "/(maxresdefault|hq720|sddefault|hqdefault|mqdefault|default)(\\.jpg)(\\?.*)?$",
+            Pattern.CASE_INSENSITIVE);
+    private static final String[] THUMBNAIL_RENDITIONS = {
+            "maxresdefault", "hq720", "sddefault", "hqdefault", "mqdefault"
+    };
 
     public static String updateThumbnail(String thumbUrl, int thumbQuality) {
         if (thumbUrl == null || thumbQuality == THUMB_QUALITY_DEFAULT) {
@@ -100,5 +114,51 @@ public class ClickbaitRemover {
         }
 
         return updateThumbnail(video.getCardImageUrl(), thumbQuality);
+    }
+
+    /**
+     * The preferred YouTube rendition is maxres when it exists; unavailable renditions fall
+     * through to progressively smaller standard images. Custom, local, live, upcoming, DeArrow,
+     * Shorts, and explicitly selected alternate-frame thumbnails retain their existing source.
+     */
+    public static List<String> thumbnailFallbacks(Video video, int thumbQuality) {
+        if (video == null) {
+            return Collections.emptyList();
+        }
+
+        String selected = updateThumbnail(video, thumbQuality);
+        if (selected == null) {
+            return Collections.emptyList();
+        }
+
+        LinkedHashSet<String> urls = new LinkedHashSet<>();
+        if (video.isLive || video.isUpcoming || video.altCardImageUrl != null
+                || video.belongsToShorts() || thumbQuality != THUMB_QUALITY_DEFAULT) {
+            urls.add(selected);
+            String original = video.getCardImageUrl();
+            if (original != null) {
+                urls.add(original);
+            }
+            return Collections.unmodifiableList(new ArrayList<>(urls));
+        }
+
+        String original = video.getCardImageUrl();
+        if (original == null || !YOUTUBE_THUMBNAIL.matcher(original).matches()) {
+            urls.add(selected);
+            return Collections.unmodifiableList(new ArrayList<>(urls));
+        }
+
+        java.util.regex.Matcher rendition = YOUTUBE_RENDITION.matcher(original);
+        if (!rendition.find()) {
+            urls.add(selected);
+            return Collections.unmodifiableList(new ArrayList<>(urls));
+        }
+
+        String suffix = rendition.group(2) + (rendition.group(3) == null ? "" : rendition.group(3));
+        for (String name : THUMBNAIL_RENDITIONS) {
+            urls.add(original.substring(0, rendition.start(1)) + name + suffix);
+        }
+        urls.add(selected);
+        return Collections.unmodifiableList(new ArrayList<>(urls));
     }
 }

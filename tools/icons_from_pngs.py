@@ -4,8 +4,8 @@ Usage: python tools/icons_from_pngs.py <folder with the PNGs below>
 
 Per icon: drawable-nodpi/ic_launcher_<name>.png (adaptive-icon foreground),
 drawable-nodpi/ic_ymntube_mark_<name>.png (the brand pill, full bleed) and the pre-26 mipmaps. The
-default one is also the README icon. The launch animation is one vector for all (avd_splash_glass).
-The themed-icon (monochrome) layer still comes from tools/render_icon.py.
+default one is also the README icon. The themed-icon (monochrome) layer still comes from
+tools/render_icon.py.
 """
 import pathlib
 import sys

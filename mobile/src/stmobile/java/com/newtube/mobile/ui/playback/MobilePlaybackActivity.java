@@ -4457,19 +4457,27 @@ public class MobilePlaybackActivity extends MobileActivity
             mAudioCover = cover;
         }
         mAudioCover.setVisibility(View.VISIBLE);
-        String thumb = ClickbaitRemover.updateThumbnail(video, MainUIData.instance(this).getThumbQuality());
-        if (thumb == null && video.videoId != null) { // opened from a link: no card image yet
-            thumb = "https://i.ytimg.com/vi/" + video.videoId + "/hqdefault.jpg";
+        List<String> thumbs = ClickbaitRemover.thumbnailFallbacks(video,
+                MainUIData.instance(this).getThumbQuality());
+        if (thumbs.isEmpty() && video.videoId != null) { // opened from a link: no card image yet
+            thumbs = java.util.Collections.singletonList(
+                    "https://i.ytimg.com/vi/" + video.videoId + "/hqdefault.jpg");
         }
-        if (thumb != null && !isDestroyed()) {
+        if (!thumbs.isEmpty() && !isDestroyed()) {
             // The application request manager: the activity's is held while a video opens, and
             // with the video track dropped that open never shows a frame to release it.
-            Glide.with(getApplicationContext())
-                    .load(thumb)
-                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                    .format(DecodeFormat.PREFER_RGB_565)
-                    .into(mAudioCoverArt);
+            audioCoverRequest(Glide.with(getApplicationContext()), thumbs, 0).into(mAudioCoverArt);
         }
+    }
+
+    private com.bumptech.glide.RequestBuilder<Drawable> audioCoverRequest(
+            com.bumptech.glide.RequestManager glide, List<String> urls, int index) {
+        com.bumptech.glide.RequestBuilder<Drawable> request = glide.load(urls.get(index))
+                .diskCacheStrategy(DiskCacheStrategy.ALL)
+                .format(DecodeFormat.PREFER_RGB_565);
+        return index + 1 < urls.size()
+                ? request.error(audioCoverRequest(glide, urls, index + 1))
+                : request;
     }
 
     /** Video aspect ratio for the PiP window, clamped to the range Android accepts (~0.42..2.39). */
@@ -7480,18 +7488,14 @@ public class MobilePlaybackActivity extends MobileActivity
         // first frame renders (see holdImageRequests).
         holdImageRequests();
 
-        // NEWTUBE(net): the CARD thumbnail, not getBackgroundUrl(). That one is the maxres still
-        // (108-180 KB) and was fetched fresh on every open, straight into the critical path next to
-        // /player and the first media chunks - to fill a ~190dp box that cannot show the detail. The
-        // card image is normally already in Glide's cache (the feed/related row that was tapped just
-        // drew it), so this usually resolves without touching the network at all.
+        // NEWTUBE(net): the CARD thumbnail, not getBackgroundUrl(). That one was fetched fresh on
+        // every open, straight into the critical path next to /player and the first media chunks -
+        // to fill a ~190dp box that cannot show the detail. The selected rendition is normally
+        // already in Glide's cache (the feed/related row that was tapped just drew it).
         // Loaded through the APPLICATION request manager on purpose: the activity-scoped one is what
         // holdImageRequests() pauses, and the still is the one image that must not be held back.
-        // NEWTUBE(net): and it must cost ZERO bytes, from either entry point. Whichever row was
-        // tapped already drew this video's thumbnail, but the feed draws a full-width rendition
-        // while a related row now draws a narrow one - so asking for one fixed size would put a
-        // fresh ~114 KB download in the critical path for half of all opens. Ask for the wide one
-        // FROM CACHE ONLY and let the narrow one (also cached, by the related row) serve the miss.
+        // Keep this cache-only: feed and related views may have requested different renditions, so
+        // probe the ordered variants already cached by those views without fetching during playback.
         // YmnTube(shorts): a short fills the screen - its portrait still, from the network if need be
         // (the Shorts overlay has usually preloaded it into memory for its swipe peek already).
         mVideoStill.setScaleType(!item.belongsToShorts() ? ImageView.ScaleType.FIT_XY
@@ -7500,30 +7504,26 @@ public class MobilePlaybackActivity extends MobileActivity
             ShortsOverlay.portrait(this, item.videoId).placeholder(seed).error(seed).into(mVideoStill);
             return;
         }
-        String thumb = ClickbaitRemover.updateThumbnail(item, MainUIData.instance(this).getThumbQuality());
-        if (thumb != null && !isFinishing() && !isDestroyed()) {
+        List<String> thumbs = ClickbaitRemover.thumbnailFallbacks(item,
+                MainUIData.instance(this).getThumbQuality());
+        if (!thumbs.isEmpty() && !isFinishing() && !isDestroyed()) {
             ensureStillSize();
-            String narrow = ClickbaitRemover.fitThumbnail(thumb, getResources().getDimensionPixelSize(
-                    R.dimen.mobile_watch_related_thumb_width));
-            Glide.with(getApplicationContext())
-                    .load(thumb)
-                    .onlyRetrieveFromCache(true)
-                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                    .format(DecodeFormat.PREFER_RGB_565)
-                    .override(mStillW, mStillH)
-                    .centerCrop()
-                    .placeholder(seed) // Glide would otherwise clear the seed while it loads
-                    .error(Glide.with(getApplicationContext())
-                            .load(narrow)
-                            .onlyRetrieveFromCache(true)
-                            .diskCacheStrategy(DiskCacheStrategy.ALL)
-                            .format(DecodeFormat.PREFER_RGB_565)
-                            .override(mStillW, mStillH)
-                            .centerCrop()
-                            .placeholder(seed)
-                            .error(seed))
-                    .into(mVideoStill);
+            cachedStillRequest(Glide.with(getApplicationContext()), thumbs, 0, seed).into(mVideoStill);
         }
+    }
+
+    private com.bumptech.glide.RequestBuilder<Drawable> cachedStillRequest(
+            com.bumptech.glide.RequestManager glide, List<String> urls, int index, Drawable seed) {
+        com.bumptech.glide.RequestBuilder<Drawable> request = glide.load(urls.get(index))
+                .onlyRetrieveFromCache(true)
+                .diskCacheStrategy(DiskCacheStrategy.ALL)
+                .format(DecodeFormat.PREFER_RGB_565)
+                .override(mStillW, mStillH)
+                .centerCrop()
+                .placeholder(seed); // Glide would otherwise clear the seed while it checks cache.
+        return index + 1 < urls.size()
+                ? request.error(cachedStillRequest(glide, urls, index + 1, seed))
+                : request.error(seed);
     }
 
     // ---------------------------------------------------------------------------------

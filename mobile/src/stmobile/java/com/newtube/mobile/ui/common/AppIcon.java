@@ -19,9 +19,9 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 /**
  * YmnTube(app icon): the launcher icon picked in Settings > Customization. Each icon is an
  * {@code activity-alias} of SplashActivity (stmobile AndroidManifest, com.newtube.mobile.icon.*) and
- * exactly one is enabled. The in-app marks (Home's brand pill, the update sheet) follow the pick too;
- * the launch animation is the same for every icon (LaunchSplash). Only icons built into the APK can
- * be a launcher icon, so there is no upload-your-own (tried: it could only ever be a shortcut beside the real icon).
+ * exactly one is enabled. The in-app marks (Home's brand pill, the update sheet) follow the pick too.
+ * Only icons built into the APK can be launcher icons, so there is no upload-your-own (it could only
+ * ever be a shortcut beside the real icon).
  *
  * <p>Disabling an alias makes Android close the task it started, and the system then refuses to
  * reopen the app from the background. So a pick is remembered here and applied either by the

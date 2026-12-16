@@ -23,6 +23,10 @@ import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.utils.ClickbaitRemover;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+
 /**
  * Compact single-column "up next / related" list adapter for the watch page
  * ({@link MobilePlaybackActivity}). Mirrors {@code VideoCardAdapter}'s thumbnail/badge/progress
@@ -272,39 +276,75 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
 
         private void bindThumbnail(Context context, Video video) {
             int thumbQuality = MainUIData.instance(context).getThumbQuality();
-            String thumbnailUrl = ClickbaitRemover.updateThumbnail(video, thumbQuality);
+            List<String> candidates = ClickbaitRemover.thumbnailFallbacks(video, thumbQuality);
 
-            // NEWTUBE(net): downsampling happens on the DEVICE, so a 640px sddefault still crosses the
-            // wire in full before Glide throws most of it away. Ask the CDN for the row's actual size
-            // instead: 12 of these bind at once and the difference is ~1.3 MB vs ~300 KB per open.
-            thumbnailUrl = ClickbaitRemover.fitThumbnail(thumbnailUrl, relatedThumbWidthPx(context));
+            // Ask the CDN for the smallest rendition that covers the actual thumbnail view. Card
+            // layouts can span the whole screen (or one cell in the three-column grid), unlike rows.
+            int width = relatedThumbWidthPx(context);
+            LinkedHashSet<String> fitted = new LinkedHashSet<>();
+            for (String candidate : candidates) {
+                fitted.add(ClickbaitRemover.fitThumbnail(candidate, width));
+            }
+            candidates = new ArrayList<>(fitted);
+            if (candidates.isEmpty()) {
+                Glide.with(context.getApplicationContext()).clear(mThumbnail);
+                mThumbnail.setImageDrawable(null);
+                return;
+            }
 
             // SCROLL-JANK FIX: opaque JPEG thumbs -> RGB_565 halves decode + GPU upload. The thumb view
             // is fixed-dp-sized, so Glide already downsamples to it (no override needed). Only build the
-            // fallback request when its URL can actually differ from the primary (never at default quality).
-            com.bumptech.glide.RequestBuilder<android.graphics.drawable.Drawable> request = Glide.with(context)
-                    .load(thumbnailUrl)
-                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                    .format(DecodeFormat.PREFER_RGB_565)
-                    .centerCrop()
-                    // Fade network loads in over the placeholder; cache hits skip the transition.
-                    .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade(150));
-
-            String fallbackUrl = video.getCardImageUrl();
-            if (fallbackUrl != null && !fallbackUrl.equals(thumbnailUrl)) {
-                request = request.error(Glide.with(context)
-                        .load(fallbackUrl)
-                        .format(DecodeFormat.PREFER_RGB_565)
-                        .centerCrop());
-            }
+            // fallback requests use the same size, crop and cache strategy as the primary.
+            com.bumptech.glide.RequestBuilder<android.graphics.drawable.Drawable> request =
+                    thumbnailRequest(Glide.with(context), candidates, 0)
+                            // Fade network loads in over the placeholder; cache hits skip the transition.
+                            .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade(150));
 
             request.into(mThumbnail);
         }
 
-        /** Row thumb width in real pixels, so the CDN rendition is chosen for THIS screen's density. */
+        private com.bumptech.glide.RequestBuilder<android.graphics.drawable.Drawable> thumbnailRequest(
+                com.bumptech.glide.RequestManager glide, List<String> urls, int index) {
+            com.bumptech.glide.RequestBuilder<android.graphics.drawable.Drawable> request = glide
+                    .load(urls.get(index))
+                    .diskCacheStrategy(DiskCacheStrategy.ALL)
+                    .format(DecodeFormat.PREFER_RGB_565)
+                    .centerCrop();
+            if (index + 1 < urls.size()) {
+                request = request.error(thumbnailRequest(glide, urls, index + 1));
+            }
+            return request;
+        }
+
+        /** Rendered thumb width in pixels; card layouts are not always the fixed-width row. */
         private int relatedThumbWidthPx(Context context) {
-            return context.getResources().getDimensionPixelSize(
-                    R.dimen.mobile_watch_related_thumb_width);
+            if (!mCards) {
+                return context.getResources().getDimensionPixelSize(
+                        R.dimen.mobile_watch_related_thumb_width);
+            }
+
+            if (mThumbnail.getWidth() > 0) {
+                return mThumbnail.getWidth();
+            }
+
+            if (itemView.getParent() instanceof RecyclerView) {
+                RecyclerView recycler = (RecyclerView) itemView.getParent();
+                int width = recycler.getWidth() - recycler.getPaddingLeft() - recycler.getPaddingRight();
+                if (width > 0 && recycler.getLayoutManager() instanceof androidx.recyclerview.widget.GridLayoutManager) {
+                    width /= ((androidx.recyclerview.widget.GridLayoutManager) recycler.getLayoutManager())
+                            .getSpanCount();
+                }
+                if (width > 0) return width;
+            }
+
+            int width = context.getResources().getDisplayMetrics().widthPixels;
+            if (itemView.getParent() instanceof RecyclerView
+                    && ((RecyclerView) itemView.getParent()).getLayoutManager()
+                    instanceof androidx.recyclerview.widget.GridLayoutManager) {
+                width /= ((androidx.recyclerview.widget.GridLayoutManager)
+                        ((RecyclerView) itemView.getParent()).getLayoutManager()).getSpanCount();
+            }
+            return Math.max(width, 1);
         }
 
         void unbind() {

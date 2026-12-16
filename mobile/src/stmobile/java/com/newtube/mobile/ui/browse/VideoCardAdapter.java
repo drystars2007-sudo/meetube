@@ -27,6 +27,9 @@ import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.utils.ClickbaitRemover;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
+import java.util.Collections;
+import java.util.List;
+
 /**
  * Touch video card adapter (port of the gist of
  * {@code com.liskovsoft.smartyoutubetv2.tv.presenter.VideoCardPresenter}, minus
@@ -969,21 +972,48 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         }
 
         /**
-         * The card's primary thumbnail request, without its view-only options (transition, error
-         * fallback). NEWTUBE(scroll): shared with {@link com.newtube.mobile.ui.common.FeedThumbnailPreloader}
-         * so a preloaded image has exactly the memory-cache key the bind will ask for (same URL,
-         * size, transformation and decode format) and the card binds it with no network wait and
-         * no fade.
+         * The card's thumbnail request, without its view-only transition. NEWTUBE(scroll): shared
+         * with {@link com.newtube.mobile.ui.common.FeedThumbnailPreloader} so the primary has the
+         * same memory-cache key the bind asks for and both use the same ordered URL fallback chain.
          */
         public static com.bumptech.glide.RequestBuilder<android.graphics.drawable.Drawable> thumbnailRequest(
                 com.bumptech.glide.RequestManager glide, Context context, Video video) {
             int[] size = thumbSize(context, video);
-            return glide
-                    .load(thumbnailUrl(context, video))
+            List<String> urls = thumbnailUrls(context, video);
+            if (urls.isEmpty()) {
+                return glide.load((String) null)
+                        .diskCacheStrategy(DiskCacheStrategy.ALL)
+                        .format(DecodeFormat.PREFER_RGB_565)
+                        .override(size[0], size[1])
+                        .centerCrop();
+            }
+            return thumbnailRequest(glide, urls, size, 0);
+        }
+
+        private static com.bumptech.glide.RequestBuilder<android.graphics.drawable.Drawable> thumbnailRequest(
+                com.bumptech.glide.RequestManager glide, List<String> urls, int[] size, int index) {
+            com.bumptech.glide.RequestBuilder<android.graphics.drawable.Drawable> request = glide
+                    .load(urls.get(index))
                     .diskCacheStrategy(DiskCacheStrategy.ALL)
                     .format(DecodeFormat.PREFER_RGB_565)
                     .override(size[0], size[1])
                     .centerCrop();
+            if (index + 1 < urls.size()) {
+                request = request.error(thumbnailRequest(glide, urls, size, index + 1));
+            }
+            return request;
+        }
+
+        private static List<String> thumbnailUrls(Context context, Video video) {
+            String primary = thumbnailUrl(context, video);
+            if (primary == null) {
+                return Collections.emptyList();
+            }
+            if (video.belongsToShorts()) {
+                return Collections.singletonList(primary);
+            }
+            return ClickbaitRemover.thumbnailFallbacks(video,
+                    MainUIData.instance(context).getThumbQuality());
         }
 
         /**
@@ -1005,7 +1035,11 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             if (video.belongsToShorts() && video.videoId != null) {
                 return "https://i.ytimg.com/vi/" + video.videoId + "/oardefault.jpg";
             }
-            return ClickbaitRemover.updateThumbnail(video, MainUIData.instance(context).getThumbQuality());
+            List<String> candidates = video.belongsToShorts() && video.videoId != null
+                    ? Collections.singletonList("https://i.ytimg.com/vi/" + video.videoId + "/oardefault.jpg")
+                    : ClickbaitRemover.thumbnailFallbacks(video,
+                            MainUIData.instance(context).getThumbQuality());
+            return candidates.isEmpty() ? null : candidates.get(0);
         }
 
         /**
@@ -1061,7 +1095,6 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             String thumbnailUrl = thumbnailUrl(context, video);
             mBoundThumbUrl = thumbnailUrl;
 
-            int w = thumbWidth(context);
             com.bumptech.glide.RequestBuilder<android.graphics.drawable.Drawable> request =
                     thumbnailRequest(Glide.with(context), context, video)
                     // Network loads fade in over the placeholder-colored card instead of popping;
@@ -1074,18 +1107,9 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
                 request = request.addListener(FIRST_THUMB_LISTENER);
             }
 
-            // At the default thumb quality the primary URL IS the card URL, so a fallback request
-            // would be identical - only pay the second RequestBuilder when it can actually differ.
-            String fallbackUrl = video.getCardImageUrl();
             if (video.belongsToShorts() && video.videoId != null) {
                 int[] size = thumbSize(context, video);
                 request = request.error(shortsFallback(context, video.videoId, size[0], size[1]));
-            } else if (fallbackUrl != null && !fallbackUrl.equals(thumbnailUrl)) {
-                request = request.error(Glide.with(context)
-                        .load(fallbackUrl)
-                        .format(DecodeFormat.PREFER_RGB_565)
-                        .override(w, sThumbH)
-                        .centerCrop());
             }
 
             request.into(mThumbnail);
